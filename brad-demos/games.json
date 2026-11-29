@@ -3699,7 +3699,7 @@
   {
    "category": "Viral Demos",
    "id": "rooftop-roast",
-   "note": "Fly a tiny drone over a city block, collect five coffee beans and land on the café roof to win a free coffee. A promo game any local business can rebrand by editing one SHOP object. (OpenGame template, Apache-2.0.)",
+   "note": "Fly a tiny drone over a city block, collect five coffee beans and land on the caf\u00e9 roof to win a free coffee. A promo game any local business can rebrand by editing one SHOP object. (OpenGame template, Apache-2.0.)",
    "orientation": "landscape",
    "path": "https://bparlette.github.io/Hawk2/games/rooftop-roast/",
    "title": "Rooftop Roast"
@@ -3779,7 +3779,7 @@
   {
    "category": "Viral Demos",
    "id": "squad-viral",
-   "note": "Five more squad games: Frankenfighter Arena (build a fighter from parts), Eyes On You, Conga Gun-Line, Kickback Cannons and Mob Rules — 100 fighters, three teams.",
+   "note": "Five more squad games: Frankenfighter Arena (build a fighter from parts), Eyes On You, Conga Gun-Line, Kickback Cannons and Mob Rules \u2014 100 fighters, three teams.",
    "orientation": "landscape",
    "path": "https://bparlette.github.io/Hawk2/games/squad-viral/",
    "title": "Squad Viral"
@@ -3791,6 +3791,14 @@
    "orientation": "portrait",
    "path": "https://bparlette.github.io/Hawk2/games/roster-rumble/",
    "title": "Roster Rumble"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "retro-pixel-arcade",
+   "note": "Ten original retro pixel action games in one page \u2014 Cyber City Defender, Dungeon Crusader, Rooftop Duelists, Labyrinth of Skeletons, Magma Ascent, Scrap-heap Assault, Blue Sky Vanguard, Interior Infiltration, 8-Bit Woodsman and Infernal Descent \u2014 on one shared engine with a programmatic 16x16 sprite-sheet maker and PNG exporter. (Gemini build.)",
+   "orientation": "landscape",
+   "path": "https://bparlette.github.io/Hawk2/games/retro-pixel-arcade/",
+   "title": "10-in-1 Retro Pixel Action Arcade"
   }
  ]
 }
