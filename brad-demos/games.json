@@ -3807,6 +3807,14 @@
    "orientation": "portrait",
    "path": "games/abyssal-citadel-pinball/",
    "title": "Abyssal Citadel \u2014 10-Tier Vertical Pinball"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "spike-beach",
+   "note": "Volleyball sibling of Headshot Hoops: one button \u2014 tap to toss, tap again as the ball drops to spike it at the beach crowd. Perfect timing = headshot laser.",
+   "orientation": "portrait",
+   "path": "games/spike-beach/",
+   "title": "Spike Beach"
   }
  ]
 }
