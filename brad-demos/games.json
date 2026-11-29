@@ -3567,6 +3567,230 @@
    "orientation": "portrait",
    "path": "https://bparlette.github.io/Hawk2/games/slide-rush/",
    "title": "Slide Rush"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "castle-crush",
+   "note": "Launch three stones per stage, topple timber and stone towers and defeat every guard across four stages. (OpenGame template, Apache-2.0.)",
+   "orientation": "portrait",
+   "path": "https://bparlette.github.io/Hawk2/games/castle-crush/",
+   "title": "Castle Crush"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "comet-guard",
+   "note": "Defend a luminous orbital station in a painted starfield. Fly an interceptor, shatter molten comets and survive escalating waves. (OpenGame template, Apache-2.0.)",
+   "orientation": "landscape",
+   "path": "https://bparlette.github.io/Hawk2/games/comet-guard/",
+   "title": "Comet Guard"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "drift-dash",
+   "note": "Drift through a scrolling retro circuit and beat three AI rivals across three laps. (OpenGame template, Apache-2.0.)",
+   "orientation": "portrait",
+   "path": "https://bparlette.github.io/Hawk2/games/drift-dash/",
+   "title": "Drift Dash"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "gate-legion",
+   "note": "Lead your squad through arithmetic gates and defeat the final army. (OpenGame template, Apache-2.0.)",
+   "orientation": "portrait",
+   "path": "https://bparlette.github.io/Hawk2/games/gate-legion/",
+   "title": "Gate Legion"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "glyph-garden",
+   "note": "Trade petals. Trigger cascading blooms. Reach 2,200 points in 24 moves to wake the forgotten moon garden. (OpenGame template, Apache-2.0.)",
+   "orientation": "landscape",
+   "path": "https://bparlette.github.io/Hawk2/games/glyph-garden/",
+   "title": "Glyph Garden"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "harbor-skirmish",
+   "note": "A hand-drawn 3D first-person shooter on a tiny curved island. Run, double jump, slide, dash and grapple across Seabreeze Harbor while you fend off the rabbit invasion. (OpenGame template, Apache-2.0.)",
+   "orientation": "landscape",
+   "path": "https://bparlette.github.io/Hawk2/games/harbor-skirmish/",
+   "title": "Harbor Skirmish"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "jingyang-ridge",
+   "note": "Wu Song meets the white-browed tiger on Jingyang Ridge, painted in ink wash. Read the pounce, swipe and tail-sweep tells, dodge into a safe lane and punish the tiger while it recovers. (OpenGame template, Apache-2.0.)",
+   "orientation": "landscape",
+   "path": "https://bparlette.github.io/Hawk2/games/jingyang-ridge/",
+   "title": "Jingyang Ridge"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "lane-turret",
+   "note": "Aim an automatic turret, collect upgrade cards and survive ten waves. (OpenGame template, Apache-2.0.)",
+   "orientation": "portrait",
+   "path": "https://bparlette.github.io/Hawk2/games/lane-turret/",
+   "title": "Lane Turret"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "lantern-hop",
+   "note": "Guide a scarf-wearing pixel fox across layered moonlit rooftops. Double-jump the gaps and gather glowing paper lanterns in an endless night run. (OpenGame template, Apache-2.0.)",
+   "orientation": "landscape",
+   "path": "https://bparlette.github.io/Hawk2/games/lantern-hop/",
+   "title": "Lantern Hop"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "last-light",
+   "note": "Search the abandoned Blackwood school for three keys before your torch fades. Keep the pursuing shade in your beam, replenish your light and unlock the east exit. (OpenGame template, Apache-2.0.)",
+   "orientation": "landscape",
+   "path": "https://bparlette.github.io/Hawk2/games/last-light/",
+   "title": "Last Light"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "lighthouse-log",
+   "note": "Keep a lighthouse alive through seven stormy nights. Spend the last fuel, answer impossible calls and decide whose names will make it into the morning log. (OpenGame template, Apache-2.0.)",
+   "orientation": "landscape",
+   "path": "https://bparlette.github.io/Hawk2/games/lighthouse-log/",
+   "title": "Lighthouse Log"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "merge-bakery",
+   "note": "Bake dough, merge matching pastries and serve customer orders to earn $250 within 90 seconds. (OpenGame template, Apache-2.0.)",
+   "orientation": "portrait",
+   "path": "https://bparlette.github.io/Hawk2/games/merge-bakery/",
+   "title": "Merge Bakery"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "neon-drift",
+   "note": "Take a painted neon night drive on a rain-slick elevated highway. Weave through traffic, recharge your boost and chase a new distance record. (OpenGame template, Apache-2.0.)",
+   "orientation": "landscape",
+   "path": "https://bparlette.github.io/Hawk2/games/neon-drift/",
+   "title": "Neon Drift"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "night-train",
+   "note": "Three unsent letters, a rain-soaked night train and a journey to the sea. Follow a quiet branching story of estranged sisters, a blue bicycle and the courage to be forgiven. (OpenGame template, Apache-2.0.)",
+   "orientation": "landscape",
+   "path": "https://bparlette.github.io/Hawk2/games/night-train/",
+   "title": "Night Train Letters"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "periscope-depth",
+   "note": "Raise the periscope, lead your torpedo onto a carrier on the horizon, then dive when a destroyer hears you and dodge depth charges on sonar. A whole submarine patrol in one HTML file. (OpenGame template, Apache-2.0.)",
+   "orientation": "landscape",
+   "path": "https://bparlette.github.io/Hawk2/games/periscope-depth/",
+   "title": "Periscope Depth"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "pin-rescue",
+   "note": "Pull pins to mix water and lava, then deliver gold across five puzzles. (OpenGame template, Apache-2.0.)",
+   "orientation": "portrait",
+   "path": "https://bparlette.github.io/Hawk2/games/pin-rescue/",
+   "title": "Pin Rescue"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "rooftop-roast",
+   "note": "Fly a tiny drone over a city block, collect five coffee beans and land on the café roof to win a free coffee. A promo game any local business can rebrand by editing one SHOP object. (OpenGame template, Apache-2.0.)",
+   "orientation": "landscape",
+   "path": "https://bparlette.github.io/Hawk2/games/rooftop-roast/",
+   "title": "Rooftop Roast"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "sky-runner",
+   "note": "Change lanes, gather coins and boost through an accelerating neon course. (OpenGame template, Apache-2.0.)",
+   "orientation": "portrait",
+   "path": "https://bparlette.github.io/Hawk2/games/sky-runner/",
+   "title": "Sky Runner"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "skyline-courier",
+   "note": "One courier. Three last deliveries. Run, leap and kick off walls to deliver all three parcels in 90 seconds. (OpenGame template, Apache-2.0.)",
+   "orientation": "landscape",
+   "path": "https://bparlette.github.io/Hawk2/games/skyline-courier/",
+   "title": "Skyline Courier"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "slime-swell",
+   "note": "Eat smaller city objects and outrank three rival slimes in sixty seconds. (OpenGame template, Apache-2.0.)",
+   "orientation": "portrait",
+   "path": "https://bparlette.github.io/Hawk2/games/slime-swell/",
+   "title": "Slime Swell"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "sort-stack",
+   "note": "Pour matching top rings between poles, undo mistakes and solve five increasingly complex sorting puzzles. (OpenGame template, Apache-2.0.)",
+   "orientation": "portrait",
+   "path": "https://bparlette.github.io/Hawk2/games/sort-stack/",
+   "title": "Sort Stack"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "stack-the-moon",
+   "note": "Build a moonlit observatory above the clouds, one perfectly timed stone at a time. Chain perfect landings to restore your tower and climb into the stars. (OpenGame template, Apache-2.0.)",
+   "orientation": "landscape",
+   "path": "https://bparlette.github.io/Hawk2/games/stack-the-moon/",
+   "title": "Stack the Moon"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "starlight-bastion",
+   "note": "Defend a luminous crystal against five waves of voxel invaders. Move, aim and hold the line; between waves, choose the upgrade that keeps your small world alive. (OpenGame template, Apache-2.0.)",
+   "orientation": "landscape",
+   "path": "https://bparlette.github.io/Hawk2/games/starlight-bastion/",
+   "title": "Starlight Bastion"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "tidebreaker",
+   "note": "Race a speedboat through a storm-lashed archipelago. Jump wave crests, dodge reefs and reach at least six of eight checkpoints before the tide runs out. (OpenGame template, Apache-2.0.)",
+   "orientation": "landscape",
+   "path": "https://bparlette.github.io/Hawk2/games/tidebreaker/",
+   "title": "Tidebreaker"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "tilt-temple",
+   "note": "Tilt a floating labyrinth, collect the key and guide a rolling orb to the portal across three timed stages. (OpenGame template, Apache-2.0.)",
+   "orientation": "portrait",
+   "path": "https://bparlette.github.io/Hawk2/games/tilt-temple/",
+   "title": "Tilt Temple"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "squad-arcade",
+   "note": "Seven arcade games, one shared cast of run-and-gun fighters: conga-line Squad Stack, Recoil Brawler, Roofline Holdout, the five Mega-Boss Kaiju Rush, Lane Pusher, Crossfire Tactics and Rhythm Squad.",
+   "orientation": "landscape",
+   "path": "https://bparlette.github.io/Hawk2/games/squad-arcade/",
+   "title": "Squad Arcade"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "squad-viral",
+   "note": "Five more squad games: Frankenfighter Arena (build a fighter from parts), Eyes On You, Conga Gun-Line, Kickback Cannons and Mob Rules — 100 fighters, three teams.",
+   "orientation": "landscape",
+   "path": "https://bparlette.github.io/Hawk2/games/squad-viral/",
+   "title": "Squad Viral"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "roster-rumble",
+   "note": "Bullet-heaven survivor: pick one fighter and the rest of the roster storms you. Grab XP, draft their guns as you level, and duel a giant boss at 90 seconds.",
+   "orientation": "portrait",
+   "path": "https://bparlette.github.io/Hawk2/games/roster-rumble/",
+   "title": "Roster Rumble"
   }
  ]
 }
