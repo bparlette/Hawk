@@ -3795,7 +3795,7 @@
   {
    "category": "Viral Demos",
    "id": "retro-pixel-arcade",
-   "note": "Ten original retro pixel action games in one page \u2014 Cyber City Defender, Dungeon Crusader, Rooftop Duelists, Labyrinth of Skeletons, Magma Ascent, Scrap-heap Assault, Blue Sky Vanguard, Interior Infiltration, 8-Bit Woodsman and Infernal Descent \u2014 on one shared engine with a programmatic 16x16 sprite-sheet maker and PNG exporter. (Gemini build.)",
+   "note": "Ten original retro pixel action games in one page \u2014 Cyber City Defender, Dungeon Crusader, Rooftop Duelists, Labyrinth of Skeletons, Magma Ascent, Scrap-heap Assault, Blue Sky Vanguard, Interior Infiltration, 8-Bit Woodsman and Infernal Descent \u2014 on one shared engine with a programmatic 16x16 sprite-sheet maker and PNG exporter. (Gemini build \u2014 now the 16-Bit Edition: bigger outlined sprites, parallax, CRT toggle; v1 kept alongside.)",
    "orientation": "landscape",
    "path": "https://bparlette.github.io/Hawk2/games/retro-pixel-arcade/",
    "title": "10-in-1 Retro Pixel Action Arcade"
