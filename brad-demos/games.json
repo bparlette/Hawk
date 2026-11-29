@@ -3799,6 +3799,14 @@
    "orientation": "landscape",
    "path": "https://bparlette.github.io/Hawk2/games/retro-pixel-arcade/",
    "title": "10-in-1 Retro Pixel Action Arcade"
+  },
+  {
+   "category": "Arcade",
+   "id": "abyssal-citadel-pinball",
+   "note": "10-tier vertical pinball \u2014 climb the drowned citadel tier by tier (braidpairlette build)",
+   "orientation": "portrait",
+   "path": "games/abyssal-citadel-pinball/",
+   "title": "Abyssal Citadel \u2014 10-Tier Vertical Pinball"
   }
  ]
 }
