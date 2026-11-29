@@ -3346,6 +3346,14 @@
   },
   {
    "category": "Viral Demos",
+   "id": "hole-hunt",
+   "note": "The Mario-style level plays itself \u2014 the runner auto-runs, jumps pipes and pits and races for the flagpole. You control the black hole: drag it onto the ground ahead of him, it eats the tiles open into a pit and its gravity drags him in. Swallow him before he reaches the flag; every round he runs 8% faster, so beat your best catch time.",
+   "orientation": "landscape",
+   "path": "https://bparlette.github.io/Hawk2/games/hole-hunt/",
+   "title": "Hole Hunt"
+  },
+  {
+   "category": "Viral Demos",
    "id": "range-hole",
    "note": "Original driving-range hole game (Moth build): a triple-deck range where ~100 golfers launch balls non-stop \u2014 and you are the hole. Drag across the range and swallow each ball before it stops; a ball is worth 50 fresh off the club and melts to 5 at rest, catches chained within 2 seconds build a combo multiplier, and every ball eaten grows the hole. Each ball flies the first second of its flight in its own slow motion. 60-second rounds, portrait, direct drag.",
    "orientation": "portrait",
