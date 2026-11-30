@@ -3823,6 +3823,14 @@
    "orientation": "portrait",
    "path": "games/big-snowman/",
    "title": "Big Snowman"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "scooter-chaos",
+   "note": "Pelican or turkey on a glowing e-scooter, terrorizing a neon night street packed with 200+ people: body-check the crowd, KICK whoever's beside you, chain combos - just don't hit a parked car.",
+   "orientation": "portrait",
+   "path": "games/scooter-chaos/",
+   "title": "Scooter Chaos"
   }
  ]
 }
