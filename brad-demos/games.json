@@ -3815,6 +3815,14 @@
    "orientation": "portrait",
    "path": "games/spike-beach/",
    "title": "Spike Beach"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "big-snowman",
+   "note": "Cozy pixel-art winter world: push a snowball over fresh snow and watch it grow massive, then stack BASE, MIDDLE and HEAD at the build ring. Every snowman demands bigger balls (x1.5 a round) and the camera zooms out until your snowman towers over the pines.",
+   "orientation": "portrait",
+   "path": "games/big-snowman/",
+   "title": "Big Snowman"
   }
  ]
 }
