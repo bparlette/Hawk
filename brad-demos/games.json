@@ -3839,6 +3839,14 @@
    "orientation": "portrait",
    "path": "games/bomb-brawl/",
    "title": "Bomb Brawl: 1 vs 10"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "proc-vania",
+   "note": "A pixel metroidvania with NO sprites, textures or libraries \u2014 the whole root-forest world (terrain, glowing mushroom lamps, fog, the hooded hero) is computed live in WebGL2 shaders. One keypress re-skins everything: style is code.",
+   "orientation": "portrait",
+   "path": "games/proc-vania/",
+   "title": "PROC-VANIA"
   }
  ]
 }
