@@ -3831,6 +3831,14 @@
    "orientation": "portrait",
    "path": "games/scooter-chaos/",
    "title": "Scooter Chaos"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "bomb-brawl",
+   "note": "Bomberman meets pinball, 1 vs 10: roll black bombs that bounce and ricochet off every wall, barrel and crate. Explosive barrels chain, power cubes level you up, poison gas closes the arena down to a knife fight.",
+   "orientation": "portrait",
+   "path": "games/bomb-brawl/",
+   "title": "Bomb Brawl: 1 vs 10"
   }
  ]
 }
