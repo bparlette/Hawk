@@ -3887,6 +3887,14 @@
    "orientation": "portrait",
    "path": "https://bparlette.github.io/Hawk2/games/horde-swarm/",
    "title": "HORDE SWARM SURVIVOR"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "hunt-it",
+   "note": "HUNT IT! \u2014 be the monster: 60 seconds hunting 5 panicky monkeys through a yellow backrooms maze (lunge, bonk, +3s a catch), then the swap \u2014 60 seconds as one little monkey while the monster hunts you. Every round ends with a RANKED MOMENTS countdown of its funniest beats.",
+   "orientation": "portrait",
+   "path": "https://bparlette.github.io/Hawk2/games/hunt-it/",
+   "title": "HUNT IT!"
   }
  ]
 }
