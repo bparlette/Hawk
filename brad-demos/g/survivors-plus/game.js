@@ -6,7 +6,7 @@ import * as THREE from './three.module.min.js';
 import { SpatialHash } from './spatial-hash.js';
 import { Horde, ENEMY_TYPES, WaveDirector } from './horde.js';
 import { Arsenal, WEAPONS, PASSIVES, EVOS, PK, baseStats, applyPassives, MAX_WEAPONS, MAX_PASSIVES } from './weapons.js';
-import { DOT, toonMat, InstLayer, SpriteLayer, OUT_CHAR, OUT_PROP, OUT_THIN } from './cel.js';
+import { DOT, toonMat, InstLayer, SpriteLayer, OUT_CHAR, OUT_PROP, OUT_THIN, G, part } from './cel.js';
 import { buildHunter, CREATURES, buildReaper, buildGeometries, GEO, buildIconModel } from './rigs.js';
 import { buildFxAtlas, buildGroundTexture } from './fxatlas.js';
 import { Audio } from './audio.js';
@@ -62,6 +62,140 @@ function rebuildProps(px, py) {
     }
   }
   for (const L of PROPS) L.end();
+}
+
+// ---------------- climbable last-stand props: cars, fences, trailer homes ----------------
+// ONE shared climb system (Cherie's "take your last stand"): walk into a prop to scramble on top.
+// Up there the ground horde can't reach you and your weapons keep firing as normal — but enemies
+// pile up around the prop, the pile climbs (mound grows, prop rocks, warnings fire), and when it
+// reaches the roof (pile >= 1) you are completely swarmed and contact damage resumes. Height buys
+// time: fence = a hop-up (also slows enemies crossing it), car = the classic stand, trailer = rare high ground.
+const PROP_KINDS = {
+  fence:   { hw: 2.2,  hd: 0.30, h: 0.90, need: 7,  rate: 0.095, ring: 2.7, label: 'ON THE FENCE — A HOP-UP, NOT A REFUGE!' },
+  car:     { hw: 1.75, hd: 0.95, h: 1.52, need: 13, rate: 0.048, ring: 2.5, label: 'LAST STAND — HOLD THE ROOF!' },
+  trailer: { hw: 3.3,  hd: 1.35, h: 2.48, need: 24, rate: 0.040, ring: 4.0, label: 'TRAILER ROOF — HIGH GROUND!' },
+};
+const PROP_MAT = toonMat();
+function buildCarTpl(bodyCol) {
+  const g = new THREE.Group(); g.userData.mat = PROP_MAT;
+  for (const sx of [1.15, -1.15]) for (const sz of [0.84, -0.84]) part(g, G.cyl(0.34, 0.34, 0.22, 12), '#191922', sx, 0.34, sz, { rot: [Math.PI / 2, 0, 0] });
+  part(g, G.box(3.5, 0.55, 1.85), bodyCol, 0, 0.62, 0);
+  part(g, G.box(3.54, 0.14, 1.89), '#f6efe0', 0, 0.38, 0, { outline: false });
+  part(g, G.box(1.7, 0.55, 1.65), '#2c3a58', -0.15, 1.17, 0);
+  part(g, G.box(1.74, 0.1, 1.69), bodyCol, -0.15, 1.49, 0, { outline: false });
+  part(g, G.box(0.5, 0.18, 1.7), bodyCol, 1.55, 0.95, 0, { outline: false });
+  return g;
+}
+function buildFenceTpl() {
+  const g = new THREE.Group(); g.userData.mat = PROP_MAT;
+  for (const px of [-2.05, -0.7, 0.7, 2.05]) part(g, G.box(0.17, 0.95, 0.17), '#7a5230', px, 0.475, 0);
+  part(g, G.box(4.4, 0.15, 0.09), '#96683c', 0, 0.83, 0);
+  part(g, G.box(4.4, 0.15, 0.09), '#8a5c34', 0, 0.45, 0);
+  part(g, G.box(4.4, 0.1, 0.09), '#a06c3c', 0, 0.12, 0, { outline: false });
+  return g;
+}
+function buildTrailerTpl() {
+  const g = new THREE.Group(); g.userData.mat = PROP_MAT;
+  for (const bx of [-2.6, 2.6]) for (const bz of [1.0, -1.0]) part(g, G.box(0.5, 0.34, 0.5), '#5a5468', bx, 0.17, bz);
+  part(g, G.box(6.6, 2.0, 2.7), '#e8e0cc', 0, 1.32, 0);
+  part(g, G.box(6.64, 0.42, 2.74), '#2a9d8f', 0, 0.98, 0, { outline: false });
+  part(g, G.box(6.9, 0.18, 3.0), '#c94f38', 0, 2.41, 0);
+  for (const sz of [1.36, -1.36]) {
+    part(g, G.box(1.1, 0.7, 0.06), '#2c3a58', -1.6, 1.66, sz, { outline: false });
+    part(g, G.box(1.1, 0.7, 0.06), '#2c3a58', 1.4, 1.66, sz, { outline: false });
+    part(g, G.box(0.95, 1.5, 0.06), '#7a4a2a', 2.7, 1.15, sz, { outline: false });
+  }
+  for (const sz of [1.15, -1.15]) part(g, G.cyl(0.36, 0.36, 0.2, 12), '#191922', 0.7, 0.36, sz, { rot: [Math.PI / 2, 0, 0] });
+  return g;
+}
+const CAR_TPLS = [buildCarTpl('#c23347'), buildCarTpl('#2a7d9d'), buildCarTpl('#d9a531')];
+const FENCE_TPL = buildFenceTpl(), TRAILER_TPL = buildTrailerTpl();
+const CP_MAX = 9;
+const cp = { list: [], t: 2 };
+function spawnProp(kind, x, y, yaw) {
+  const tpl = kind === 'car' ? CAR_TPLS[(rand() * CAR_TPLS.length) | 0] : kind === 'fence' ? FENCE_TPL : TRAILER_TPL;
+  const g = tpl.clone(true); g.position.set(x, 0, y); g.rotation.y = yaw; scene.add(g);
+  cp.list.push({ kind, x, y, yaw, cos: Math.cos(yaw), sin: Math.sin(yaw), pile: 0, crowd: 0, seed: rand() * 10, grp: g, w70: false, w92: false });
+}
+function clearProps() { for (const p of cp.list) scene.remove(p.grp); cp.list.length = 0; }
+function seedProps() {
+  spawnProp('car', 6, 3, 0.4); spawnProp('fence', -6.5, 4.5, -0.35); spawnProp('trailer', 10.5, -8, 0.15);
+  spawnProp('car', -11, -6, 1.1); spawnProp('fence', 3, 12, 0.9);
+}
+// world (game x,y) -> prop-local (lx along length, lz across), and back
+function propLocal(p, x, y) { const dx = x - p.x, dz = y - p.y; return [dx * p.cos - dz * p.sin, dx * p.sin + dz * p.cos]; }
+function propWorld(p, lx, lz) { return [p.x + lx * p.cos + lz * p.sin, p.y - lx * p.sin + lz * p.cos]; }
+function maintainProps() {
+  for (let i = cp.list.length - 1; i >= 0; i--) {
+    if (i === PL.perch) continue;
+    const p = cp.list[i];
+    if (Math.hypot(p.x - PL.x, p.y - PL.y) > 46) { scene.remove(p.grp); cp.list.splice(i, 1); if (i < PL.perch) PL.perch--; }
+  }
+  if (cp.list.length >= CP_MAX) return;
+  for (let tries = 0; tries < 3; tries++) {
+    const a = rand() * TAU, d = 15 + rand() * 9, x = PL.x + Math.cos(a) * d, y = PL.y + Math.sin(a) * d;
+    let ok = true; for (const p of cp.list) if (Math.hypot(p.x - x, p.y - y) < 6.5) { ok = false; break; }
+    if (!ok) continue;
+    const r = rand(); spawnProp(r < 0.38 ? 'fence' : r < 0.76 ? 'car' : 'trailer', x, y, rand() * TAU); return;
+  }
+}
+// mount / dismount / elevation. Mount: walk into the footprint (existing movement only, no new inputs).
+function updatePerch(dt) {
+  if (PL.perch >= cp.list.length) PL.perch = -1;
+  if (PL.perch >= 0) {
+    const p = cp.list[PL.perch], K = PROP_KINDS[p.kind], [lx, lz] = propLocal(p, PL.x, PL.y);
+    if (Math.abs(lx) > K.hw + 0.38 || Math.abs(lz) > K.hd + 0.38) PL.perch = -1; // stepped off the edge
+  }
+  if (PL.perch < 0) {
+    for (let i = 0; i < cp.list.length; i++) {
+      const p = cp.list[i], K = PROP_KINDS[p.kind], [lx, lz] = propLocal(p, PL.x, PL.y);
+      if (Math.abs(lx) <= K.hw + 0.05 && Math.abs(lz) <= K.hd + 0.15) {
+        PL.perch = i; p.w70 = p.w92 = false;
+        if (!Gs.mountSeen[p.kind]) { Gs.mountSeen[p.kind] = 1; UI.banner(K.label, '#7ff3ff', 1.5); audio.play('pick'); }
+        break;
+      }
+    }
+  }
+  const target = PL.perch >= 0 ? PROP_KINDS[cp.list[PL.perch].kind].h : 0;
+  const rate = target > PL.z ? 7 : 10;
+  PL.z += clamp(target - PL.z, -rate * dt, rate * dt);
+}
+const BQ2 = new Int32Array(600);
+// ground horde vs props: cars/trailers are solid (enemies ring them and pile at the sides);
+// fences only slow the crossing (stun refreshed on alternating steps ≈ 0.55x speed through the line)
+function propEnemyRules() {
+  for (let i = 0; i < cp.list.length; i++) {
+    const p = cp.list[i], K = PROP_KINDS[p.kind];
+    const dx = p.x - PL.x, dy = p.y - PL.y; if (dx * dx + dy * dy > 1600) continue;
+    const n = HASH.query(p.x, p.y, K.hw + K.hd + 1.6, BQ2);
+    for (let q = 0; q < n; q++) {
+      const e = BQ2[q]; if (e >= H.n || H.type[e] === BOSS_T) continue;
+      const [lx, lz] = propLocal(p, H.x[e], H.y[e]), rad = H.rad[e];
+      if (Math.abs(lx) >= K.hw + rad || Math.abs(lz) >= K.hd + rad) continue;
+      if (p.kind === 'fence') { if (((Gs.frame + e) & 1) === 0) H.stun[e] = Math.max(H.stun[e], 0.05); continue; }
+      const penX = K.hw + rad - Math.abs(lx), penZ = K.hd + rad - Math.abs(lz);
+      let nlx = lx, nlz = lz;
+      if (penX < penZ) nlx = (lx >= 0 ? 1 : -1) * (K.hw + rad); else nlz = (lz >= 0 ? 1 : -1) * (K.hd + rad);
+      const w = propWorld(p, nlx, nlz); H.x[e] = w[0]; H.y[e] = w[1];
+    }
+  }
+}
+// the pile: crowd around the prop feeds it; your weapons killing the crowd is the counterplay
+function updatePiles(dt) {
+  for (let i = 0; i < cp.list.length; i++) {
+    const p = cp.list[i], K = PROP_KINDS[p.kind];
+    const dx = p.x - PL.x, dy = p.y - PL.y;
+    if (dx * dx + dy * dy > 900) { p.crowd = 0; p.pile = Math.max(0, p.pile - dt * 0.25); continue; }
+    const rr = K.ring + 1.6, n = HASH.query(p.x, p.y, rr, BQ2); let crowd = 0;
+    for (let q = 0; q < n; q++) { const e = BQ2[q]; if (e >= H.n || H.type[e] === BOSS_T) continue; const ex = H.x[e] - p.x, ey = H.y[e] - p.y; if (ex * ex + ey * ey < rr * rr) crowd++; }
+    p.crowd = crowd;
+    if (PL.perch === i) {
+      if (crowd >= 2) p.pile = Math.min(1, p.pile + dt * K.rate * Math.min(crowd / K.need, 1.75));
+      else p.pile = Math.max(0, p.pile - dt * 0.2);
+      if (p.pile >= 0.7 && !p.w70) { p.w70 = true; UI.banner('THE PILE IS CLIMBING!', '#ff8a3d', 1.2); audio.play('warn'); }
+      if (p.pile >= 0.92 && !p.w92) { p.w92 = true; UI.banner('⚠ SWARM AT THE ROOF — BAIL OUT!', '#ff3d5e', 1.4); audio.play('warn'); }
+    } else p.pile = Math.max(0, p.pile - dt * 0.25);
+  }
 }
 
 // ---------------- impostor bake: every creature rig, 8 walk frames, plus card icons ----------------
@@ -192,9 +326,10 @@ function resetState(opts = {}) {
     dashCD: 0, dashT: 0, dashX: 0, dashY: 0, faceX: 1, faceY: 0, lastHX: 1, moveAmt: 0, walkPh: 0, atkT: 0, yaw: 0,
     shake: 0, bloodmoon: 0, boss: -1, bossHp: 0, bossMax: 1, bossPhase: 1, bossAtk: null, bossCD: 3, bossSwing: 0, won: false, dying: 0,
     killFrame: 0, numFrame: 0, sparkFrame: 0, braT: 2, vacuum: 0, vacT: 0, invuln: !!opts.invuln, minHorde: opts.minHorde || 0,
-    stats: baseStats(), lastEvent: '', reaperWarned: false, endT: 0, chestsOpened: 0, evolved: [],
+    stats: baseStats(), lastEvent: '', reaperWarned: false, endT: 0, chestsOpened: 0, evolved: [], mountSeen: {},
   });
-  PL.x = 0; PL.y = 0; PL.vx = 0; PL.vy = 0;
+  PL.x = 0; PL.y = 0; PL.vx = 0; PL.vy = 0; PL.z = 0; PL.perch = -1;
+  clearProps(); seedProps(); cp.t = 2;
   H.clear(); A.reset(); gem.n = 0; pk.n = 0; br.n = 0; pt.n = 0; dn.n = 0; fxl.n = 0; queue = [];
   WD.reset(); if (Gs.t > 0) { while (WD.ei < EVENTS.length && EVENTS[WD.ei].t <= Gs.t) WD.ei++; }
   A.addWeapon('lash');
@@ -320,7 +455,7 @@ function hurtPlayer(dmg, x, y) {
   dmg = Math.max(1, dmg - Gs.stats.armor);
   Gs.hp -= dmg; Gs.iframe = 0.45; Gs.blink = 0.45; Gs.shake = Math.max(Gs.shake, 0.35);
   HERO.mat.userData.flash.value = 1; HERO.mat.userData.flashC.value.set('#ff3d5e');
-  addNum(PL.x, PL.y, 2.2, dmg, 2); audio.play('hurt'); UI.hurt();
+  addNum(PL.x, PL.y, 2.2 + PL.z, dmg, 2); audio.play('hurt'); UI.hurt();
   if (Gs.hp <= 0) { Gs.hp = 0; die(); }
   return true;
 }
@@ -577,6 +712,8 @@ function step(dt) {
   if (Gs.dashT > 0) { Gs.dashT -= dt; PL.vx = Gs.dashX * 15; PL.vy = Gs.dashY * 15; if (Gs.frame % 2 === 0) addFx(FXK.AFTER, PL.x, PL.y, Gs.yaw, 0, 0, 0.25, 0); }
   else { const k = 1 - Math.exp(-14 * dt); PL.vx += (tx - PL.vx) * k; PL.vy += (ty - PL.vy) * k; }
   PL.x += PL.vx * dt; PL.y += PL.vy * dt;
+  updatePerch(dt);
+  cp.t -= dt; if (cp.t <= 0) { cp.t = 2; maintainProps(); }
   const mv = Math.hypot(PL.vx, PL.vy); Gs.moveAmt = damp(Gs.moveAmt, clamp(mv / 3.5, 0, 1), 12, dt); Gs.walkPh += mv * dt * 2.6;
   if (Math.hypot(IV[0], IV[1]) > 0.2) { const l = Math.hypot(IV[0], IV[1]); Gs.faceX = IV[0] / l; Gs.faceY = IV[1] / l; if (Math.abs(IV[0]) > 0.15) Gs.lastHX = Math.sign(IV[0]); }
   Gs.iframe -= dt; Gs.blink -= dt; Gs.hurtCD -= dt;
@@ -590,11 +727,21 @@ function step(dt) {
   const farR = Math.max(VIEW.hx, VIEW.hyUp, VIEW.hyDn) * 1.5 + 4;
   H.update(dt, PL.x, PL.y, HASH, Gs.frame, farR, relocate);
   bossUpdate(dt);
+  propEnemyRules();
   HASH.build(PL.x, PL.y, H.n, H.x, H.y);
-  // contact damage
+  updatePiles(dt);
+  // contact damage — perched on a prop, the ground horde can't reach you until the pile tops the roof;
+  // flyers (bats) still can. Fully swarmed (pile >= 1): the ring around the prop is on you.
   if (Gs.hurtCD <= 0) {
-    const n = HASH.query(PL.x, PL.y, 1.6, BQ); let dmg = 0, cnt = 0;
-    for (let q = 0; q < n; q++) { const i = BQ[q]; if (i >= H.n) continue; const dx = H.x[i] - PL.x, dy = H.y[i] - PL.y, rr = H.rad[i] + 0.3; if (dx * dx + dy * dy < rr * rr) { const d = H.dmg[i]; dmg = cnt === 0 ? d : Math.max(dmg, d) + Math.min(dmg, d) * 0.35; if (++cnt >= 4) break; } }
+    const perchP = PL.perch >= 0 ? cp.list[PL.perch] : null;
+    let dmg = 0, cnt = 0;
+    if (perchP && perchP.pile >= 1) {
+      const K = PROP_KINDS[perchP.kind], n = HASH.query(perchP.x, perchP.y, K.ring + 1.2, BQ);
+      for (let q = 0; q < n; q++) { const i = BQ[q]; if (i >= H.n) continue; const d = H.dmg[i]; dmg = cnt === 0 ? d : Math.max(dmg, d) + Math.min(dmg, d) * 0.35; if (++cnt >= 4) break; }
+    } else {
+      const n = HASH.query(PL.x, PL.y, 1.6, BQ);
+      for (let q = 0; q < n; q++) { const i = BQ[q]; if (i >= H.n) continue; if (perchP && ENEMY_TYPES[H.type[i]].fly < 0.5) continue; const dx = H.x[i] - PL.x, dy = H.y[i] - PL.y, rr = H.rad[i] + 0.3; if (dx * dx + dy * dy < rr * rr) { const d = H.dmg[i]; dmg = cnt === 0 ? d : Math.max(dmg, d) + Math.min(dmg, d) * 0.35; if (++cnt >= 4) break; } }
+    }
     if (dmg > 0) { if (hurtPlayer(dmg, PL.x, PL.y)) Gs.hurtCD = 0.55; }
   }
   // weapons
@@ -658,14 +805,16 @@ function render(rdt) {
   for (const Lr of BILL) { Lr.uniforms.uRight.value.copy(RIGHT); Lr.uniforms.uUp.value.copy(UP); }
   ground.position.set(Math.round(camX / TILE) * TILE, 0, Math.round(camY / TILE) * TILE);
   rebuildProps(camX, camY);
-  lantern.position.set(PL.x, 1.6, PL.y + 0.4);
+  lantern.position.set(PL.x, 1.6 + PL.z, PL.y + 0.4);
   moon.position.set(camX - 4, 10, camY + 6); moon.target.position.set(camX, 0, camY);
   // hero
   const hm = Gs.moveAmt; const targetYaw = Math.atan2(Gs.faceX, Gs.faceY);
   let dy = targetYaw - Gs.yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); Gs.yaw += dy * (1 - Math.exp(-14 * rdt));
   if (Gs.atkT > 0) Gs.atkT += rdt * 4; if (Gs.atkT > 1) Gs.atkT = 0;
   const fl = HERO.mat.userData.flash; fl.value = Math.max(0, fl.value - rdt * 5);
-  HERO.root.position.set(PL.x, 0, PL.y); HERO.root.rotation.y = Gs.yaw; HERO.anim(Gs.walkPh, t, hm, Gs.atkT);
+  HERO.root.position.set(PL.x, PL.z, PL.y); HERO.root.rotation.y = Gs.yaw; HERO.anim(Gs.walkPh, t, hm, Gs.atkT);
+  // climb props rock harder as the pile climbs them
+  for (const p of cp.list) { const rock = p.pile > 0.04 ? p.pile : 0; p.grp.rotation.z = Math.sin(t * 12 + p.seed * 7) * 0.045 * rock; p.grp.rotation.x = Math.cos(t * 9.3 + p.seed * 5) * 0.03 * rock; }
   if (Gs.blink > 0 && fl.value < 0.3 && ((performance.now() / 70) | 0) % 2 === 0) { fl.value = 0.55; HERO.mat.userData.flashC.value.set('#ffffff'); }
   if (Gs.dying) { HERO.root.rotation.x = damp(HERO.root.rotation.x, -1.4, 6, rdt); } else HERO.root.rotation.x = 0;
   // reaper
@@ -691,18 +840,37 @@ function render(rdt) {
     L_SHADOW.push(x, 0.02, y, 1.1 * s * (T.fly ? 0.8 : 1), 0.55 * s, 0, R.shadow, 1, 1, 1, T.fly ? 0.6 : 1);
     if (H.elite[i]) { L_GADD.push(x, 0.03, y, 2.6 * s * 0.6, 2.6 * s * 0.6, t * 1.5, R.aura, 1, 0.3, 0.2, 0.9); }
   }
+  // the pile made visible: a growing mound at the prop's base, skeleton impostors clawing up its
+  // sides (higher as the pile climbs), a red pulse past 0.78, and climbers at the roof when it tops out
+  for (const p of cp.list) {
+    if (p.pile <= 0.03) continue;
+    const K = PROP_KINDS[p.kind], dx = p.x - camX, dy = p.y - camY; if (dx * dx + dy * dy > 1600) continue;
+    const mw = (K.hw + 1.2 + p.pile * 1.6) * 2, mh = (K.hd + 1.0 + p.pile) * 2;
+    L_DECAL.push(p.x, 0.025, p.y, mw, mh, p.yaw, R.disk, 0.32, 0.18, 0.3, 0.45 + p.pile * 0.4);
+    if (p.pile > 0.78) L_DECAL.push(p.x, 0.03, p.y, mw * 0.8, mh * 0.8, p.yaw, R.disk, 1, 0.22 + Math.sin(t * 10) * 0.08, 0.25, 0.32);
+    const nc = Math.round(p.pile * 9);
+    for (let k = 0; k < nc; k++) {
+      const a = hash2(k * 3 + ((p.seed * 91) | 0), k * 7) * TAU + t * 0.15, fr = (k + 0.5) / 9;
+      const lx = Math.cos(a) * (K.hw + 0.25), lz = Math.sin(a) * (K.hd + 0.25), w = propWorld(p, lx, lz);
+      const uv = BAKE.uv[2 * 8 + ((k + ((t * 2) | 0)) & 7)];
+      L_HORDE.push(w[0], p.pile * K.h * fr * 0.92, w[1], BAKE.box * 0.95, BAKE.box * 0.95, 0, uv, 1, 1, 1, 1);
+    }
+    if (p.pile >= 0.98 && PL.perch >= 0 && cp.list[PL.perch] === p) {
+      for (let k = 0; k < 3; k++) { const a = t * 0.8 + k * 2.1, uv = BAKE.uv[2 * 8 + ((k + ((t * 3) | 0)) & 7)]; L_HORDE.push(PL.x + Math.cos(a) * 0.85, K.h * 0.96, PL.y + Math.sin(a) * 0.85, BAKE.box, BAKE.box, 0, uv, 1, 1, 1, 1); }
+    }
+  }
   PERF.enemies = H.n; PERF.visible = vis;
   // player shadow + lantern pool + hp bar
   L_SHADOW.push(PL.x, 0.02, PL.y, 1.3, 0.65, 0, R.shadow);
   L_GADD.push(PL.x, 0.02, PL.y, 7, 7, 0, R.glow, 0.5, 0.32, 0.15, 0.45);
   if (Gs.state !== 'attract' || true) {
     const fr = clamp(Gs.hp / Gs.maxhp, 0, 1), bw = 1.3;
-    L_TOP.push(PL.x, -0.25, PL.y + 0.75, bw + 0.12, 0.2, 0, R.white, CBLACK[0], CBLACK[1], CBLACK[2], 1);
-    L_TOP.push(PL.x - (bw * (1 - fr)) / 2, -0.25, PL.y + 0.75, bw * fr, 0.12, 0, R.white, 1, fr < 0.3 ? 0.2 + Math.sin(t * 12) * 0.2 : 0.18, 0.3, 1);
+    L_TOP.push(PL.x, -0.25 + PL.z, PL.y + 0.75, bw + 0.12, 0.2, 0, R.white, CBLACK[0], CBLACK[1], CBLACK[2], 1);
+    L_TOP.push(PL.x - (bw * (1 - fr)) / 2, -0.25 + PL.z, PL.y + 0.75, bw * fr, 0.12, 0, R.white, 1, fr < 0.3 ? 0.2 + Math.sin(t * 12) * 0.2 : 0.18, 0.3, 1);
   }
   // aura, books, telegraphs, pools
   if (A.auraR > 0) { const p = 1 + Math.sin(t * 5) * 0.03; const e = A.auraEvo; L_GADD.push(PL.x, 0.04, PL.y, A.auraR * 2 * p, A.auraR * 2 * p, t * 0.8, R.aura, e ? 0.7 : 1, e ? 0.3 : 0.55, e ? 1 : 0.2, 0.8); }
-  if (Gs.dashCD > 0 && Gs.state === 'play') L_TOP.push(PL.x, -0.35, PL.y + 0.95, 1.3 * (1 - Gs.dashCD / 2.2), 0.06, 0, R.white, 0.5, 0.95, 1, 0.9);
+  if (Gs.dashCD > 0 && Gs.state === 'play') L_TOP.push(PL.x, -0.35 + PL.z, PL.y + 0.95, 1.3 * (1 - Gs.dashCD / 2.2), 0.06, 0, R.white, 0.5, 0.95, 1, 0.9);
   const ba = Gs.bossAtk;
   if (ba && ba.t > 0) {
     const pr = 1 - ba.t / (Gs.bossPhase === 2 ? 0.55 : 0.75), c = 0.8 + Math.sin(t * 30) * 0.2;
@@ -726,21 +894,21 @@ function render(rdt) {
   // projectiles
   const P = A.proj; I_KNIFE.begin(); I_AXE.begin(); I_FLASK.begin(); I_BOOK.begin(); I_SCY.begin(); I_SICK.begin();
   for (let i = 0; i < P.n; i++) {
-    const x = P.x[i], y = P.y[i], k = P.kind[i];
-    if (k === PK.KNIFE) { I_KNIFE.push(x, 0.9, y, -Math.atan2(P.vy[i], P.vx[i]), P.evo[i] ? 1.2 : 1); if (P.evo[i]) L_ADD.push(x, 0.9, y, 0.9, 0.9, 0, R.glow, 0.7, 0.85, 1, 0.5); }
-    else if (k === PK.BOLT) { const e = P.evo[i]; L_ADD.push(x, 1.0, y, 1.1, 1.1, 0, R.glow, e ? 1 : 0.45, e ? 0.85 : 0.7, e ? 0.3 : 1, 1); L_ADD.push(x, 1.0, y, 0.45, 0.45, 0, R.dot, 1, 1, 1, 1); if ((Gs.frame + i) % 3 === 0) addPt(x, 1.0, y, 0, 0, 0, 0.25, 0.35, 0, e ? 1 : 0.5, e ? 0.8 : 0.7, e ? 0.3 : 1, 0, 1); }
-    else if (k === PK.AXE) { const sc = P.a[i] || 1; I_AXE.push(x, 1.0, y, 0, sc * 1.15, Math.PI / 2 - 0.4, P.rot[i]); L_SHADOW.push(x, 0.02, y, 0.7, 0.35, 0, R.shadow); }
+    const x = P.x[i], y = P.y[i], k = P.kind[i], pz = P.hostile[i] ? 0 : PL.z * 0.85; // your shots leave from roof height when perched
+    if (k === PK.KNIFE) { I_KNIFE.push(x, 0.9 + pz, y, -Math.atan2(P.vy[i], P.vx[i]), P.evo[i] ? 1.2 : 1); if (P.evo[i]) L_ADD.push(x, 0.9 + pz, y, 0.9, 0.9, 0, R.glow, 0.7, 0.85, 1, 0.5); }
+    else if (k === PK.BOLT) { const e = P.evo[i]; L_ADD.push(x, 1.0 + pz, y, 1.1, 1.1, 0, R.glow, e ? 1 : 0.45, e ? 0.85 : 0.7, e ? 0.3 : 1, 1); L_ADD.push(x, 1.0 + pz, y, 0.45, 0.45, 0, R.dot, 1, 1, 1, 1); if ((Gs.frame + i) % 3 === 0) addPt(x, 1.0, y, 0, 0, 0, 0.25, 0.35, 0, e ? 1 : 0.5, e ? 0.8 : 0.7, e ? 0.3 : 1, 0, 1); }
+    else if (k === PK.AXE) { const sc = P.a[i] || 1; I_AXE.push(x, 1.0 + pz, y, 0, sc * 1.15, Math.PI / 2 - 0.4, P.rot[i]); L_SHADOW.push(x, 0.02, y, 0.7, 0.35, 0, R.shadow); }
     else if (k === PK.FLASK) { I_FLASK.push(x, P.h[i], y, P.rot[i], 1.1, P.life[i] * 8); L_SHADOW.push(x, 0.02, y, 0.5, 0.25, 0, R.shadow); }
     else if (k === PK.POOL) { const fade = Math.min(1, P.life[i] * 3, (P.maxLife[i] - P.life[i]) * 8); L_GADD.push(x, 0.03, y, P.rad[i] * 2.2, P.rad[i] * 2.2, t * 0.6, R.pool, 0.6, 0.9, 1, fade); if ((Gs.frame + i) % 4 === 0) addPt(x + (rand() - 0.5) * P.rad[i] * 1.6, 0.1, y + (rand() - 0.5) * P.rad[i] * 1.4, 0, 2.5, 0, 0.5, 0.5, 5, 0.5, 0.9, 1, 0, 1); }
-    else if (k === PK.SPIRAL) { I_SCY.push(x, 0.8, y, P.rot[i], 1.5); L_ADD.push(x, 0.8, y, 1.6, 1.6, 0, R.glow, 0.6, 0.7, 1, 0.45); }
+    else if (k === PK.SPIRAL) { I_SCY.push(x, 0.8 + pz, y, P.rot[i], 1.5); L_ADD.push(x, 0.8 + pz, y, 1.6, 1.6, 0, R.glow, 0.6, 0.7, 1, 0.45); }
     else if (k === PK.SICKLE) { I_SICK.push(x, 1.0, y, P.rot[i], 1.3); L_ADD.push(x, 1.0, y, 1.4, 1.4, 0, R.glow, 1, 0.3, 0.9, 0.8); }
   }
-  if (A.bookShow) { for (let k = 0; k < A.bookShow; k++) { const a = A.bookAng + (k / A.bookShow) * TAU, bx = PL.x + Math.cos(a) * A.bookR, by = PL.y + Math.sin(a) * A.bookR * 0.85; I_BOOK.push(bx, 1.0, by, -a, A.bookEvo ? 1.4 : 1.2); L_ADD.push(bx, 1.0, by, 1.3, 1.3, 0, R.glow, A.bookEvo ? 0.7 : 1, 0.4, A.bookEvo ? 1 : 0.35, 0.55); L_SHADOW.push(bx, 0.02, by, 0.6, 0.3, 0, R.shadow); } }
+  if (A.bookShow) { for (let k = 0; k < A.bookShow; k++) { const a = A.bookAng + (k / A.bookShow) * TAU, bx = PL.x + Math.cos(a) * A.bookR, by = PL.y + Math.sin(a) * A.bookR * 0.85; I_BOOK.push(bx, 1.0 + PL.z * 0.85, by, -a, A.bookEvo ? 1.4 : 1.2); L_ADD.push(bx, 1.0 + PL.z * 0.85, by, 1.3, 1.3, 0, R.glow, A.bookEvo ? 0.7 : 1, 0.4, A.bookEvo ? 1 : 0.35, 0.55); L_SHADOW.push(bx, 0.02, by, 0.6, 0.3, 0, R.shadow); } }
   I_KNIFE.end(); I_AXE.end(); I_FLASK.end(); I_BOOK.end(); I_SCY.end(); I_SICK.end();
   // fx list
   for (let i = 0; i < fxl.n; i++) {
     const k = fxl.k[i], u = 1 - fxl.life[i] / fxl.max[i];
-    if (k === FXK.SLASH) { const dir = fxl.a[i], len = fxl.b[i], wid = fxl.c[i], e = fxl.e[i], s = 0.6 + u * 0.5, al = 1 - u * u; L_GADD.push(fxl.x[i], 0.06, fxl.y[i], (dir > 0 ? len : -len) * s * 1.05, wid * 1.6, 0, R.slash, e ? 1 : 1, e ? 0.15 : 0.92, e ? 0.3 : 0.85, al); L_ADD.push(fxl.x[i], 0.9, fxl.y[i] + 0.1, (dir > 0 ? len : -len) * s, wid * 0.9, 0, R.slash, e ? 1 : 1, e ? 0.3 : 0.95, e ? 0.4 : 0.9, al * 0.8); }
+    if (k === FXK.SLASH) { const dir = fxl.a[i], len = fxl.b[i], wid = fxl.c[i], e = fxl.e[i], s = 0.6 + u * 0.5, al = 1 - u * u; L_GADD.push(fxl.x[i], 0.06, fxl.y[i], (dir > 0 ? len : -len) * s * 1.05, wid * 1.6, 0, R.slash, e ? 1 : 1, e ? 0.15 : 0.92, e ? 0.3 : 0.85, al); L_ADD.push(fxl.x[i], 0.9 + PL.z * 0.85, fxl.y[i] + 0.1, (dir > 0 ? len : -len) * s, wid * 0.9, 0, R.slash, e ? 1 : 1, e ? 0.3 : 0.95, e ? 0.4 : 0.9, al * 0.8); }
     else if (k === FXK.BOLT) { const al = 1 - u; L_ADD.push(fxl.x[i], 0, fxl.y[i], 1.2, 9, 0, R.bolt, 0.75, 0.9, 1, al); L_GADD.push(fxl.x[i], 0.04, fxl.y[i], fxl.a[i] * 3, fxl.a[i] * 3, 0, R.glow, 0.6, 0.85, 1, al); }
     else if (k === FXK.SPLASH) { const al = 1 - u; L_GADD.push(fxl.x[i], 0.05, fxl.y[i], fxl.a[i] * 2 * (0.5 + u), fxl.a[i] * 2 * (0.5 + u), 0, R.ring, 0.6, 0.95, 1, al); }
     else if (k === FXK.RING) { const al = 1 - u, r = fxl.a[i] * (0.3 + u * 1.2); L_GADD.push(fxl.x[i], 0.05, fxl.y[i], r * 2, r * 2, 0, R.ring, fxl.e[i] ? 1 : 1, fxl.e[i] ? 0.3 : 0.85, fxl.e[i] ? 0.9 : 0.3, al); }
@@ -913,10 +1081,12 @@ document.body.classList.toggle('touch', TOUCH);
 
 // QA hooks (headless tests drive the sim deterministically through these)
 window.__vs = {
-  Gs, H, A, PL, PERF, gem, pk, keys, bot, VIEW,
+  Gs, H, A, PL, PERF, gem, pk, keys, bot, VIEW, cp,
+  perchInfo() { const p = PL.perch >= 0 ? cp.list[PL.perch] : null; return p ? { kind: p.kind, pile: +p.pile.toFixed(3), crowd: p.crowd, z: +PL.z.toFixed(2) } : { kind: null, pile: 0, crowd: 0, z: +PL.z.toFixed(2) }; },
+  gotoProp(kind) { const p = cp.list.find((q) => q.kind === kind); if (!p) return null; PL.x = p.x; PL.y = p.y; PL.vx = PL.vy = 0; return { x: p.x, y: p.y }; },
   hold: 0, holdUI(sec) { this.hold = Math.round(sec / DT); },
   advance(sec) { const n = Math.round(sec / DT); for (let i = 0; i < n; i++) { step(DT); if (UI.mode && this.hold > 0) { this.hold--; continue; } if (Gs.state === 'attract' && UI.mode) UI.autoPick(); if (bot.on && UI.mode && UI.mode !== 'res' && UI.mode !== 'pause') UI.autoPick(); } render(DT); UI.tick(DT); return this.snap(); },
-  snap() { return { state: Gs.state, t: +Gs.t.toFixed(1), n: H.n, kills: Gs.kills, lv: Gs.level, hp: Math.round(Gs.hp), maxhp: Gs.maxhp, gold: Gs.gold, weapons: A.weapons.map((w) => w.id + w.lvl + (w.evo ? '*' + w.evo : '')), passives: A.passives.map((p) => p.id + p.lvl), boss: Gs.boss >= 0 ? Math.round(Gs.bossHp) : null, ui: UI.mode, gems: gem.n, proj: A.proj.n, evolved: Gs.evolved.slice() }; },
+  snap() { return { state: Gs.state, t: +Gs.t.toFixed(1), n: H.n, kills: Gs.kills, lv: Gs.level, hp: Math.round(Gs.hp), maxhp: Gs.maxhp, gold: Gs.gold, weapons: A.weapons.map((w) => w.id + w.lvl + (w.evo ? '*' + w.evo : '')), passives: A.passives.map((p) => p.id + p.lvl), boss: Gs.boss >= 0 ? Math.round(Gs.bossHp) : null, ui: UI.mode, gems: gem.n, proj: A.proj.n, evolved: Gs.evolved.slice(), perch: this.perchInfo(), props: cp.list.map((p) => p.kind) }; },
   start: startRun, attract: startAttract, setBot(on) { bot.on = on; }, setTime(t) { Gs.t = t; while (WD.ei < EVENTS.length && EVENTS[WD.ei].t <= t) WD.ei++; },
   spawnN(n) { for (let k = 0; k < n; k++) { spawnPos(SP, false); spawnEnemy(WD.pickType(WD.phaseAt(Gs.t), rand()), SP[0] + (rand() - 0.5) * 6, SP[1] + (rand() - 0.5) * 6, { hpMul: hpMul() }); } },
   zoom(f) { VIEW.dist *= f; camera.near = VIEW.dist * 0.4; camera.updateProjectionMatrix(); },
