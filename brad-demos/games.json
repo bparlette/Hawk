@@ -3855,6 +3855,22 @@
    "orientation": "portrait",
    "path": "games/trail-hunt/",
    "title": "TRAIL HUNT"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "kickle-cubicle",
+   "note": "A Kickle-style ice puzzler in pixel-arcade dress: freeze roaming monsters with ice breath, kick the cubes, drop them in the sea to build ice bridges, plant ice pillars as stoppers, and gather every Dream Bag across 5 stages. Full-screen polish with the gamepress touch standard \u2014 floating joystick, A freeze/kick, B ice pillar.",
+   "orientation": "portrait",
+   "path": "games/kickle-cubicle/",
+   "title": "KICKLE CUBICLE"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "mendel-palace",
+   "note": "A Mendel Palace (Quinty) tile-flip puzzler: flip ornate palace floor tiles to launch enchanted dolls crashing into the walls, and uncover hidden Stars, Speed Shoes and Crystal Bombs across 5 royal rooms. Full-screen polish with the gamepress touch standard \u2014 floating joystick, A flips the tile.",
+   "orientation": "portrait",
+   "path": "games/mendel-palace/",
+   "title": "MENDEL PALACE"
   }
  ]
 }
