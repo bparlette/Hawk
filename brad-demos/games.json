@@ -3879,6 +3879,14 @@
    "orientation": "portrait",
    "path": "games/paper-kart/",
    "title": "PAPER KART"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "horde-swarm",
+   "note": "Horde Swarm Survivor, standalone at last: the Tapcade favourite extracted — weave through 500+ tiny monsters with auto-fire bolts, orbit blades and XP magnets, and survive to dawn. Now with climbable last-stand props: scramble onto cars, fences and trailer homes and keep firing while the pile climbs to the roof.",
+   "orientation": "portrait",
+   "path": "https://bparlette.github.io/Hawk2/games/horde-swarm/",
+   "title": "HORDE SWARM SURVIVOR"
   }
  ]
 }
