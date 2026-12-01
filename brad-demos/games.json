@@ -3871,6 +3871,14 @@
    "orientation": "portrait",
    "path": "games/mendel-palace/",
    "title": "MENDEL PALACE"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "paper-kart",
+   "note": "Paper drivers, real racing: every racer is a flat 2D paper cutout seated in a 3D kart — lean into turns, drift for boost, bump rivals, and watch the Star Fox-style comm window as portraits react to every overtake, pass and spin. 6 racers, 3 laps, chase + high cams. A technique spike after @CHAPTER0423's paper-driver racer.",
+   "orientation": "portrait",
+   "path": "games/paper-kart/",
+   "title": "PAPER KART"
   }
  ]
 }
