@@ -3959,6 +3959,14 @@
    "path": "https://bparlette.github.io/Hawk2/games/clobber-out/",
    "title": "CLOBBER-OUT!! — 8-Bit Boxing",
    "orientation": "portrait"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "clobber-out-turbo",
+   "note": "CLOBBER-OUT!! TURBO — the 16-bit sprite-sheet edition: fighters drawn from sprite sheets in an underground gym arena, with a built-in sprite-sheet viewer. Same Cherie-mapped touch controls — side dodges, back blocks, A/B are left/right head shots, down+A/B body shots, A+B star uppercut.",
+   "path": "https://bparlette.github.io/Hawk2/games/clobber-out-turbo/",
+   "title": "CLOBBER-OUT!! TURBO — 16-Bit Boxing",
+   "orientation": "portrait"
   }
  ]
 }
