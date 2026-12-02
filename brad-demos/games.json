@@ -3951,6 +3951,14 @@
    "path": "https://bparlette.github.io/Hawk2/games/zombie-kill-ar-dollhouse/",
    "title": "ZOMBIE KILL AR — DOLLHOUSE",
    "orientation": "portrait"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "clobber-out",
+   "note": "CLOBBER-OUT!! — 8-bit NES boxing, Punch-Out style: Kid Spark vs 'Iron Jaw' Bruno. Dodge his telegraphed hooks to earn stars, spend them on the star uppercut, break his guard with body blows, knockdown 10-counts with mash-to-rise. Three difficulties, NES chiptune soundtrack, and a swappable opponent head — upload a photo and pixelate it into the ring.",
+   "path": "https://bparlette.github.io/Hawk2/games/clobber-out/",
+   "title": "CLOBBER-OUT!! — 8-Bit Boxing",
+   "orientation": "portrait"
   }
  ]
 }
