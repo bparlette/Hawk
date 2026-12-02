@@ -3943,6 +3943,14 @@
    "path": "https://bparlette.github.io/Hawk2/games/roadkill-rig-nocards/",
    "title": "ROADKILL RIG — NO CARDS",
    "orientation": "landscape"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "zombie-kill-ar-dollhouse",
+   "note": "ZOMBIE KILL AR — DOLLHOUSE: a lit miniature house sits on your real floor for the whole run. Zombies spawn inside its four rooms — you can see them through the windows and shoot them there — then smash out through windows, walls and roof, growing to full size as they land. Broken panels stay as rubble on your floor, barrels inside chain-explode and clear rooms, the zombie counter floats on the roofline, and big kills hit slow motion.",
+   "path": "https://bparlette.github.io/Hawk2/games/zombie-kill-ar-dollhouse/",
+   "title": "ZOMBIE KILL AR — DOLLHOUSE",
+   "orientation": "portrait"
   }
  ]
 }
