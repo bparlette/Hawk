@@ -4055,6 +4055,38 @@
    "path": "https://bparlette.github.io/Hawk2/games/snow-fort-siege/",
    "title": "SNOW FORT SIEGE",
    "orientation": "portrait"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "ice-pond-derby",
+   "note": "ICE POND DERBY — bumper cars on ice: six skaters on a round frozen pond with genuinely slippery physics — slam rivals into the snowbank (+100) or through the weak-ice patch (+150), and chain knockouts for combos up to ×4 in a two-minute king-of-the-pond chase.",
+   "path": "https://bparlette.github.io/Hawk2/games/ice-pond-derby/",
+   "title": "ICE POND DERBY",
+   "orientation": "portrait"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "snowmobile-open-drive",
+   "note": "SNOWMOBILE OPEN DRIVE — free-roam snowmobiling across a big open snowy valley: carve powder fields, boost across the frozen lake, catch air off drift ramps and thread the village streets — style points with combos to ×8, no track and no laps.",
+   "path": "https://bparlette.github.io/Hawk2/games/snowmobile-open-drive/",
+   "title": "SNOWMOBILE OPEN DRIVE",
+   "orientation": "portrait"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "arcade",
+   "note": "THE ARCADE — every Dec 2 game in one cabinet: 16 cabinets, 32 games — the whole snow suite, Punch Line, both CLOBBER-OUT!! editions and the Winter Arcade + Atholton multicarts. Tap a tile and play the game right inside the cabinet.",
+   "path": "https://bparlette.github.io/Hawk2/games/arcade/",
+   "title": "THE ARCADE",
+   "orientation": "portrait"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "ice-skate",
+   "note": "ICE SKATE — free skating on the frozen town pond at dusk: real push-glide momentum that coasts when you let go, carve turns for spray, jump and spin — settle the landing to chain combos up to ×8, fight it and you are on your backside with stars circling.",
+   "path": "https://bparlette.github.io/Hawk2/games/ice-skate/",
+   "title": "ICE SKATE",
+   "orientation": "portrait"
   }
  ]
 }
