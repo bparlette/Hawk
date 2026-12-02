@@ -3935,6 +3935,14 @@
    "path": "https://bparlette.github.io/Hawk2/games/roadkill-chase/",
    "title": "ROADKILL CHASE — FLAT",
    "orientation": "portrait"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "roadkill-rig-nocards",
+   "note": "ROADKILL RIG — NO CARDS: Hark's original wasteland van chase with the pop-up upgrade cards removed — every level-up instantly grants a random feature from the game's own card pool (weapons, passives, evolutions, field repair) with a quick toast naming what you got. No pause, no picking, just drive and shoot.",
+   "path": "https://bparlette.github.io/Hawk2/games/roadkill-rig-nocards/",
+   "title": "ROADKILL RIG — NO CARDS",
+   "orientation": "landscape"
   }
  ]
 }
