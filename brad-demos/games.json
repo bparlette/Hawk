@@ -3967,6 +3967,94 @@
    "path": "https://bparlette.github.io/Hawk2/games/clobber-out-turbo/",
    "title": "CLOBBER-OUT!! TURBO — 16-Bit Boxing",
    "orientation": "portrait"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "sleigh-ride",
+   "note": "SLEIGH RIDE \u2014 endless downhill in the Big Snowman village style: carve past pines, rocks and snowmen, catch air off ramps (130 pts a second of airtime), grab candy canes and presents, thread near-misses \u2014 one crash and it's a YARD SALE. A tucks, B brake-sprays snow everywhere.",
+   "path": "https://bparlette.github.io/Hawk2/games/sleigh-ride/",
+   "title": "SLEIGH RIDE",
+   "orientation": "portrait"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "avalanche-bowling",
+   "note": "AVALANCHE BOWLING \u2014 pack and grow a snowball Big Snowman-style until it passes the 2-metre gate, then roll it down a 430 m slope: kids, benches, fences, snowmen and doghouses stick and tumble from the start, cars once you're \u00d8 4.2 m, whole houses at \u00d8 6.5 m. Cartoon slapstick \u2014 nobody's hurt \u2014 and the lodge score card keeps the tally.",
+   "path": "https://bparlette.github.io/Hawk2/games/avalanche-bowling/",
+   "title": "AVALANCHE BOWLING",
+   "orientation": "portrait"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "light-it-up",
+   "note": "LIGHT IT UP! \u2014 walk Big Snowman's snowy village at dusk holding A to spool real draped light strands with plugs: 91 decoratable chalets, fences, pines, lamps and the big tree before the 2:30 midnight timer. Every decorated home buys time back; fill the GLOW meter for the TOWN LIT celebration. B dashes.",
+   "path": "https://bparlette.github.io/Hawk2/games/light-it-up/",
+   "title": "LIGHT IT UP!",
+   "orientation": "portrait"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "winter-arcade",
+   "note": "WINTER ARCADE 8-IN-1 \u2014 Cherie's 8-bit snow multicart (bake-off entry): Sleigh Run, Avalanche Bowl, Snowball Brawl, Xmas Lights, Snow Plow, Ice Fishing, Snowman Build and Pond Slapshot, all starring the Dave's Crew faces, with house gptouch controls added \u2014 stick, A action, B dash.",
+   "path": "https://bparlette.github.io/Hawk2/games/winter-arcade/",
+   "title": "WINTER ARCADE \u2014 8-IN-1",
+   "orientation": "landscape"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "snowball-brawl",
+   "note": "SNOWBALL BRAWL '87 \u2014 8-bit snowball arena brawler with the CLOBBER-OUT!! roster heads (bake-off entry): stick to move, A throws \u2014 hold to charge a mega-ball with auto-aim on the nearest rival \u2014 B combat-rolls through the snow.",
+   "path": "https://bparlette.github.io/Hawk2/games/snowball-brawl/",
+   "title": "SNOWBALL BRAWL '87",
+   "orientation": "landscape"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "snow-plow",
+   "note": "SNOW PLOW \u2014 the same way the snowball cleans up snow, so does the plow: drive the buried town's streets scraping snow off the pavement into growing windrows, haul full blades to the dump lots to bank 3\u00d7 points, and clear 85% of town before the 2:30 blizzard hits.",
+   "path": "https://bparlette.github.io/Hawk2/games/snow-plow/",
+   "title": "SNOW PLOW",
+   "orientation": "portrait"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "punch-line",
+   "note": "PUNCH LINE \u2014 the 9 Dave's Crew faces, full-body in the ring: slide the lock down the lineup, HOLD A to wind up (longer hold = stronger; stick up = head, neutral = body, down = low), release for exactly one punch \u2014 or hold B for the slow wind-up kick, always right in the balls. The camera zooms on the victim's face; every character has a unique pain reaction per zone, scaled by power. No HP, no losing \u2014 punch forever, per-character hit counters.",
+   "path": "https://bparlette.github.io/Hawk2/games/punch-line/",
+   "title": "PUNCH LINE",
+   "orientation": "portrait"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "atholton",
+   "note": "ATHOLTON \u2014 10-IN-1 8-bit school arcade (bake-off entry): Gym Dodgeball, Royal Rumble, Food Fight, Paperboy BMX, 8-Bit Kart, Locker Pop, Balloon Blast, Rooftop Sumo, Hallway Brawl and Yearbook Fight \u2014 the Dave's Crew faces with house gptouch controls; Locker Pop keeps tap-to-tag.",
+   "path": "https://bparlette.github.io/Hawk2/games/atholton/",
+   "title": "ATHOLTON \u2014 10-IN-1",
+   "orientation": "landscape"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "present-drop",
+   "note": "PRESENT DROP \u2014 fly the sleigh over the snowy village at dusk and drop presents down chimneys: time the fall and the arc, let the wind drift them, and build chimney-hit streaks before the presents run out.",
+   "path": "https://bparlette.github.io/Hawk2/games/present-drop/",
+   "title": "PRESENT DROP",
+   "orientation": "portrait"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "ski-it",
+   "note": "SKI IT! \u2014 carve the slalom: rhythm carving builds speed and rooster-tail spray, thread every gate pair (a miss costs time and your streak), dodge pines, rocks and slow skiers, catch air off the rollers. A tucks for speed, B hockey-stops in a fan of snow.",
+   "path": "https://bparlette.github.io/Hawk2/games/ski-it/",
+   "title": "SKI IT!",
+   "orientation": "portrait"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "snow-fort-siege",
+   "note": "SNOW FORT SIEGE \u2014 snowball-catapult artillery across a snowy valley: set angle and power along the dotted arc, ride the wind, and knock the rival fort apart block by block \u2014 buried kids pop out as it crumbles \u2014 before their return fire dismantles yours.",
+   "path": "https://bparlette.github.io/Hawk2/games/snow-fort-siege/",
+   "title": "SNOW FORT SIEGE",
+   "orientation": "portrait"
   }
  ]
 }
