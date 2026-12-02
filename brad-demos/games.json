@@ -3919,6 +3919,14 @@
    "path": "https://bparlette.github.io/Hawk2/games/punch-out/",
    "title": "STAR PUNCH!!",
    "orientation": "portrait"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "roadkill-chase-stacked",
+   "note": "ROADKILL CHASE — STACKED (bake-off entry): twin-stick infinite desert chase — left stick drives, right stick aims the auto-fire. A swarm of 5-50 raider cars rides your tail, pulls alongside and cuts in front, all shooting; blow them up, chain the red barrels, grab hearts and wrenches. Every car is rendered as a sprite stack for fake-3D height, built from Cherie's sprite sheets.",
+   "path": "https://bparlette.github.io/Hawk2/games/roadkill-chase-stacked/",
+   "title": "ROADKILL CHASE — STACKED",
+   "orientation": "portrait"
   }
  ]
 }
