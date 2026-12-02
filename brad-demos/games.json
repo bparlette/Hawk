@@ -3927,6 +3927,14 @@
    "path": "https://bparlette.github.io/Hawk2/games/roadkill-chase-stacked/",
    "title": "ROADKILL CHASE — STACKED",
    "orientation": "portrait"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "roadkill-chase",
+   "note": "ROADKILL CHASE — FLAT (bake-off entry): twin-stick infinite desert chase — left stick drives, right stick aims the auto-fire, half-sensitivity controls so it holds a line and swoops. A swarm of 5-50 raider cars rides your tail, pulls alongside and cuts in front, all shooting; blow them up, chain the red barrels, grab hearts and wrenches. Cherie's sprite sheets used exactly as-is.",
+   "path": "https://bparlette.github.io/Hawk2/games/roadkill-chase/",
+   "title": "ROADKILL CHASE — FLAT",
+   "orientation": "portrait"
   }
  ]
 }
