@@ -4143,6 +4143,14 @@
    "path": "https://bparlette.github.io/Hawk2/games/christmas-lights-man/",
    "title": "CHRISTMAS LIGHTS MAN",
    "orientation": "portrait"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "rodeo-clown",
+   "note": "RODEO CLOWN — you're the clown, not the rider — a dusk rodeo arena where the bull throws its rider and stalks him: taunt to steal the bull's charge onto you, then dive at the last instant. Near-miss style tiers (CLOSE +50, GRAZING +150, KISSED DIRT +300 with your closest call tracked in cm), rescues +200, three lives, faster bulls each round and a second bull from round 4. Crowd gasps and roars are the score feedback.",
+   "path": "https://bparlette.github.io/Hawk2/games/rodeo-clown/",
+   "title": "RODEO CLOWN",
+   "orientation": "portrait"
   }
  ]
 }
