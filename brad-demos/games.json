@@ -4135,6 +4135,14 @@
    "path": "https://bparlette.github.io/Hawk2/games/rig-battle/",
    "title": "RIG BATTLE",
    "orientation": "portrait"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "christmas-lights-man",
+   "note": "CHRISTMAS LIGHTS MAN — the Domino Man formula on snowy rooftops — he auto-runs the ridges of a dark moonlit village and auto-jumps the gaps; on each roof you steer his pace while he auto-hangs a sagging strand of lights along the eave. Chimneys, antennas and ice patches tear gaps in the strand, and three wide gaps need a timed leap. At the last roof he plugs the cord in, the camera pulls back to the whole village, and the light wave sweeps house to house — torn strands stay dark. Graded S–D on bulbs, fully-lit houses, and strand completeness.",
+   "path": "https://bparlette.github.io/Hawk2/games/christmas-lights-man/",
+   "title": "CHRISTMAS LIGHTS MAN",
+   "orientation": "portrait"
   }
  ]
 }
