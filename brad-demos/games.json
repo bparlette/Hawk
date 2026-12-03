@@ -4127,6 +4127,14 @@
    "path": "https://bparlette.github.io/Hawk2/games/skipping-stone/",
    "title": "SKIPPING STONE",
    "orientation": "portrait"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "rig-battle",
+   "note": "RIG BATTLE — the exact Roadkill Rig — No Cards rig (gun, flamethrower, claw saws, same physics and level-3 weapon stats) dropped into a ~1,090 m open world with 6 AI rigs in a true free-for-all: they hunt the nearest rig, each other included. Minimap + labeled enemy arrows, kill feed, smoke/fire/char wrecks that stay on the field, spectate-the-leader when you're wrecked, last rig standing takes the crown. A = gun, B = flamethrower, A+B = claw swipe.",
+   "path": "https://bparlette.github.io/Hawk2/games/rig-battle/",
+   "title": "RIG BATTLE",
+   "orientation": "portrait"
   }
  ]
 }
