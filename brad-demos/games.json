@@ -4167,6 +4167,22 @@
    "path": "https://bparlette.github.io/Hawk2/games/glacier-kayak/",
    "title": "GLACIER KAYAK",
    "orientation": "portrait"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "slime-split",
+   "note": "SLIME SPLIT — hit a slime and it splits in two. Big to medium to small to pop — every swing makes the problem worse before it gets better. Chain pops for combo multipliers, dash out when the split gets out of hand, three hearts. Spiky slimes from wave 3, a gold one from wave 5. Graded S–D.",
+   "path": "https://bparlette.github.io/Hawk2/games/slime-split/",
+   "title": "SLIME SPLIT",
+   "orientation": "portrait"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "dragon-sneeze",
+   "note": "DRAGON SNEEZE — you're a baby dragon and your one verb is sneezing fire. Knights march in with nets; roast them in bunches, but hold your fire when a sheep wanders into the cone — roast one and it costs points and a heart. Hold the button to charge a bigger sneeze, but a full sneeze always goes off on its own. Shield knights need a charged blast. Graded S–D.",
+   "path": "https://bparlette.github.io/Hawk2/games/dragon-sneeze/",
+   "title": "DRAGON SNEEZE",
+   "orientation": "portrait"
   }
  ]
 }
