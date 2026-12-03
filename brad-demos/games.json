@@ -4151,6 +4151,14 @@
    "path": "https://bparlette.github.io/Hawk2/games/rodeo-clown/",
    "title": "RODEO CLOWN",
    "orientation": "portrait"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "lighthouse",
+   "note": "LIGHTHOUSE — a night coast from above — ships steer toward your beam, so you shepherd merchants around the reefs into the harbor; but the pirate ship follows the light too. Flash ships forward, kill the beam and let everyone drift, or walk the pirate straight onto the rocks for a bounty. A night is two and a half minutes of waves; three wrecked merchants ends it early. Graded S–D on ships saved.",
+   "path": "https://bparlette.github.io/Hawk2/games/lighthouse/",
+   "title": "LIGHTHOUSE",
+   "orientation": "portrait"
   }
  ]
 }
