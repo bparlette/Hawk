@@ -4103,6 +4103,14 @@
    "path": "https://bparlette.github.io/Hawk2/games/roadkill-derby/",
    "title": "ROADKILL DERBY",
    "orientation": "portrait"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "iron-ring-94",
+   "note": "IRON RING '94 — 16-bit 2.5D side-scroller boxing, built by Google's Antigravity agent in Colab from the prompt 'Create a 16-bit boxing game, side-scroller style, 2.5D, not Punch-Out style': a side-on scrolling ring with full depth movement, a 4-bout circuit across 4 venues, slip-dash counters, a timed parry, the Cyclone Haymaker super, and an FM synth soundtrack. Our gptouch polish: stick moves in 2.5D and flicks to slip-dash, A jab, B cross / hold to guard, A+B uppercut/super.",
+   "path": "https://bparlette.github.io/Hawk2/games/iron-ring-94/",
+   "title": "IRON RING '94",
+   "orientation": "portrait"
   }
  ]
 }
