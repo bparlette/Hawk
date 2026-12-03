@@ -4183,6 +4183,14 @@
    "path": "https://bparlette.github.io/Hawk2/games/dragon-sneeze/",
    "title": "DRAGON SNEEZE",
    "orientation": "portrait"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "spider-web",
+   "note": "SPIDER WEB \u2014 you're the spider at the center of your web. Flies fly straight at you \u2014 shoot webbing to wrap them where they stand, then eat them before they break free in five seconds. Wasps take two hits, fat beetles three. Three bites ends the run. Graded S\u2013D.",
+   "path": "https://bparlette.github.io/Hawk2/games/spider-web/",
+   "title": "SPIDER WEB",
+   "orientation": "portrait"
   }
  ]
 }
