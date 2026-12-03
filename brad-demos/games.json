@@ -4223,6 +4223,30 @@
    "path": "https://bparlette.github.io/Hawk2/games/alien-vacuum/",
    "title": "ALIEN VACUUM",
    "orientation": "portrait"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "portal-plumber",
+   "note": "PORTAL PLUMBER \u2014 holes crack open in the floor and monsters climb out for your crystal. You have three lids. Cap a hole, and the thing underneath eventually pops the lid off; swing a carried lid to bop a monster back down its hole. Three crystal smashes ends the run. Graded S\u2013D.",
+   "path": "https://bparlette.github.io/Hawk2/games/portal-plumber/",
+   "title": "PORTAL PLUMBER",
+   "orientation": "portrait"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "crane-claw",
+   "note": "CRANE CLAW \u2014 a claw machine from the claw's point of view \u2014 ten drops, a physics pile of prizes, and a golden duck buried at the bottom. Grip is honest: dead-center holds, edge grabs slip, and jerky carrying shakes a prize loose. Every prize banked makes the claw stronger. Graded S\u2013D.",
+   "path": "https://bparlette.github.io/Hawk2/games/crane-claw/",
+   "title": "CRANE CLAW",
+   "orientation": "portrait"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "ice-dragon",
+   "note": "ICE DRAGON \u2014 lava golems melt a trail across your frozen lake toward your ice castle. Breathe frost to cool them into statues that sink through the ice \u2014 and spray their melt trails shut again. A golem standing in water freezes four times faster. Three castle burns ends the run. Graded S\u2013D.",
+   "path": "https://bparlette.github.io/Hawk2/games/ice-dragon/",
+   "title": "ICE DRAGON",
+   "orientation": "portrait"
   }
  ]
 }
