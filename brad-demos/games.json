@@ -4087,6 +4087,22 @@
    "path": "https://bparlette.github.io/Hawk2/games/ice-skate/",
    "title": "ICE SKATE",
    "orientation": "portrait"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "iron-knuckle-94",
+   "note": "IRON KNUCKLE '94 — 16-bit arcade boxing, Super Punch-Out style, built by Google's Antigravity agent in Colab from the bare prompt 'Create a 16-bit boxing game': a 3-bout championship circuit — 'Glass Jaw' Joey Valentino, 'El Toro' Hector Ramirez with his unblockable Bull Charge, and champion 'Iron' Viktor Volkov — with high/low guard reads, timed dodges that earn counter stars, guard-crushing Star Uppercuts, knockdowns with a referee 10-count and mash-to-rise, CRT scanlines and a chiptune soundtrack. Our gptouch polish: stick flick dodges, hold down to block, A head shots, B body blows, A+B Star Uppercut.",
+   "path": "https://bparlette.github.io/Hawk2/games/iron-knuckle-94/",
+   "title": "IRON KNUCKLE '94",
+   "orientation": "portrait"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "roadkill-derby",
+   "note": "ROADKILL DERBY — the Roadkill Chase fleet (all 13 top-down sprites, byte-exact) in a dirt-bowl demolition derby: wobbly springy crash physics with squash, tilt, screen shake and hitstop, parts flying off as damage accrues, smoke thickening to flames. Six rival AI cars charge with lead prediction, back up and re-charge after hits, and limp off when wrecked. Score is damage you deal × combo up to ×8, KO +250 — last truck standing or top score when the 2:00 clock ends.",
+   "path": "https://bparlette.github.io/Hawk2/games/roadkill-derby/",
+   "title": "ROADKILL DERBY",
+   "orientation": "portrait"
   }
  ]
 }
