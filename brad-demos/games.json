@@ -4199,6 +4199,14 @@
    "path": "https://bparlette.github.io/Hawk2/games/one-more-floor/",
    "title": "ONE MORE FLOOR",
    "orientation": "portrait"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "zombie-flowers",
+   "note": "ZOMBIE FLOWERS — zombie flowers crawl at your pumpkin patch, and your water gun cures them — soak one and it blooms, happy and rooted. But bloomed flowers get thirsty: let one wilt and it turns zombie again. Big roses from wave 4 need a long soak. Three pumpkins chewed ends the run. Graded S–D.",
+   "path": "https://bparlette.github.io/Hawk2/games/zombie-flowers/",
+   "title": "ZOMBIE FLOWERS",
+   "orientation": "portrait"
   }
  ]
 }
