@@ -4159,6 +4159,14 @@
    "path": "https://bparlette.github.io/Hawk2/games/lighthouse/",
    "title": "LIGHTHOUSE",
    "orientation": "portrait"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "glacier-kayak",
+   "note": "GLACIER KAYAK — a 2,000 m kayak descent down a milky-turquoise fjord in three reaches, dodging bergs — and the glaciers calve. A cracking wall warns you, a slab crashes in, and a bore wave rolls down the fjord: brace and carve onto its crest to surf at double speed for chained points, surge through it, or get swamped in the churn and lose hull. Three hits ends the run; graded S–D on distance, waves surfed, and best chain.",
+   "path": "https://bparlette.github.io/Hawk2/games/glacier-kayak/",
+   "title": "GLACIER KAYAK",
+   "orientation": "portrait"
   }
  ]
 }
