@@ -4111,6 +4111,14 @@
    "path": "https://bparlette.github.io/Hawk2/games/iron-ring-94/",
    "title": "IRON RING '94",
    "orientation": "portrait"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "domino-man",
+   "note": "DOMINO MAN — a beautiful revival of the cult PS1 game No One Can Stop Mr. Domino: sprint a 60-second loop through a painted dusk town laying a gleaming domino trail through golden rings and six set pieces (piano, parked car, wedding cake, rocket, bowling lane, fountain), then topple it and chase the chain — every domino scores, set pieces pay off as the chain reaches them, and a stumble gap breaks the run. Graded S–D on the breakdown card.",
+   "path": "https://bparlette.github.io/Hawk2/games/domino-man/",
+   "title": "DOMINO MAN",
+   "orientation": "portrait"
   }
  ]
 }
