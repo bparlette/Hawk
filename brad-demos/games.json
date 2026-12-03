@@ -4247,6 +4247,14 @@
    "path": "https://bparlette.github.io/Hawk2/games/ice-dragon/",
    "title": "ICE DRAGON",
    "orientation": "portrait"
+  },
+  {
+   "category": "Other games",
+   "id": "haruko-waits",
+   "note": "HARUKO WAITS \u2014 a full 3D first-person psychological anime horror game in the browser (upstream open project by deqwreew-oss): explore Haruko's pastel apartment as it quietly turns wrong \u2014 endless corridor, dreamcore fragments, anomalies. Three.js + WebGL 2, full RU/EN voice (224 lines each). Best on desktop (WASD + mouse); phone gets the house touch layer \u2014 stick to walk, USE to interact, RUN to sprint, drag right side to look.",
+   "path": "https://bparlette.github.io/Hawk2/games/haruko-waits/",
+   "title": "HARUKO WAITS",
+   "orientation": "landscape"
   }
  ]
 }
