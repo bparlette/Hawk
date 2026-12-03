@@ -4207,6 +4207,14 @@
    "path": "https://bparlette.github.io/Hawk2/games/zombie-flowers/",
    "title": "ZOMBIE FLOWERS",
    "orientation": "portrait"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "firefly-jar",
+   "note": "FIREFLY JAR \u2014 a dark clearing, one jar. Hold the button to open it glowing \u2014 lit fireflies drift in, but moths dive at the light and slam it shut, stunning you. A full jar of ten gets banked at the porch lantern. One two-minute night, graded S\u2013D.",
+   "path": "https://bparlette.github.io/Hawk2/games/firefly-jar/",
+   "title": "FIREFLY JAR",
+   "orientation": "portrait"
   }
  ]
 }
