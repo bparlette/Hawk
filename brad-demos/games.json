@@ -4119,6 +4119,14 @@
    "path": "https://bparlette.github.io/Hawk2/games/domino-man/",
    "title": "DOMINO MAN",
    "orientation": "portrait"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "skipping-stone",
+   "note": "SKIPPING STONE — you ARE the stone — a golden-hour lake, one verb: tap exactly at water contact to bounce. PERFECT taps (≤50 ms) hold your energy and build combo with gold spray; late taps bleed speed until you dig in and sink. Target ring warms gold as the window opens; lily pads need a flat landing, ducks cost speed, a leaping fish can knock you out of the sky. Chase 100 skips; best saved.",
+   "path": "https://bparlette.github.io/Hawk2/games/skipping-stone/",
+   "title": "SKIPPING STONE",
+   "orientation": "portrait"
   }
  ]
 }
