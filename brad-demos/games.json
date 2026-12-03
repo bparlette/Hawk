@@ -4215,6 +4215,14 @@
    "path": "https://bparlette.github.io/Hawk2/games/firefly-jar/",
    "title": "FIREFLY JAR",
    "orientation": "portrait"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "alien-vacuum",
+   "note": "ALIEN VACUUM \u2014 one verb \u2014 the tractor beam. Hold it to lift cows into your saucer before dawn, but the beam takes whatever is under it: hay bales jam it, and beaming up the farmer costs you points and a cow while he sabotages you from inside. He gets faster with every cow and starts throwing pitchforks. Two minutes a night, graded S\u2013D.",
+   "path": "https://bparlette.github.io/Hawk2/games/alien-vacuum/",
+   "title": "ALIEN VACUUM",
+   "orientation": "portrait"
   }
  ]
 }
