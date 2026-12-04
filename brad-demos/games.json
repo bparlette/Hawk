@@ -4263,6 +4263,22 @@
    "path": "https://bparlette.github.io/Hawk2/games/cavern-of-the-evil-wizard/",
    "title": "CAVERN OF THE EVIL WIZARD",
    "orientation": "portrait"
+  },
+  {
+   "category": "AI Bake-Off",
+   "id": "dragon-sneeze-pixelcore",
+   "note": "DRAGON SNEEZE \u2014 PIXELCORE \u2014 the bake-off conversion: the same baby-dragon sneeze game (roast the net-carrying knights, spare the sheep, charge a blast for shield knights, graded S\u2013D) rebuilt on the pixelcore engine \u2014 computed-light pixel art with depth planes, dynamic shadows and palette-snapped ramps instead of flat canvas fills. Same game, new light.",
+   "path": "https://bparlette.github.io/Hawk2/games/dragon-sneeze-pixelcore/",
+   "title": "Dragon Sneeze \u2014 Pixelcore",
+   "orientation": "portrait"
+  },
+  {
+   "category": "AI Bake-Off",
+   "id": "rig-battle-pixelcore",
+   "note": "RIG BATTLE \u2014 PIXELCORE \u2014 the bake-off conversion: the same free-for-all rig arena (6 AI rigs hunting the nearest rig, minimap, kill feed, wrecks that stay on the field, last rig standing) rebuilt on the pixelcore engine \u2014 computed-light pixel art with depth planes, dynamic shadows and palette-snapped ramps instead of flat canvas fills. Same game, new light.",
+   "path": "https://bparlette.github.io/Hawk2/games/rig-battle-pixelcore/",
+   "title": "Rig Battle \u2014 Pixelcore",
+   "orientation": "portrait"
   }
  ]
 }
