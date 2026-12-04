@@ -4279,6 +4279,14 @@
    "path": "https://bparlette.github.io/Hawk2/games/rig-battle-pixelcore/",
    "title": "Rig Battle \u2014 Pixelcore",
    "orientation": "portrait"
+  },
+  {
+   "category": "AI Bake-Off",
+   "id": "skyfire-42-pixel3d",
+   "note": "SKYFIRE 42 \u2014 PIXEL3D \u2014 the bake-off conversion: the same 1942-style vertical shooter (pick PLANE, TANK or ARCHER, red waves drop POW, loop-the-loop dodge, boss bomber) with the PLANE swapped for the pixel3d jet \u2014 six-view pixel art projected onto a 3D model, pre-rendered into a bank strip and a real barrel-roll loop, quantised to the cabinet palette as native sprites. Same game, new wings.",
+   "path": "https://bparlette.github.io/Hawk2/games/skyfire-42-pixel3d/",
+   "title": "Skyfire 42 \u2014 Pixel3D",
+   "orientation": "portrait"
   }
  ]
 }
