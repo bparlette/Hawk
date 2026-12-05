@@ -4303,6 +4303,14 @@
    "path": "https://bparlette.github.io/Hawk2/games/palm-city-jetski-water/",
    "title": "Palm City — Jetski Water",
    "orientation": "portrait"
+  },
+  {
+   "category": "Viral Demos",
+   "id": "balloon-ward",
+   "note": "BALLOON WARD — a slow-mo balloon-pop shooter built on Hospital Escape's chassis: St. Mercer Memorial's hospital, its parametric cast and the Stribog SMG, re-skinned under a VHS camcorder grade (scanlines, tracking tear, REC clock — toggleable). The night staff inflated: balloon orderlies, doctors and patients drift through the cafeteria and Ward 2, and when you shoot them they POP — rubber shards and fluttering latex scraps, no gore, just latex and air. Chain pops build the combo, headshots pop bigger. SLO-MO is the core verb: drop the ward to 0.25x while your aim stays live — pitch-dropped audio, hanging tracers, a micro hitstop pulse on every pop — and pops refill the meter. Wave-survival score attack; score and best chain persist.",
+   "path": "https://bparlette.github.io/Hawk2/games/balloon-ward/",
+   "title": "Balloon Ward",
+   "orientation": "landscape"
   }
  ]
 }
