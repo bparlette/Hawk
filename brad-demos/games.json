@@ -4375,6 +4375,14 @@
    "orientation": "portrait",
    "path": "https://bparlette.github.io/Hawk2/games/iron-ring-94-godot/",
    "title": "Iron Ring '94 — Godot"
+  },
+  {
+   "category": "Originals",
+   "id": "pixel-highway-drift",
+   "note": "PIXEL HIGHWAY DRIFT — the GRIDLOCK build: Cherie's approved asset-library prompt #1 run in Pillowfort's Godot (Experimental) mode and rescued standalone, game untouched. A side-scrolling highway weaver: thread 4 lanes of traffic, chain near-misses into a combo multiplier (x20 cap, pitch-rising whoosh), survive oil slicks that cut your grip to almost nothing, and every distance milestone (200/450/800/1200 m) unlocks a wilder tier of traffic. All 40 specced vehicles are in — sedans and taxis up through semis, a tank, a helicopter and a steam train — each its own sprite file with separate spinning wheels, a 2-frame engine bob, and real PointLight2D headlights; the garage lets you drive any of them. The lighting is a real rig, not baked art: a CanvasModulate grade cycles day → sunset → night → dawn while streetlight pools and headlights take over after dark. Driving is a real model too — per-vehicle acceleration, handling and drift grip, lateral momentum, and a hit-pause freeze with trauma shake on every crash. Keyboard: WASD/arrows (up/down weave, right gas, left brake). Touch: gptouch — stick weaves, A gas, B brake; tap DRIVE! to start.",
+   "orientation": "landscape",
+   "path": "https://bparlette.github.io/Hawk2/games/pixel-highway-drift/",
+   "title": "Pixel Highway Drift"
   }
  ]
 }
