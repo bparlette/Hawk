@@ -4439,6 +4439,14 @@
    "orientation": "landscape",
    "path": "https://bparlette.github.io/Hawk2/games/creature-derby/",
    "title": "Creature Derby"
+  },
+  {
+   "category": "Originals",
+   "id": "skyward-archipelago",
+   "note": "SKYWARD ARCHIPELAGO — the ACE LANE prompt run in Pillowfort's Standard engine (Phaser 4.2.1 + TypeScript, full src/ shipped in the export) and rescued standalone, game untouched. A vertical ocean shmup over coral atolls: all 12 brief units fly as separate UP-pointing sprite sheets (fighter jet, biplane, helicopter, passenger plane, hot-air balloon, rocket, UFO, speedboat, sailboat, pirate ship, submarine) plus the signature DIVE-BOMBER — it perches, paints a pulsing red warning line + target reticle on you for 1.05 s (tracks you for the first 60%, then locks) with a warning siren, then commits to an accelerating dive. The submarine glides submerged, surfaces through a 4-frame sequence, fires only while surfaced for 3.2 s, then dives again. Enemies never fly straight: cubic-Bezier swoops, sine weaves, Lissajous hover-orbits, accelerating rocket curves — all eased, rotation on the velocity tangent. Boss every 5 waves: the SKY-DREADNOUGHT (110 HP, figure-8 patrol, 3 rotating barrage patterns, HP bar, tier scaling) — and boss waves are the DUSK waves: the palette cycles dawn (waves 1-2) -> noon (3-4) -> dusk (5) per 5-wave loop via lerped ocean/island tints, a SCREEN-blend grade and sun haze; muzzle flashes and explosions light the water with additive glow pools (no dynamic light pipeline — faked, and it reads great). Tidal-current channels shove your plane sideways (chevron bands, HUD warning). The passenger plane is an ALLY: it flies UP through the war zone and drops the Spread Shot crate (+500) — spread levels 1-4, MAX at 4. Classic rules from the brainstorm: 3 heart lives, a hit costs a life and a spread level. Keyboard: WASD/arrows fly, Space/Z/J fire (auto-fire default ON, F toggles), M mute, Enter/Space start. Touch: gptouch — stick flies, FIRE / OK buttons, quick tap = OK. High score persists (localStorage standalone).",
+   "orientation": "portrait",
+   "path": "https://bparlette.github.io/Hawk2/games/skyward-archipelago/",
+   "title": "Skyward Archipelago"
   }
  ]
 }
