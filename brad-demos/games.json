@@ -4415,6 +4415,14 @@
    "orientation": "landscape",
    "path": "https://bparlette.github.io/Hawk2/games/hoopblaze/",
    "title": "Hoop Blaze Arcade"
+  },
+  {
+   "category": "Originals",
+   "id": "everything-hates-you",
+   "note": "EVERYTHING HATES YOU! — CRUTCH BOY — the portrait dodge-'em-up (walk 500 m home while trees, hydrants, signs, sprinklers and manholes ambush you; hits build RAGE, near misses build combo) with its code-drawn hero reskinned as crutch boy, Hawk2 edition. The whole reskin is one drawHero swap in the game's own chunky shape idiom, gameplay and input untouched: shaggy blond jagged-fringe hair (no more headband), white t-shirt with sleeve caps, black shorts, and an aluminium underarm crutch under each arm that he walks ON — the tips alternate plant/lift in sync with his walk cycle and both lift when he's knocked back, bare arms angled out to the grips. His right leg (screen-left) is the cast leg: short skin thigh, white top band, bright-red cast, toes peeking out, striding stiffly at 0.3x while the other leg strides fully in a dark sneaker with a white sole. The rage-flush face is preserved — it's gameplay feedback. Touch: the game's built-in gptouch floating stick (drag left side) merged with WASD/arrows.",
+   "orientation": "portrait",
+   "path": "https://bparlette.github.io/Hawk2/games/everything-hates-you/",
+   "title": "Everything Hates You! — Crutch Boy"
   }
  ]
 }
