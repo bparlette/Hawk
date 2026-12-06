@@ -4351,6 +4351,22 @@
    "orientation": "portrait",
    "path": "https://bparlette.github.io/Hawk2/games/one-stroke-strike-normal/",
    "title": "One Stroke Strike — Normal Engine"
+  },
+  {
+   "category": "Originals",
+   "id": "canvas-crown-knockout",
+   "note": "CANVAS CROWN KNOCKOUT — the Punch-Out-style arcade boxing game Cherie had Pillowfort build in its Godot (Experimental) mode, rescued as a standalone Godot 4.5 web build. You are Kid Crimson, seen from behind the shoulders: dodge, block, jab and hook through 3 circuit bouts (Bulk Bruiser, Volt Viper, Ironclad) to the champion Crownbreaker. The heart of it is the tell — when an opponent flashes gold mid-windup, counter-punch in that instant to bank a Star and +2 hearts, then spend the Star on an uppercut that shatters any guard. Hearts are the stamina economy: punching a guard and blocking heavy shots cost them, dodges and clean hits earn them back; run dry and you're exhausted. 3 rounds a bout, 10-counts, TKO at 3 knockdowns in a round, judges' scorecards if it goes the distance, and a button-mash recovery when you're down. Keyboard: A/D dodge, S block, J/K jab, U/I hook, Space star uppercut. Touch: gptouch overlay mirroring Pillowfort's own gamepad layout (stick = dodge/block, STAR / HOOK / JAB L / JAB R buttons). Circuit progress doesn't persist between visits standalone.",
+   "orientation": "landscape",
+   "path": "https://bparlette.github.io/Hawk2/games/canvas-crown-knockout/",
+   "title": "Canvas Crown Knockout"
+  },
+  {
+   "category": "Originals",
+   "id": "skybound-ace",
+   "note": "SKYBOUND ACE — a vertical-scrolling ocean dogfight shmup from Pillowfort's Standard engine (Phaser 4 + TypeScript), shipped standalone with Phaser vendored into the page — no Pillowfort host, no CDN. You fly a prop fighter over an endless scrolling ocean against escalating waves: scouts weave and fire, dive bombers paint a red dashed telegraph line and a pulsing crosshair on your position before they commit to the dive, and from wave 3 aces sweep the top of the screen with aimed twin shots. 3 lives, wave banners, floating score popups, and an arcade leaderboard with 3-letter initials (pre-seeded with house scores — ACE's 3500 is the mark). Keyboard: WASD/arrows to fly, Space to fire. Touch: gptouch overlay (stick to fly, FIRE button to shoot, OK to start/confirm — the initials board is driven by the stick and OK). High scores save in your browser.",
+   "orientation": "portrait",
+   "path": "https://bparlette.github.io/Hawk2/games/skybound-ace/",
+   "title": "Skybound Ace"
   }
  ]
 }
