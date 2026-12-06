@@ -4423,6 +4423,14 @@
    "orientation": "portrait",
    "path": "https://bparlette.github.io/Hawk2/games/everything-hates-you/",
    "title": "Everything Hates You! — Crutch Boy"
+  },
+  {
+   "category": "Originals",
+   "id": "plain-stampede-roundup",
+   "note": "PLAIN STAMPEDE ROUNDUP — the STAMPEDE! prompt run in Pillowfort's Godot (Experimental) mode and rescued standalone, game untouched. Ride your horse alongside a scrolling stampede and lasso each round's target species — quota 3–5 before the 65 s clock dies; a clear pays +14 s and a growing round bonus. Wrong species: combo reset, −2 s, a 0.55 s rope tangle, and the animal released STARTLED. All 29 specced species are in as separate 4-frame sprite sheets — dog, cat, horse, cow, pig, sheep, chicken, duck, frog, snake, spider, bee, butterfly, bird, owl, bat, penguin, fish, shark, octopus, crab, turtle, mouse, rabbit, bear, dragon, unicorn, T-rex, triceratops — plus an unrequested bonus fox rounding the roster to 30. Movement is body-true and stride-coupled: animation phase advances by distance travelled over each species' own stride length, so nothing foot-slides — hoppers move only while airborne through crouch/launch/apex/land poses, the snake slithers with a sine body-lift, flyers flap harder as they climb, the fish arcs out of the water and the shark fin-swims half-submerged before breaching with a toothy lunge frame. Every creature runs a stamina state machine (CRUISE / SPRINT / TIRED / STARTLED) with eased acceleration. A 78 s weather cycle grades Sunrise → Noon → Storm-dark under every run, lightning startling the herd. Keyboard: arrows/WASD ride, Space jump, J lasso (auto-aim). Touch: gptouch — stick rides, A jumps, B lassos, and taps forward as click-aim lasso or menu taps.",
+   "orientation": "landscape",
+   "path": "https://bparlette.github.io/Hawk2/games/plain-stampede-roundup/",
+   "title": "Plain Stampede Roundup"
   }
  ]
 }
