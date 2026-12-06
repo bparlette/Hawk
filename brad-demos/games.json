@@ -4335,6 +4335,22 @@
    "orientation": "portrait",
    "path": "https://bparlette.github.io/Hawk2/games/one-stroke-strike/",
    "title": "One Stroke Strike"
+  },
+  {
+   "category": "Originals",
+   "id": "one-stroke-strike-big-head",
+   "note": "ONE STROKE STRIKE — BIG HEAD MODE — the same Pillowfort Godot beat-'em-up as #385, re-exported after Cherie had Pillowfort add big head mode: a HEAD SIZE toggle on the title screen and in the HUD blows every enemy's head up to 2.1x (the hero's head stays normal — only the thugs get the treatment), and a FACE button cycles five swappable enemy heads (beanie, mohawk, shades, bruiser, cyber). This export is not just #385 plus heads: the thugs fight back now (you have HP and can be hurt), there is a pit, a miniboss Enforcer and a final Overlord boss, and the rooftop arenas and second level from the first export are gone — one 3-block street, climbed on piles of the bodies you KO. Godot 4.5 web build with the same gptouch touch overlay as #385 (floating stick, A = strike/hold to charge or helicopter-grab, B = jump, tap = start). Records don't persist between visits.",
+   "orientation": "portrait",
+   "path": "https://bparlette.github.io/Hawk2/games/one-stroke-strike-big-head/",
+   "title": "One Stroke Strike — Big Head Mode"
+  },
+  {
+   "category": "AI Bake-Off",
+   "id": "one-stroke-strike-normal",
+   "note": "ONE STROKE STRIKE — NORMAL ENGINE — the control experiment: the same game rebuilt from a prompt in Pillowfort's NORMAL engine instead of its Godot mode. Under the hood it is Phaser 4 + TypeScript with everything hand-rolled (no physics engine), shipped here with Phaser vendored in and the gptouch touch overlay added so it runs standalone. Same street, same one-button strike idea, wave-based arena fights instead of the roaming street — and it plays noticeably flatter: instant on/off movement with no acceleration, a much smaller hitstop/shake ladder, and none of the Godot version's signature body-pile climbing (the KO'd thugs here just fall down). Cherie's verdict on the original: 'wasn't nearly as good or fun to play.' Kept playable side by side with the Godot builds (#385, #386) as the engine comparison. It has its own big-head toggle and enemy face picker too. WASD/arrows + Space jump + J strike, or touch.",
+   "orientation": "portrait",
+   "path": "https://bparlette.github.io/Hawk2/games/one-stroke-strike-normal/",
+   "title": "One Stroke Strike — Normal Engine"
   }
  ]
 }
