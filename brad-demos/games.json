@@ -4431,6 +4431,14 @@
    "orientation": "landscape",
    "path": "https://bparlette.github.io/Hawk2/games/plain-stampede-roundup/",
    "title": "Plain Stampede Roundup"
+  },
+  {
+   "category": "Originals",
+   "id": "creature-derby",
+   "note": "CREATURE DERBY — all 30 Plain Stampede Roundup creatures race 8-wide with their real, body-true gaits, built entirely from the extracted Stampede library (the 30 real sheets and roster data carried over verbatim: locomotion class, stride length, world height 26 px bee → 128 px dragon, sprint/tired multipliers). Animation is stride-coupled — phase advances by distance travelled over each creature's own stride length, so nothing slides: hoppers move only while airborne through crouch/launch/apex/land poses, the snake slithers with a sine body-lift, flyers flap from airspeed plus climb effort, and the fish and shark swim the creek lane along the track and breach in arcs. Your only verb is URGE: pick a creature in the stable, then hold to sprint — the tank drains 0.48/s and an empty tank locks you TIRED until it refills to 40%, so the whole race is when to spend it. AI racers run Stampede's stamina machine (CRUISE / SPRINT / TIRED / STARTLED); raw speeds 82–275 compress into a 168–268 band × per-heat form so every gait can win. Meeting format: Heat 1 at sunrise (top 6 advance) → Heat 2 at noon → the Final in a storm against the 7 strongest raw speeds in the library, with gusts that blow back the small and winged, lightning that startles the field, photo-finish slow-mo at the line, lead-change commentary, and fame by placement that persists between sessions. Touch: gptouch — A (URGE) is Space held, B (GO) is Enter, menu taps forward to the canvas; audio-unlock included for iOS.",
+   "orientation": "landscape",
+   "path": "https://bparlette.github.io/Hawk2/games/creature-derby/",
+   "title": "Creature Derby"
   }
  ]
 }
