@@ -4319,6 +4319,14 @@
   "path": "https://bparlette.github.io/Hawk2/games/draw-my-gun/",
   "title": "Draw My Gun",
   "orientation": "portrait"
- }
+ },
+  {
+   "category": "AI Bake-Off",
+   "id": "skyfire-jet-dogfight",
+   "note": "SKYFIRE JET — DOGFIGHT CUT — the alternate iteration-2 cut of the Air Crisis mission, kept playable side by side with the main Skyfire Jet at Cherie's call ('keep both'): Moth's mix — measured merge/extend/reengage dogfight AI (real head-on passes and real time on the bandit's tail), 2.6x bullets and 2x missiles with glow and smoke, a phase-driven procedural music sequencer, 10 islands and 26 bonus ground targets (fuel depots, radar sites, AA guns, hangars). Both cuts now share the same reworked bank & roll handling: deep banks (~79 deg slow, ~68 deg at full boost) on a critically-damped roll spring, and the bank itself drives the turn. Same carrier, same mission — a different hand on the stick.",
+   "orientation": "portrait",
+   "path": "https://bparlette.github.io/Hawk2/games/skyfire-jet-dogfight/",
+   "title": "Skyfire Jet — Dogfight Cut"
+  }
  ]
 }
