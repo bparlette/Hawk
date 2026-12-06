@@ -4399,6 +4399,14 @@
    "orientation": "portrait",
    "path": "https://bparlette.github.io/Hawk2/games/one-stroke-strike-castkid/",
    "title": "One Stroke Strike — Cast Kid"
+  },
+  {
+   "category": "Originals",
+   "id": "neon-demolition-derby",
+   "note": "NEON DEMOLITION DERBY — the BIG BUMPIN' build: Cherie's bumper-arena prompt run in Pillowfort's Godot (Experimental) mode and rescued standalone, game untouched. Eight cars enter a walled fairground arena at night; last car moving wins. All 12 specced cars are in as separate sprites with a named driver in the seat — Timmy's Classic Fairground, Officer Chase's Police Cruiser, Cabby Sal's Checkered Taxi, Johnny Blaze's Flame Hot Rod, Crush Vance's Monster Truck, Scoop Betty's Ice-Cream Truck, Royal Pip's Pumpkin Carriage, Zorp-9's UFO Saucer, Capt. Barnacle's Pirate Ship, Astro Nova's Rocket Car, Slick Rico's Neon Lowrider, Bobo Honk's Circus Clown Car — each with its own speed/weight/bounce stats. Physics is hand-rolled arcade math (no physics engine): momentum impulses, per-car restitution up to 1.45, lateral-grip drift, spin-outs on hard hits, and wall-slam damage when you're flung into the boards. Scoring is chain reactions: if a car you launched slams someone else within 2.4 s, YOU get the points at a rising multiplier, and the two Disco Fever zones double everything — 2X DISCO CHAIN popups, KO bonus 500 (1000 in a zone), 100 HP per car. Every match opens with Cherie's camera rule: the whole arena on screen for the 3-2-1 countdown, then a smooth zoom into the action; get KO'd and it zooms back out so you can watch the rest of the derby. The lighting is a real rig — a CanvasModulate night grade plus 39 real PointLight2Ds: four head/tail lights on every car, the spinning disco ball's hue-cycling center light (its moving spots are additive sprites), pulsing Disco Fever zone lights and ramp glows. Winner takes a confetti-and-fireworks Victory Lap. Keyboard: WASD/arrows drive, Space boost, Esc pause. Touch: gptouch — stick drives/steers, A boosts, B pauses; tap to start (car grid is mouse-pick on desktop; touch starts with your saved car).",
+   "orientation": "landscape",
+   "path": "https://bparlette.github.io/Hawk2/games/neon-demolition-derby/",
+   "title": "Neon Demolition Derby"
   }
  ]
 }
