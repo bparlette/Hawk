@@ -4312,14 +4312,14 @@
    "title": "Balloon Ward",
    "orientation": "landscape"
   },
- {
-  "category": "Viral Demos",
-  "id": "draw-my-gun",
-  "note": "DRAW MY GUN — type any weapon ('banana blaster', 'a gun made of bees', 'grandma's shotgun'), the art robots draw it live (Pollinations, straight from the browser, no key), and its stats roll from how the drawing actually looks: bulk becomes damage, length becomes projectile speed and accuracy, muzzle barrels become fire rate, and the dominant colour becomes the element — red burns, blue freezes, yellow arcs lightning. Bad or blurry generations are machine-rejected (object, centring and sharpness gates) and the vault deals a classic instead, from 12 pre-drawn absurd guns: Banana Blaster, Trout & About, Baguette Cannon, the Cluckinator, Plunger Punisher, Teapot Tyrant and friends. Top-down arena survival on the gptouch standard: floating stick, A fires (auto-aim), B dashes — and between every wave you draw a NEW gun, so no two runs ever carry the same arsenal.",
-  "path": "https://bparlette.github.io/Hawk2/games/draw-my-gun/",
-  "title": "Draw My Gun",
-  "orientation": "portrait"
- },
+  {
+   "category": "Viral Demos",
+   "id": "draw-my-gun",
+   "note": "DRAW MY GUN — type any weapon ('banana blaster', 'a gun made of bees', 'grandma's shotgun'), the art robots draw it live (Pollinations, straight from the browser, no key), and its stats roll from how the drawing actually looks: bulk becomes damage, length becomes projectile speed and accuracy, muzzle barrels become fire rate, and the dominant colour becomes the element — red burns, blue freezes, yellow arcs lightning. Bad or blurry generations are machine-rejected (object, centring and sharpness gates) and the vault deals a classic instead, from 12 pre-drawn absurd guns: Banana Blaster, Trout & About, Baguette Cannon, the Cluckinator, Plunger Punisher, Teapot Tyrant and friends. Top-down arena survival on the gptouch standard: floating stick, A fires (auto-aim), B dashes — and between every wave you draw a NEW gun, so no two runs ever carry the same arsenal.",
+   "path": "https://bparlette.github.io/Hawk2/games/draw-my-gun/",
+   "title": "Draw My Gun",
+   "orientation": "portrait"
+  },
   {
    "category": "AI Bake-Off",
    "id": "skyfire-jet-dogfight",
@@ -4327,6 +4327,14 @@
    "orientation": "portrait",
    "path": "https://bparlette.github.io/Hawk2/games/skyfire-jet-dogfight/",
    "title": "Skyfire Jet — Dogfight Cut"
+  },
+  {
+   "category": "Originals",
+   "id": "one-stroke-strike",
+   "note": "ONE STROKE STRIKE — the pixel-art beat-'em-up rescued out of Google Labs Pillowfort before its promo window closes: Cherie pulled the full Godot project ZIP off Pillowfort herself, and this is the standalone web build (Godot 4.5 export), free of the Pillowfort page forever. Fight through 3 blocks of neon street, then climb to the rooftops — the hook: you pile the bodies of the thugs you KO against walls and climb the heap (Climb Steps 6 per block). Strikes change by range — far lunge, mid hook, close uppercut — tap fast for a flurry, hold to charge or helicopter-grab. Two levels: 3-Block Street and Neon Vertical. WASD/arrows + Space jump + J/Z/click strike. Note: touch overlay was Pillowfort's own and doesn't exist outside it — keyboard/mouse for now; records don't persist between visits.",
+   "orientation": "portrait",
+   "path": "https://bparlette.github.io/Hawk2/games/one-stroke-strike/",
+   "title": "One Stroke Strike"
   }
  ]
 }
