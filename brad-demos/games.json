@@ -4391,6 +4391,14 @@
    "orientation": "landscape",
    "path": "https://bparlette.github.io/Hawk2/games/midnight-carnival/",
    "title": "Midnight Carnival Stroll"
+  },
+  {
+   "category": "Originals",
+   "id": "one-stroke-strike-castkid",
+   "note": "ONE STROKE STRIKE — CAST KID — the one-punch guy reskinned as the kid himself: shaggy blond hair, white t-shirt, black shorts, a bright red cast on his right leg and a crutch under each arm. Every hero sprite was redrawn from his photo in the game's own pixel style and dropped into the unmodified Godot build — same moves, new man: he runs on the crutches, spears thugs with the front crutch on the lunge, clubs them with it on the hook, and the helicopter grab spins both crutches like rotor blades. The cast never switches legs. Both levels reskinned (3-Block Street and the Neon Vertical top-down set). Touch: gptouch — stick moves, A strikes (tap flurry, hold charge / helicopter grab), B jumps; tap to start.",
+   "orientation": "portrait",
+   "path": "https://bparlette.github.io/Hawk2/games/one-stroke-strike-castkid/",
+   "title": "One Stroke Strike — Cast Kid"
   }
  ]
 }
