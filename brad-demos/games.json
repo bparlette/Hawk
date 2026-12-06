@@ -4383,6 +4383,14 @@
    "orientation": "landscape",
    "path": "https://bparlette.github.io/Hawk2/games/pixel-highway-drift/",
    "title": "Pixel Highway Drift"
+  },
+  {
+   "category": "Originals",
+   "id": "midnight-carnival",
+   "note": "MIDNIGHT CARNIVAL STROLL — the FAIR DAY build: Cherie's approved asset-library prompt #3 run in Pillowfort's Godot (Experimental) mode and rescued standalone, game untouched. A 3/4-view town fair you stroll through: meet all 30 visitors (Clara the Dancer, B-Boy Rico, Sensei Hana, Marcel the Mime, Magnus the Strongman...), ride the Ferris wheel, and win plushies at the Ring Toss. Every visitor is their own separate 4x5 sprite sheet — 4-direction walk cycles plus a looping signature action (the dancer twirls, the breakdancer headspins, the mime is trapped in his box) — and the walk animation speed is tied to actual movement speed, so nobody foot-slides. The lighting is a real rig, the third in the series: a 90-second Afternoon -> Golden Hour -> Night cycle drives a CanvasModulate grade while string lights and lamp poles switch on as real PointLight2D pools after dark. Keyboard: WASD/arrows stroll, E/Space talk, T jump the time of day. Touch: gptouch — stick strolls, A talks/throws, B closes; tap to start.",
+   "orientation": "landscape",
+   "path": "https://bparlette.github.io/Hawk2/games/midnight-carnival/",
+   "title": "Midnight Carnival Stroll"
   }
  ]
 }
