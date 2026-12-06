@@ -4447,6 +4447,14 @@
    "orientation": "portrait",
    "path": "https://bparlette.github.io/Hawk2/games/skyward-archipelago/",
    "title": "Skyward Archipelago"
+  },
+  {
+   "category": "Originals",
+   "id": "pixel-isle-planner",
+   "note": "PIXEL ISLE PLANNER — the POCKET TOWN prompt run in Pillowfort's Experimental engine (Godot 4.5) and rescued standalone, game untouched. An isometric town-builder toy on an 18x18 diamond-grid island (128x64 tiles): place buildings, roads auto-tile by 4-bit neighbour mask, little cars drive the network by themselves, and a 96-second day-night cycle runs the town. ALL 35 brief buildings ship as separate isometric sprite files in five palette categories (house, cottage, apartment block, skyscraper, cabin, igloo, tent; castle, tower, church, school, hospital, police, fire station; shop, bakery, gas station, diner, hotel, arcade, warehouse; lighthouse, windmill, water tower, pyramid, temple, bridge, observatory; barn, treehouse, stable, greenhouse, factory, snowman, campfire) — 31 of them with a matching _glow lit-windows overlay, and the 4 without (bridge, pyramid, snowman, water tower) are exactly the catalog's zero light-energy entries. All four demanded animations are real: campfire flickers (4-frame flame + ember particles + breathing light), the lighthouse sweeps twin counter-rotating additive beams with a real PointLight2D spot travelling along the beam, the windmill blades rotate, the water-tower flag waves (4-frame strip). Cars are 4 two-frame direction sheets on quadratic-Bezier road segments with real acceleration (78 px/s^2), corner braking via lookahead (104 -> 44 px/s) and car-ahead slowing; fleet size tracks road count. The night is the series' hybrid best: a 5-phase CanvasModulate grade driven by ONE night_factor scalar broadcast to everything — per-building real PointLight2D (energy from the catalog) plus baked glow overlays, auto-spawned streetlights with real lights + halos, car headlights with additive cones. Starter town pre-built (road loop + bridge to the lighthouse islet, 21 showcase buildings). Mouse-first builder; touch wrapper adds tap-to-place (hover-parking tap forwarding), right-half drag-paint for roads, gptouch stick = camera pan, TIME/ROAD/DEL/FLIP buttons for Space/1/2/R. Only dead assets in the ZIP: two water tiles the shader backdrop replaced.",
+   "orientation": "landscape",
+   "path": "https://bparlette.github.io/Hawk2/games/pixel-isle-planner/",
+   "title": "Pixel Isle Planner"
   }
  ]
 }
