@@ -4367,6 +4367,14 @@
    "orientation": "portrait",
    "path": "https://bparlette.github.io/Hawk2/games/skybound-ace/",
    "title": "Skybound Ace"
+  },
+  {
+   "category": "Originals",
+   "id": "iron-ring-94-godot",
+   "note": "IRON RING '94 — GODOT — Moth's native Godot 4.5 recreation of our 2.5D side-scroller boxer (#357), rebuilt on the VM from the original's own source: the full roster carried over number-for-number — Danny Vega plus the same 16-bout championship ladder (Rico through Viktor), same HP, same move table (jab 6 / cross 12 / hook 13 / body 9 / uppercut 17 / Cyclone Haymaker 28), auto-combos with step-in assist, timed parry and guard chip, slip dash, clinch and the overhead press, 3x90s rounds, mash-to-rise knockdown counts, TKO and judges' decision, all 5 arenas. Fighters are true side-view procedural rigs with dimensional shading and real movement cycles; the original's 45 recorded voice clips are in (ref counts, grunts, crowd), with per-fighter theme loops rendered from the original's music data. Keyboard: WASD/arrows move in 2.5D, J jab, K cross/hook, L uppercut, I body, Space guard, Shift slip-dash, G auto-combo toggle. Touch: gptouch — stick moves and flicks to dash, A jab, B tap cross / hold to guard, A+B uppercut/super.",
+   "orientation": "portrait",
+   "path": "https://bparlette.github.io/Hawk2/games/iron-ring-94-godot/",
+   "title": "Iron Ring '94 — Godot"
   }
  ]
 }
