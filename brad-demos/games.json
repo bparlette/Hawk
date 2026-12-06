@@ -4407,6 +4407,14 @@
    "orientation": "landscape",
    "path": "https://bparlette.github.io/Hawk2/games/neon-demolition-derby/",
    "title": "Neon Demolition Derby"
+  },
+  {
+   "category": "Originals",
+   "id": "hoopblaze",
+   "note": "HOOP BLAZE ARCADE — the NBA JAM prompt run in Pillowfort's Godot (Experimental) mode and rescued standalone, game untouched. 2-on-2 arcade basketball with 8 big-head athletes (Flash the guard, Titan the big man, Skywire the high-flyer, Old School the veteran, Sparky the rookie, Roarey the mascot, Hoop-Bot, Captain Hook) — and the head/body split is REAL, not a look: every body is a headless 4x5 animation sheet (run / jump / dunk / block / shove) and every head is its own oversize sprite riding a per-body neck anchor, so the select screen mixes ANY head onto ANY body for all four players, plus a RANDOMIZE HEADS button. Score three straight and you're ON FIRE — flaming ball with its own light, free turbo, near-perfect accuracy — until the other team scores. Shot arcs are real ballistic solves against gravity with rim-post and backboard collision; dunks get hang-time slow-mo (time scale 0.36) and screen shake; the 5 arena spotlights and random crowd camera flashes are real PointLight2Ds over a dimmed arena. Keyboard: WASD/arrows move, Space shoot/dunk/block, K/X pass/shove/switch, Shift turbo, Esc/P pause. Touch: gptouch — stick moves, SHOOT / PASS / TURBO buttons, and menu taps are forwarded to the canvas as clicks (this game's menus are mouse-only, no keyboard focus path).",
+   "orientation": "landscape",
+   "path": "https://bparlette.github.io/Hawk2/games/hoopblaze/",
+   "title": "Hoop Blaze Arcade"
   }
  ]
 }
