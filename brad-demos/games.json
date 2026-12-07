@@ -4455,6 +4455,14 @@
    "orientation": "landscape",
    "path": "https://bparlette.github.io/Hawk2/games/pixel-isle-planner/",
    "title": "Pixel Isle Planner"
+  },
+  {
+   "category": "Originals",
+   "id": "ufo-vs-farm",
+   "note": "UFO vs FARM — an inverse hole game built by Moth from the extracted Pillowfort asset library: instead of a hole swallowing the world from below, you ARE the UFO (Pixel Highway Drift sprite set) hovering over a farm, and your tractor beam lifts the animals UP into the ship. The farm cast is real library stock — cow, pig, sheep, horse, chicken, duck, cat and dog from the Stampede creature sheets (creatures.json carries their roster data over), the barn, tractor, pickup, hay bales and barrels dress the field, and the farmer is a Midnight Carnival fair person fighting back on foot, hurling pitchforks at your ship while you work. Beam control is the game: hold the beam on an animal to lift it (heavier animals rise slower), bank the catch for score, and break off before the farmer's throws connect. Single-file canvas build (1280x720 world) with the house gptouch conversion — floating stick flies the UFO, beam on a button, tap-forwarded menus — and the full-bleed wrapper treatment: the playfield stretches to fill the whole portrait phone screen, no letterbox bars.",
+   "orientation": "portrait",
+   "path": "https://bparlette.github.io/Hawk2/games/ufo-vs-farm/",
+   "title": "UFO vs Farm"
   }
  ]
 }
