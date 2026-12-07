@@ -4463,6 +4463,14 @@
    "orientation": "portrait",
    "path": "https://bparlette.github.io/Hawk2/games/ufo-vs-farm/",
    "title": "UFO vs Farm"
+  },
+  {
+   "category": "Originals",
+   "id": "dragon-traffic-cop",
+   "note": "DRAGON TRAFFIC COP \u2014 one-verb score attack built entirely from the Pillowfort asset library: the Stampede dragon (4-frame fly sheet) over the Pixel Highway Drift highway and its 30-vehicle side-view roster. Traffic stops at your red light \u2014 except the runners. Hold fire to breathe a cone: melt a flagged red-light runner for points x combo multiplier, melt a stopped innocent for -200 and a combo reset, let a runner escape and the combo dies with a GOT AWAY tally. Heat meter with overheat lockout, tank takes two burn stages (char pip), ice-cream truck is a 200-pt spectacular melt, density and speeder ratio escalate over a 90-second shift, full day-night cycle (golden -> dusk -> night) with headlight cones, streetlight pools and fire light at night. Wing flap rate ties to flight speed, banking on turns. Keyboard/mouse: arrows/WASD or mouse steer, SPACE hold = fire, Shift = dash. Touch: gptouch \u2014 floating stick flies, FIRE and DASH buttons (z 1200), tap-forwarding starts menus, iOS audio unlock (audioSession playback + in-gesture resume). Canvas fills the full phone screen \u2014 no letterbox at any aspect.",
+   "orientation": "landscape",
+   "path": "https://bparlette.github.io/Hawk2/games/dragon-traffic-cop/",
+   "title": "Dragon Traffic Cop"
   }
  ]
 }
