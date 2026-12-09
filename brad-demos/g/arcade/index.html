@@ -1,16 +1,36 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><title>CAT ARCADE HUB</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Cat Arcade — 30 Tiny Cat Games</title>
+<meta name="description" content="30 tiny cat games in one arcade — pick a hero, tap a game to start, then it rotates through the rest. Finish a loop to unlock a new hero.">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="apple-touch-icon" href="assets/logo.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cat Arcade — 30 Tiny Cat Games">
+<meta property="og:description" content="30 tiny cat games in one arcade — pick a hero, tap a game to start, then it rotates through the rest.">
+<meta property="og:url" content="https://bparlette.github.io/Hawk/brad-demos/g/arcade/">
+<meta property="og:image" content="https://bparlette.github.io/Hawk/brad-demos/g/arcade/assets/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cat Arcade — 30 tiny cat games in one arcade">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cat Arcade — 30 Tiny Cat Games">
+<meta name="twitter:description" content="30 tiny cat games in one arcade — pick a hero, tap a game to start, then it rotates through the rest.">
+<meta name="twitter:image" content="https://bparlette.github.io/Hawk/brad-demos/g/arcade/assets/og-card.jpg">
 <style>
 :root{--a:#ffd34d;--sb:env(safe-area-inset-bottom);--st:env(safe-area-inset-top)}
 html,body{margin:0;height:100%;background:#05070d;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;font-family:Impact,"Arial Black",system-ui,sans-serif;color:#fff}
 button{font:inherit;color:inherit;cursor:pointer}
 iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#000}
 iframe.off{display:none}
-#bar{position:fixed;left:0;right:0;top:0;z-index:5;display:none;align-items:center;gap:8px;padding:max(6px,var(--st)) 10px 6px;background:linear-gradient(#000a,#0000);font-size:3.4vmin;text-shadow:0 2px 0 #000;pointer-events:none}
+/* ---- thin player bar: one row — back to grid · name + n/30 · next ---- */
+#bar{position:fixed;left:0;right:0;top:0;z-index:1100;display:none;align-items:center;gap:8px;padding:max(5px,var(--st)) 8px 5px;background:rgba(5,7,13,.88);font-size:15px;text-shadow:0 2px 0 #000}
 body.playing #bar{display:flex}
-#dots{display:flex;gap:4px;flex:1;flex-wrap:wrap}#dots i{width:2vmin;height:2vmin;max-width:12px;max-height:12px;border-radius:50%;background:#fff3;border:1px solid #fff6}#dots i.on{background:var(--a);border-color:#fff}#dots i.win{background:#7dff7d}#dots i.lose{background:#ff6b6b}
-#bar button{pointer-events:auto;background:#0009;border:2px solid #fff6;border-radius:99px;padding:1vmin 3vmin;font-size:3.2vmin;min-height:44px}
-#toast{position:fixed;left:0;right:0;top:40%;z-index:6;text-align:center;font-size:13vmin;pointer-events:none;opacity:0;transform:scale(.6);transition:opacity .12s,transform .12s;text-shadow:0 .8vmin 0 #000}
+#bar #name{flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.4px}
+#bar #name .step{display:block;font-family:system-ui,sans-serif;font-weight:800;font-size:10px;color:var(--a);letter-spacing:1.6px}
+#bar button{background:#ffffff1c;border:2px solid #fff6;border-radius:99px;padding:4px 14px;font-size:14px;min-height:36px;flex:0 0 auto}
+#bar #nextb{background:var(--a);color:#111;border-color:var(--a);text-shadow:none}
+#toast{position:fixed;left:0;right:0;top:40%;z-index:1200;text-align:center;font-size:13vmin;pointer-events:none;opacity:0;transform:scale(.6);transition:opacity .12s,transform .12s;text-shadow:0 .8vmin 0 #000}
 #toast.show{opacity:1;transform:scale(1)}
 .scr{position:fixed;inset:0;z-index:9;display:none;flex-direction:column;align-items:center;background:radial-gradient(circle at 50% 30%,#1d2b4a,#05070d 75%);padding:max(14px,var(--st)) 16px max(16px,var(--sb));box-sizing:border-box;gap:2vh;overflow:auto}
 .scr.show{display:flex}
@@ -22,8 +42,6 @@ p{font-family:system-ui,sans-serif;font-weight:800;margin:0;font-size:max(15px,3
 .btn[disabled]{opacity:.45;cursor:not-allowed}
 .wide{width:min(86vw,420px);box-sizing:border-box}
 .col{display:flex;flex-direction:column;gap:max(10px,1.8vh);align-items:center}
-#hero-pv{width:min(34vmin,170px);height:min(34vmin,170px)}
-#menu .sp{flex:1}
 #cards,#lcards{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;width:100%;padding:8px 4px 14px;box-sizing:border-box;flex:0 0 auto;-webkit-overflow-scrolling:touch}
 .card{scroll-snap-align:center;flex:0 0 min(46vw,200px);background:#ffffff14;border:3px solid #ffffff33;border-radius:22px;padding:10px 8px 12px;text-align:center;position:relative}
 .card canvas{width:100%;aspect-ratio:1;display:block}
@@ -40,21 +58,58 @@ table{border-collapse:collapse;width:min(92vw,460px);font-family:system-ui,sans-
 td,th{padding:6px 8px;border-bottom:1px solid #fff2;text-align:left}th{color:var(--a)}td:last-child,th:last-child{text-align:right}
 .scroll{overflow:auto;width:100%;display:flex;justify-content:center;flex:1;min-height:0}
 .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+/* ---- grid home (MiMi language) ---- */
+#menu{justify-content:flex-start;gap:0;padding-left:14px;padding-right:14px}
+.masthead{text-align:center;padding:2px 4px 4px}
+.masthead .badge{display:block;margin:0 auto 8px;width:118px;height:118px;border-radius:24px;box-shadow:0 10px 24px rgba(0,0,0,.45)}
+.masthead h1{font-size:44px}
+.masthead .tagline{display:inline-block;margin-top:9px;padding:5px 14px;background:rgba(255,255,255,.92);color:#1d2b4a;border-radius:999px;font-family:system-ui,sans-serif;font-size:12.5px;font-weight:800;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.striphead{display:flex;align-items:center;width:100%;margin:14px 0 6px;gap:8px}
+.striphead .lab{font-size:14px;letter-spacing:1.4px;color:var(--a)}
+.striphead #heroname{font-family:system-ui,sans-serif;font-weight:800;font-size:13px;opacity:.9;flex:1;text-align:left}
+.striphead button{background:#ffffff1c;border:2px solid #fff5;border-radius:99px;padding:4px 14px;font-size:13px;min-height:34px}
+#herostrip{display:flex;gap:9px;overflow-x:auto;width:100%;padding:4px 2px 8px;box-sizing:border-box;flex:0 0 auto;-webkit-overflow-scrolling:touch}
+.herochip{flex:0 0 74px;background:#ffffff12;border:3px solid #ffffff2e;border-radius:16px;padding:5px 3px 6px;text-align:center;position:relative}
+.herochip canvas{width:60px;height:60px;display:block;margin:0 auto}
+.herochip b{display:block;font-size:11.5px;font-weight:400;white-space:nowrap;overflow:hidden}
+.herochip.sel{border-color:var(--a);background:#ffffff24;box-shadow:0 0 14px #ffd34d66}
+.herochip.locked canvas{filter:grayscale(1) brightness(.55)}
+.herochip .lk{position:absolute;top:3px;right:5px;font-size:12px}
+.actrow{display:flex;gap:9px;width:100%;margin:8px 0 14px}
+.actrow button{flex:1;border:0;border-radius:99px;min-height:48px;font-size:17px;background:#ffffff1e;color:#fff;padding:8px 4px}
+.actrow button.main{background:var(--a);color:#111;box-shadow:0 5px 0 #0007;font-size:19px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;width:100%}
+.tile{position:relative;border:none;padding:0;cursor:pointer;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 6px 0 rgba(0,0,0,.22),0 14px 26px rgba(0,0,0,.38);transition:transform .08s ease;font-family:inherit;text-align:center}
+.tile:active{transform:scale(.965)}
+.tile .shot{display:block;width:100%;aspect-ratio:3/3.4;object-fit:cover;object-position:top center;background:#223}
+.tile .name{display:flex;align-items:center;justify-content:center;gap:5px;padding:8px 6px 10px;font-size:15px;font-weight:900;color:#1d2b4a;background:#fff;line-height:1.1;min-height:37px;box-sizing:border-box}
+.tile .num{position:absolute;top:8px;left:8px;z-index:2;width:26px;height:26px;border-radius:50%;background:#e8433c;color:#fff;font-size:14px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(0,0,0,.35);border:2px solid #fff;font-family:system-ui,sans-serif}
+.tile .won{position:absolute;top:8px;right:8px;z-index:2;background:#000a;color:#7dff7d;border-radius:99px;padding:2px 9px;font-size:12px;font-family:system-ui,sans-serif;font-weight:800}
+.tile .best{position:absolute;bottom:44px;right:8px;z-index:2;background:#000a;color:#ffd34d;border-radius:99px;padding:2px 9px;font-size:11.5px;font-family:system-ui,sans-serif;font-weight:800}
+.foot{text-align:center;color:rgba(255,255,255,.8);font-family:system-ui,sans-serif;font-size:12.5px;font-weight:700;padding:16px 8px 4px}
+#muteg{display:block;margin:10px auto 0;background:#ffffff1c;border:2px solid #fff5;border-radius:99px;padding:5px 16px;font-size:13px;min-height:36px;font-family:system-ui,sans-serif;font-weight:800;color:#fff;cursor:pointer}
+#bar #muteb{padding:4px 10px}
 </style></head>
 <body>
-<div id="bar"><span id="name"></span><div id="dots"></div><button id="quit">MENU</button></div>
+<div id="bar"><button id="quit">&#9776; GRID</button><span id="name"></span><button id="nextb">NEXT &#9654;</button><button id="muteb" aria-label="Toggle sound">&#128266;</button></div>
 <div id="toast"></div>
 
 <div class="scr show" id="menu">
-  <div class="col" style="margin-top:6vh"><h1>CAT ARCADE HUB</h1><p>30 mini-games. Pick a hero. Finish a loop to unlock a new one.</p></div>
-  <canvas id="hero-pv" width="340" height="340"></canvas>
-  <p id="heroname"></p>
-  <div class="col">
-    <button class="btn wide" id="play">PLAY</button>
-    <button class="btn wide alt" id="heroes">HEROES</button>
-    <button class="btn wide alt" id="demo">FREE DEMO (5 GAMES)</button>
-    <button class="btn wide alt" id="scores">BEST SCORES</button>
+  <div class="masthead">
+    <img class="badge" src="assets/logo.png" alt="Cat Arcade logo">
+    <h1>CAT ARCADE</h1>
+    <span class="tagline">30 tiny games &middot; tap one to start, it rotates through the rest</span>
+    <button id="muteg" aria-label="Toggle sound">&#128266; SOUND ON</button>
   </div>
+  <div class="striphead"><span class="lab">YOUR HERO</span><span id="heroname"></span><button id="heroes">ALL HEROES</button></div>
+  <div id="herostrip"></div>
+  <div class="actrow">
+    <button class="main" id="play">&#9654; PLAY</button>
+    <button id="demo">FREE DEMO (5)</button>
+    <button id="scores">SCORES</button>
+  </div>
+  <div class="grid" id="tiles"></div>
+  <p class="foot">Finish all 30 in one loop to unlock a new hero.</p>
 </div>
 
 <div class="scr" id="hsel">
@@ -70,26 +125,27 @@ td,th{padding:6px 8px;border-bottom:1px solid #fff2;text-align:left}th{color:var
   <div id="gacha-box" style="position:relative;width:min(44vmin,180px);height:min(44vmin,180px);margin:0 auto 1vh"><canvas id="gacha-cv" width="220" height="220" style="width:100%;height:100%;display:block"></canvas></div>
   <div id="lcards"></div>
   <p id="linfo"></p>
-  <div class="col"><button class="btn wide" id="lact">UNLOCK</button><button class="btn wide alt" id="luse" style="display:none">USE NOW</button><button class="btn wide alt" id="lgo" style="display:none">KEEP PLAYING</button><button class="btn wide alt" id="lshare">📋 SHARE SCORECARD</button></div>
+  <div class="col"><button class="btn wide" id="lact">UNLOCK</button><button class="btn wide alt" id="luse" style="display:none">USE NOW</button><button class="btn wide alt" id="lgo" style="display:none">KEEP PLAYING</button><button class="btn wide alt" id="lshare">&#128203; SHARE SCORECARD</button></div>
 </div>
 
 <div class="scr" id="scorescr">
   <h2>BEST SCORES</h2>
   <p>Heroes unlocked: <span id="unlockedn">0</span> / 20</p>
   <div class="scroll"><table id="tbl"></table></div>
-  <div class="col" style="margin-top:1.5vh"><button class="btn wide alt" id="scoreshare">📋 SHARE SCORECARD</button><button class="btn wide alt" id="back3">BACK</button></div>
+  <div class="col" style="margin-top:1.5vh"><button class="btn wide alt" id="scoreshare">&#128203; SHARE SCORECARD</button><button class="btn wide alt" id="back3">BACK</button></div>
 </div>
 
 <div class="scr" id="upsell">
   <div class="col" style="margin:auto"><h1>LOVED IT?</h1><p id="upmsg"></p>
   <a class="btn wide" id="buy" href="#" target="_blank" rel="noopener">GET THE FULL ARCADE</a>
-  <button class="btn wide alt" id="upshare">📋 SHARE SCORECARD</button>
+  <button class="btn wide alt" id="upshare">&#128203; SHARE SCORECARD</button>
   <button class="btn wide alt" id="again">PLAY THE FREE 5 AGAIN</button>
   <button class="btn wide alt" id="back4">MENU</button></div>
 </div>
 
 <script type="module">
 import { CHAR, drawChar } from '../_vendor/gpsprites.js';
+import { initArcadeAudio } from './audio.js';
 const CFG = {"id":"arcade","games":["one-tap-reflex","precision-platformer","bullet-heaven","obby-gauntlet","rail-runner","grid-chaser","arena-brawler","scrolling-shmup","run-and-gun","mini-metroidvania","footsies-duel","kart-racer","slice-swipe","stack-timing","ragdoll-launch","daily-deduction","cozy-farm","ballistic-bouncer","falling-blocks","merge-sandbox","mini-zelda","turn-based-3v3","micro-tower-defense","card-roguelite","idle-tycoon","hide-and-seek","trajectory-artillery","plinko-drop","sort-puzzle","rope-cut"],"fullGames":30,"demoGames":["one-tap-reflex","rail-runner","bullet-heaven","kart-racer","run-and-gun"],"names":{"one-tap-reflex":"FLAP CAT","daily-deduction":"WORD CAT","precision-platformer":"CAT DASH","cozy-farm":"COZY CAT FARM","bullet-heaven":"ZOMBIE SURVIVORS","obby-gauntlet":"CAT OBBY","rail-runner":"SUBWAY CAT","ballistic-bouncer":"CAT PEGGLE","grid-chaser":"PAC CAT","falling-blocks":"BLOCK CATS","merge-sandbox":"MERGE PETS","arena-brawler":"ZOMBIE BRAWL","scrolling-shmup":"CAT FIGHTER","run-and-gun":"CONTRA CAT","mini-metroidvania":"CAT CAVE","footsies-duel":"CAT DUEL","mini-zelda":"CAT DUNGEON","turn-based-3v3":"PET BATTLE","micro-tower-defense":"CAT DEFENSE","kart-racer":"CAT KART","card-roguelite":"CARD CATS","idle-tycoon":"CAT FACTORY","hide-and-seek":"PROP CAT","trajectory-artillery":"CAT ARTILLERY","slice-swipe":"CAT NINJA","stack-timing":"CAT STACK","plinko-drop":"CAT PLINKO","ragdoll-launch":"CAT CANNON","sort-puzzle":"CAT SORT","rope-cut":"CAT ROPE","hole-eater":"HOLE EATER","crowd-runner":"CROWD RUNNER","glass-drop":"GLASS DROP","demolition":"VOXEL DEMOLITION"},"base":"../","demo":false,"buyUrl":"","world":"","heroes":[{"id":"cat","name":"Biscuit","kind":"cat","color":"#ff9a3c","tier":"free","blurb":"The classic. Lands on its feet, mostly."},{"id":"capyyuzu","name":"Yuzu Capy","kind":"capyyuzu","color":"#b9824f","tier":"free","blurb":"Calm under pressure. Wears a yuzu."},{"id":"noob","name":"Noob","kind":"noob","color":"#ffd23c","tier":"free","blurb":"Everyone starts somewhere. Blocky and brave."},{"id":"spud","name":"Spud","kind":"spud","color":"#b98a5c","tier":"free","blurb":"One very determined potato."},{"id":"duckknife","name":"Quack Knife","kind":"duckknife","color":"#ffd23c","tier":"free","blurb":"A duck with a tiny blade and big plans."},{"id":"mushfrog","name":"Mushfrog","kind":"mushfrog","color":"#4cc36b","tier":"locked","blurb":"Frog with a mushroom hat. Bouncy."},{"id":"raccoon","name":"Bandit","kind":"raccoon","color":"#8e96a3","tier":"locked","blurb":"Steals the spotlight and the snacks."},{"id":"melon","name":"Melon","kind":"melon","color":"#3fae4f","tier":"locked","blurb":"Juicy, round, hard to put down."},{"id":"slime","name":"Goo","kind":"slime","color":"#4fdc7a","tier":"locked","blurb":"Squishes through anything."},{"id":"axolotl","name":"Axo","kind":"axolotl","color":"#ffb3c7","tier":"locked","blurb":"Smiles through every level."},{"id":"doge","name":"Doge","kind":"doge","color":"#e8b062","tier":"locked","blurb":"Much speed. Very wow."},{"id":"ragdoll","name":"Ragdoll","kind":"ragdoll","color":"#f7efe4","tier":"locked","blurb":"Floppy but unstoppable."},{"id":"reaper","name":"Reaper","kind":"reaper","color":"#7a5cff","tier":"locked","blurb":"Cool hood, collects high scores."},{"id":"banana","name":"Nana","kind":"banana","color":"#ffe14d","tier":"locked","blurb":"Slips past every obstacle."},{"id":"hacker","name":"Hacker","kind":"hacker","color":"#37ff8b","tier":"locked","blurb":"Bends the rules of the arcade."},{"id":"jester","name":"Jester","kind":"jester","color":"#f4e6d0","tier":"locked","blurb":"Chaos in checkerboard."},{"id":"vampire","name":"Count","kind":"vampire","color":"#e9e6f0","tier":"locked","blurb":"Never skips a night shift."},{"id":"joker","name":"Wildcard","kind":"joker","color":"#fbf7ee","tier":"locked","blurb":"Wild grin, wilder moves."},{"id":"phantom","name":"Phantom","kind":"phantom","color":"#6c6cff","tier":"locked","blurb":"Appears when you least expect."},{"id":"scrapper","name":"Scrapper","kind":"scrapper","color":"#ff7a1a","tier":"locked","blurb":"Built from spare parts and spite."}],"cast":""};
 const $ = id => document.getElementById(id);
 const Q = new URLSearchParams(location.search);
@@ -129,15 +185,41 @@ function draw(cv, h, t) {
 const T0 = performance.now();
 function tick(now) {
   const t = (now - T0) / 1000;
-  if (screen === 'menu') draw($('hero-pv'), heroNow());
+  if (screen === 'menu') document.querySelectorAll('#herostrip .herochip canvas').forEach(cv => draw(cv, byId[cv.dataset.id], t));
   else if (screen === 'hsel' || screen === 'loopscr') document.querySelectorAll('.card canvas').forEach(cv => draw(cv, byId[cv.dataset.id], t));
   requestAnimationFrame(tick);
 }
-function paintMenu() { say('heroname', heroNow().name + ' is ready'); $('demo').style.display = CFG.demo ? 'none' : ''; $('play').textContent = CFG.demo ? 'PLAY FREE 5' : 'PLAY'; }
+function paintMenu() { say('heroname', heroNow().name + ' is ready'); $('demo').style.display = CFG.demo ? 'none' : ''; $('play').textContent = CFG.demo ? 'PLAY FREE 5' : '▶ PLAY'; paintStrip(); paintTiles(); }
 function card(h, tag, cls, onclick) {
   const d = document.createElement('div'); d.className = 'card ' + cls; d.dataset.id = h.id; d.tabIndex = 0;
   d.innerHTML = `<span class="tag ${tag[1]}">${tag[0]}</span>${cls.includes('locked') ? '<span class="lock">&#128274;</span>' : ''}<canvas width="240" height="240" data-id="${h.id}"></canvas><b>${h.name}</b><small>${h.id === S.hero && !cls.includes('locked') ? 'SELECTED' : ''}</small>`;
   d.onclick = onclick; return d;
+}
+
+// ---------------------------------------------------------------- grid home: hero strip + game tiles
+function paintStrip() {
+  const box = $('herostrip'); box.innerHTML = '';
+  HEROES.forEach(h => {
+    const ok = usable(h);
+    const d = document.createElement('div');
+    d.className = 'herochip' + (ok ? '' : ' locked') + (h.id === S.hero ? ' sel' : '');
+    d.innerHTML = `${ok ? '' : '<span class="lk">&#128274;</span>'}<canvas width="120" height="120" data-id="${h.id}"></canvas><b>${h.name}</b>`;
+    d.onclick = () => {
+      if (!usable(h)) { AU.tap(); toast('LOCKED', '#ff6b6b', 800); return; }
+      if (h.id !== S.hero) { S.hero = h.id; save(); paintMenu(); AU.pick(); toast('PICKED!', '#7dff7d', 700); }
+    };
+    box.appendChild(d);
+  });
+  box.querySelector('.herochip.sel')?.scrollIntoView({ inline: 'center', block: 'nearest' });
+}
+function paintTiles() {
+  const box = $('tiles'); box.innerHTML = '';
+  CFG.games.forEach((g, i) => {
+    const b = document.createElement('button'); b.className = 'tile'; b.dataset.game = g;
+    b.innerHTML = `<span class="num">${i + 1}</span>${S.won[g] ? '<span class="won">&#9733; WON</span>' : ''}${S.best[g] != null ? `<span class="best">BEST ${S.best[g]}</span>` : ''}<img class="shot" loading="lazy" alt="${CFG.names[g] || g} gameplay" src="assets/tiles/${g}.gif" style="background:url('assets/tiles/${g}.jpg') center/cover"><span class="name">${CFG.names[g] || g}</span>`;
+    b.onclick = () => { AU.tap(); startAt(i); };
+    box.appendChild(b);
+  });
 }
 
 // ---------------------------------------------------------------- hero select
@@ -154,7 +236,7 @@ function paintCards() {
   a.textContent = !ok ? 'LOCKED' : h.id === S.hero ? 'SELECTED' : 'PICK ' + h.name.toUpperCase(); a.disabled = !ok || h.id === S.hero;
   document.querySelector('#cards .sel')?.scrollIntoView({ inline: 'center', block: 'nearest' });
 }
-function act() { const h = byId[pick]; if (!usable(h)) return; S.hero = h.id; save(); paintCards(); toast('PICKED!', '#7dff7d', 700); }
+function act() { const h = byId[pick]; if (!usable(h)) return; S.hero = h.id; save(); paintCards(); AU.pick(); toast('PICKED!', '#7dff7d', 700); }
 
 // ---------------------------------------------------------------- scores
 function paintScores() {
@@ -163,14 +245,15 @@ function paintScores() {
 }
 
 // ---------------------------------------------------------------- rotation engine (same as templates/packs/pack.html)
+// GAP is now a straight swap (MiMi ruling: no interstitial cards, no dead air) —
+// the win/lose toast flashes briefly while the next game is already loading.
 let games = CFG.games, N = games.length;
-const CAP = 45000, GAP = 1300, a = Math.floor(Math.random() * 1e6);
+const CAP = 45000, GAP = 500, a = Math.floor(Math.random() * 1e6);
 let idx = -1, loop = 0, cur = 0, timer = 0, locked = true, results = [];
 const frames = [document.createElement('iframe'), document.createElement('iframe')];
 frames.forEach(f => { f.className = 'off'; f.allow = 'autoplay; fullscreen; gamepad'; document.body.prepend(f); });
 const url = (id, n) => { const h = heroNow(); return `${CFG.base}${id}/index.html?pack=1&hold=1&seed=${(a + n * 7) % 1e6}&hero=${encodeURIComponent(h.kind)}&heroColor=${encodeURIComponent(h.color)}${CFG.world ? '&world=' + encodeURIComponent(CFG.world) : ''}`; };
-const dots = $('dots');
-function paint() { dots.innerHTML = ''; dots.style.visibility = N > 12 ? 'hidden' : ''; games.forEach((_, i) => { const d = document.createElement('i'); d.className = i === idx ? 'on' : results[i] === true ? 'win' : results[i] === false ? 'lose' : ''; dots.appendChild(d); }); $('name').textContent = idx >= 0 ? `${idx + 1}/${N} ${CFG.names[games[idx]] || games[idx]}` : ''; }
+function paint() { $('name').innerHTML = idx >= 0 ? `<span class="step">GAME ${idx + 1} OF ${N}</span>${CFG.names[games[idx]] || games[idx]}` : ''; }
 function preload(i) { const f = frames[1 - cur]; f.className = 'off'; f.src = url(games[i % N], i + loop * N); }
 let waitStart = null;
 let startedAt = 0, again = false; // second turn only for a loss inside 3 s of start, or a score of 0
@@ -185,7 +268,7 @@ function record(g, win, score) { if (win) S.won[g] = true; score = Math.max(0, M
 function next(win, score) {
   if (locked) return; locked = true; clearTimeout(timer);
   if (win === null) again = false;
-  if (win !== null) { results[idx] = win; record(games[idx], win, score); const quick = win === false && !again && (performance.now() - startedAt < 3000 || !(+score > 0)); again = quick; const t = $('toast'); t.textContent = win ? 'NICE!' : quick ? 'AGAIN!' : 'TRY NEXT!'; t.style.color = win ? '#7dff7d' : '#ff6b6b'; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), GAP - 200); }
+  if (win !== null) { results[idx] = win; record(games[idx], win, score); const quick = win === false && !again && (performance.now() - startedAt < 3000 || !(+score > 0)); again = quick; const t = $('toast'); t.textContent = win ? 'NICE!' : quick ? 'AGAIN!' : 'TRY NEXT!'; t.style.color = win ? '#7dff7d' : '#ff6b6b'; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), GAP - 60); }
   paint();
   setTimeout(() => { if (screen !== 'game') return; if (again) return show(idx, true); const n = idx + 1; if (n >= N) { if (demoMode) { loop++; results = []; show(0); } else finishLoop(); } else show(n); }, GAP);
 }
@@ -233,13 +316,7 @@ function paintLoop() {
 function unlockChosen() {
   if (chosen || !lpick || owned(byId[lpick])) return;
   chosen = lpick; S.unlocked.push(chosen); save();
-  try {
-    const ac = new (window.AudioContext || window.webkitAudioContext)();
-    const t0 = ac.currentTime, osc = ac.createOscillator(), g = ac.createGain();
-    osc.type = 'triangle'; osc.frequency.setValueAtTime(523, t0); osc.frequency.exponentialRampToValueAtTime(1046, t0 + .3);
-    g.gain.setValueAtTime(.3, t0); g.gain.exponentialRampToValueAtTime(.001, t0 + .32);
-    osc.connect(g); g.connect(ac.destination); osc.start(t0); osc.stop(t0 + .35);
-  } catch {}
+  AU.unlock(); AU.sparkle();
   let startP = performance.now();
   const anim = now => {
     const p = Math.min(1, (now - startP) / 600);
@@ -264,10 +341,26 @@ function shareScoreCard() {
 }
 function start(demo) {
   again = false; demoMode = demo; games = shuf(demo ? CFG.demoGames : (LOOPQ ? CFG.games.slice(0, 2) : CFG.games)); N = games.length; loop = 0; results = []; idx = -1;
-  try { const ac = new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); } catch {}
+  AU.unlock();
   go('game'); show(0);
 }
-addEventListener('message', e => { if (screen === 'game' && e.source === frames[cur].contentWindow && e.data && e.data.gp === 'started') { waitStart?.(); return; } if (screen !== 'game' || e.source !== frames[cur].contentWindow || !e.data || e.data.gp !== 'end') return; next(!!e.data.win, e.data.score); });
+/** Tile tap: start at this game, then rotate through the rest in roster order, wrapping to 1 after 30. */
+function startAt(i) {
+  again = false; demoMode = false; games = [...CFG.games.slice(i), ...CFG.games.slice(0, i)]; N = games.length; loop = 0; results = []; idx = -1;
+  AU.unlock();
+  go('game'); show(0);
+}
+addEventListener('message', e => { if (screen === 'game' && e.source === frames[cur].contentWindow && e.data && e.data.gp === 'started') { AU.start(); sendMute(frames[cur]); waitStart?.(); return; } if (screen !== 'game' || e.source !== frames[cur].contentWindow || !e.data || e.data.gp !== 'end') return; next(!!e.data.win, e.data.score); });
+
+// ---------------------------------------------------------------- audio: one continuous bed + soft kit
+// The bed lives in this page (audio.js) and never stops across grid / hero picker / the whole rotation;
+// the games play their own soft palette sounds via ../_vendor/gpaudio.js. Mute is shared with the games:
+// a localStorage pref they read at load, plus a {gp:'mute'} postMessage for live toggles.
+const AU = initArcadeAudio({ onMute: () => { paintMute(); frames.forEach(f => sendMute(f)); } });
+function paintMute() { $('muteb').innerHTML = AU.muted ? '&#128263;' : '&#128266;'; $('muteg').innerHTML = AU.muted ? '&#128263; SOUND OFF' : '&#128266; SOUND ON'; }
+const sendMute = f => { try { if (f.contentWindow) f.contentWindow.postMessage({ gp: 'mute', muted: AU.muted }, '*'); } catch {} };
+addEventListener('pointerdown', () => AU.unlock(), { capture: true });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) AU.resume(); });
 
 // ---------------------------------------------------------------- wiring
 $('play').onclick = () => start(CFG.demo);
@@ -281,6 +374,9 @@ $('lgo').onclick = resume;
 $('scoreshare').onclick = $('lshare').onclick = $('upshare').onclick = shareScoreCard;
 ['back1', 'back3', 'back4'].forEach(b => $(b).onclick = () => { demoMode = CFG.demo; go('menu'); });
 $('quit').onclick = () => { stop(); demoMode = CFG.demo; go('menu'); };
+$('nextb').onclick = () => next(null);
+$('muteb').onclick = $('muteg').onclick = () => { AU.unlock(); AU.setMuted(!AU.muted); };
+paintMute();
 $('again').onclick = () => start(true);
 $('buy').href = CFG.buyUrl || '#';
 addEventListener('keydown', e => {
@@ -295,8 +391,8 @@ addEventListener('keydown', e => {
     if (k === 'ArrowRight' && l.length) { lpick = l[Math.min(l.length - 1, i + 1)].id; paintLoop(); } else if (k === 'ArrowLeft' && l.length) { lpick = l[Math.max(0, i - 1)].id; paintLoop(); } else if (k === 'Enter') chosen ? resume() : unlockChosen();
   } else if (k === 'Escape') go('menu');
 });
-frames.forEach(f => f.addEventListener('load', () => { try { if (f === frames[cur] && screen === 'game') f.contentWindow.focus(); } catch {} }));
+frames.forEach(f => f.addEventListener('load', () => { sendMute(f); try { if (f === frames[cur] && screen === 'game') f.contentWindow.focus(); } catch {} }));
 // Test hook: complete a loop without playing every game.
-window.__hub = { get S() { return S; }, get idx() { return idx; }, get screen() { return screen; }, get games() { return games; }, owned: id => owned(byId[id]), next: (w, s) => next(w, s), finishLoop, frame: () => frames[cur] };
+window.__hub = { get S() { return S; }, get idx() { return idx; }, get screen() { return screen; }, get games() { return games; }, owned: id => owned(byId[id]), next: (w, s) => next(w, s), finishLoop, startAt, frame: () => frames[cur], audio: () => AU.state(), setMuted: m => AU.setMuted(m) };
 paintMenu(); requestAnimationFrame(tick);
 </script></body></html>
