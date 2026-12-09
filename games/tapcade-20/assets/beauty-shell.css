@@ -733,3 +733,22 @@ canvas,
   border: 2px solid #F59E0B !important;
   box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.55), 0 8px 18px rgba(2, 6, 23, 0.55) !important;
 }
+
+
+/* ---------- DOM Classics Polish: Mine Sweep (Retro Tactical Console) ---------- */
+.tc-dom-minesweep {
+  background: radial-gradient(circle at 50% 25%, rgba(56, 189, 248, 0.16), transparent 62%),
+    linear-gradient(180deg, #090D18 0%, #111827 100%);
+}
+.tc-ms-bar {
+  border-radius: 12px !important;
+  background: linear-gradient(180deg, #1E293B 0%, #0F172A 100%) !important;
+  border: 2px solid #475569 !important;
+  box-shadow: 0 10px 24px rgba(2, 6, 23, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+}
+.tc-ms-grid {
+  border-radius: 14px !important;
+  background: linear-gradient(180deg, #1E293B 0%, #0F172A 100%) !important;
+  border: 3px solid #64748B !important;
+  box-shadow: 0 20px 44px rgba(2, 6, 23, 0.72), inset 0 3px 8px rgba(0, 0, 0, 0.65) !important;
+}

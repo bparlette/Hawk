@@ -1,8 +1,35 @@
 # Tapcade 112 — Visual Beauty Pass Log (`games/tapcade-20/`)
 
 **Spec:** [`Hawk3/tasking/neon-tapcade-beauty.md`](https://github.com/bparlette/Hawk3/blob/main/tasking/neon-tapcade-beauty.md)  
-**Progress:** **Batch 1 Pushed — 24 of 112 Games Complete (Ad Hits Deck 20/20 Complete + 4 Samples from Classics/Sports/Archetypes) + Shell/Picker/Play Frame.** Rolling out remaining 88 games deck-by-deck (Classics -> Micro-Sports -> Archetypes).  
-**Gameplay Guarantee:** Presentation/rendering only (`assets/beauty-shared.js` + `assets/beauty-mobile.js` + `assets/beauty-renderers.js` + `assets/beauty-shell.css` + `assets/index-beauty.js`). Zero modifications to gameplay physics, hitboxes, controls, `gptouch` virtual pad mechanics, timing, or scoring.
+**Progress:** **Batch 2 Pushed — 43 of 112 Games Complete (Ad Hits 20/20 + 80s/90s Classics 20/20 + 2 Sports + 1 Archetype) + Shell/Picker/Play Frame.** Rolling out remaining 69 games (Micro-Sports -> Archetypes).  
+**Gameplay Guarantee:** Presentation/rendering only (`assets/beauty-shared.js` + `assets/beauty-mobile.js` + `assets/beauty-retro.js` + `assets/beauty-renderers.js` + `assets/beauty-shell.css` + `assets/index-beauty.js`). Zero modifications to gameplay physics, hitboxes, controls, `gptouch` virtual pad mechanics, timing, or scoring.
+
+---
+
+## 80s/90s Classics Deck (`retro` — 20/20 Complete)
+
+| # | Game | Method | Visual Changes (Lighting, Shadows, Depth, Readability) | Compare |
+| --- | --- | --- | --- | --- |
+| 21 | **Maze Chomp** (`maze-chomp`) | Retro glow-up (Canvas) | Deep cabinet circuit grid chamber, lit neon-beveled maze pipes casting drop shadows, phosphor power orbs & shaded tracking ghosts + chomper. | [retro-maze-chomp-before-after.jpg](./beauty-compares/retro-maze-chomp-before-after.jpg) |
+| 22 | **Tetro Drop** (`tetro-drop`) | Retro glow-up (Canvas) | Twinkling arcade cabinet bay, illuminated recessed play well, 3-tone beveled lit tetrominoes with phosphor halo, ghost outline & sleek side modules. | [retro-tetro-drop-before-after.jpg](./beauty-compares/retro-tetro-drop-before-after.jpg) |
+| 23 | **Star Invaders** (`star-invaders`) | Retro glow-up (Canvas) | Deep cosmic nebula + twinkling parallax stars, 3-tone 2-frame pixel invaders with phosphor glow, eroded brick shields & command UFO. | [retro-star-invaders-before-after.png](./beauty-compares/retro-star-invaders-before-after.png) |
+| 24 | **Hopper Crossing** (`hopper-crossing`) | Retro glow-up (Canvas) | Shimmering river water ripples, lush grass lily banks, shaded highway traffic with headlight beams & cast road shadows, lit frog sprite. | [retro-hopper-crossing-before-after.jpg](./beauty-compares/retro-hopper-crossing-before-after.jpg) |
+| 25 | **Barrel Climb** (`barrel-climb`) | Retro glow-up (Canvas) | Dark foundry backdrop with spotlight glow, riveted 3-tone crimson girders, steel ladders, shaded oak barrels, glowing summit crown & jumper. | [retro-barrel-climb-before-after.jpg](./beauty-compares/retro-barrel-climb-before-after.jpg) |
+| 26 | **Paddle Break** (`paddle-break`) | Retro glow-up (Canvas) | Starfield arcade backdrop, 3-tone lit brick array, thruster-capped Vaus paddle, glowing energy ball & power capsules. | [retro-paddle-break-before-after.jpg](./beauty-compares/retro-paddle-break-before-after.jpg) |
+| 27 | **Neon Snake** (`neon-snake`) | Retro glow-up (Canvas) | Subtle checkerboard cabinet floor, 3-tone lit emerald serpent with cast floor shadows & glowing faceted apples. | [retro-neon-snake-before-after.jpg](./beauty-compares/retro-neon-snake-before-after.jpg) |
+| 28 | **Astro Rocks** (`astro-rocks`) | Retro glow-up (Canvas) | Cosmic nebula + twinkling stars, gradient-shaded faceted asteroids with rim highlights, crisp vector fighter & glowing thruster flame. | [retro-astro-rocks-before-after.jpg](./beauty-compares/retro-astro-rocks-before-after.jpg) |
+| 29 | **Bug Blaster** (`bug-blaster`) | Retro glow-up (Canvas) | Moonlit garden starfield, highlighted pixel mushrooms, glowing centipede segments, phosphor laser bolts & fighter. | [retro-bug-blaster-before-after.jpg](./beauty-compares/retro-bug-blaster-before-after.jpg) |
+| 30 | **Highway Turbo** (`highway-turbo`) | Retro glow-up (Canvas) | Synthwave sunset glow, jagged horizon mountains, perspective curbed highway, shaded racers with ground shadows & glowing taillights. | [retro-highway-turbo-before-after.jpg](./beauty-compares/retro-highway-turbo-before-after.jpg) |
+| 31 | **Sky Ace** (`sky-ace`) | Retro glow-up (Canvas) | Scrolling ocean waves & coral atolls, offset sea shadows beneath twin-prop fighters & bombers, tracer glow & HUD bar. | [retro-sky-ace-before-after.jpg](./beauty-compares/retro-sky-ace-before-after.jpg) |
+| 32 | **Bubble Pop** (`bubble-pop`) | Retro glow-up (Canvas) | Starry cabinet surround, beveled arcade frame, glossy specular orbs casting soft drop shadows & metallic turret launcher. | [retro-bubble-pop-before-after.jpg](./beauty-compares/retro-bubble-pop-before-after.jpg) |
+| 33 | **Mine Sweep** (`mine-sweep`) | Semantic CSS / DOM polish | Tactical slate console backdrop, metallic beveled control bar, recessed illuminated 10×10 minefield grid with crisp classic tile relief. | [retro-mine-sweep-before-after.jpg](./beauty-compares/retro-mine-sweep-before-after.jpg) |
+| 34 | **Bomb Maze** (`bomb-maze`) | Retro glow-up (Canvas) | Lush tiled hedge arena, cast shadows under 3-tone steel pillars & strapped crates, pulsing sizzling bombs & radiant flame bursts. | [retro-bomb-maze-before-after.jpg](./beauty-compares/retro-bomb-maze-before-after.jpg) |
+| 35 | **Super Hop** (`super-hop`) | Retro glow-up (Canvas) | 16-bit sky gradient, parallax emerald hills & fluffy clouds, 3-tone beveled bricks/pipes/`?` blocks, gleaming coins & shadowed enemies. | [retro-super-hop-before-after.jpg](./beauty-compares/retro-super-hop-before-after.jpg) |
+| 36 | **Ring Dash** (`ring-dash`) | Retro glow-up (Canvas) | Turquoise sky + parallax peaks, checkerboard soil hills, gleaming spinning golden rings with halo glow, shaded badniks & runner. | [retro-ring-dash-before-after.jpg](./beauty-compares/retro-ring-dash-before-after.jpg) |
+| 37 | **Fighter Duel** (`fighter-duel`) | Retro glow-up (Canvas) | Sunset dojo stage with temple silhouettes & glowing orb sun, perspective floor planks, grounded fighter shadows & glowing energy strikes. | [retro-fighter-duel-before-after.jpg](./beauty-compares/retro-fighter-duel-before-after.jpg) |
+| 38 | **Pill Drop** (`pill-drop`) | Retro glow-up (Canvas) | Illuminated clinic glass bottle with specular sheen, 3-tone beveled vitamin capsules & glowing retro pixel viruses inside the chamber. | [retro-pill-drop-before-after.jpg](./beauty-compares/retro-pill-drop-before-after.jpg) |
+| 39 | **Neon Rally** (`neon-rally`) | Retro glow-up (Canvas) | Deep twilight arcade court, glowing cyan boundary lines, 3-tone neon paddles & comet-trailed energy orb. | [retro-neon-rally-before-after.jpg](./beauty-compares/retro-neon-rally-before-after.jpg) |
+| 40 | **Dungeon Blade** (`dungeon-blade`) | Retro glow-up (Canvas) | Radial torchlit stone masonry dungeon chambers, gleaming gold key & vault relic, shadowed slimes/knights & bright blade slash arc. | [retro-dungeon-blade-before-after.jpg](./beauty-compares/retro-dungeon-blade-before-after.jpg) |
 
 ---
 

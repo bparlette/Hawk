@@ -34,6 +34,25 @@ export const BEAUTY_THUMBS = {
   "sports-penalty-kick": "./assets/thumbs/sports-penalty-kick.png",
   "sports-bowling": "./assets/thumbs/sports-bowling.png",
   "arch-pinball": "./assets/thumbs/arch-pinball.png",
+  "maze-chomp": "./assets/thumbs/maze-chomp.jpg",
+  "tetro-drop": "./assets/thumbs/tetro-drop.jpg",
+  "hopper-crossing": "./assets/thumbs/hopper-crossing.jpg",
+  "barrel-climb": "./assets/thumbs/barrel-climb.jpg",
+  "paddle-break": "./assets/thumbs/paddle-break.jpg",
+  "neon-snake": "./assets/thumbs/neon-snake.jpg",
+  "astro-rocks": "./assets/thumbs/astro-rocks.jpg",
+  "bug-blaster": "./assets/thumbs/bug-blaster.jpg",
+  "highway-turbo": "./assets/thumbs/highway-turbo.jpg",
+  "sky-ace": "./assets/thumbs/sky-ace.jpg",
+  "bubble-pop": "./assets/thumbs/bubble-pop.jpg",
+  "mine-sweep": "./assets/thumbs/mine-sweep.jpg",
+  "bomb-maze": "./assets/thumbs/bomb-maze.jpg",
+  "super-hop": "./assets/thumbs/super-hop.jpg",
+  "ring-dash": "./assets/thumbs/ring-dash.jpg",
+  "fighter-duel": "./assets/thumbs/fighter-duel.jpg",
+  "pill-drop": "./assets/thumbs/pill-drop.jpg",
+  "neon-rally": "./assets/thumbs/neon-rally.jpg",
+  "dungeon-blade": "./assets/thumbs/dungeon-blade.jpg",
 };
 
 function mixHex(hex, targetHex, t) {
@@ -2017,3 +2036,4 @@ export function renderPinball(ctx, s) {
 }
 
 export * from "./beauty-mobile.js";
+export * from "./beauty-retro.js";
