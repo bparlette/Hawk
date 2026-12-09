@@ -4,14 +4,19 @@
   Edit the SPEC JSON, not the code (gamepress make). Anything smaller than the hole falls in; animals and people run away; everything is one InstancedMesh per type.*/
 import { createStage, sfx, rand, clamp, THREE } from '../_vendor/gp3d.js';
 import { toon, catGeo, dogGeo, personGeo, crowdGeo, treeGeo, houseGeo, towerGeo, carGeo, busGeo, coinGeo, benchGeo, barrelGeo, crowd, particles, sky, groundTex, walkClock } from '../_vendor/gpkit.js';
+import * as BC from '../arcade/beauty-cat.js';
 const S = { title: 'HOLE EATER', sub: 'Swallow everything. 90 seconds.', seconds: 90, ringColor: 0x7b4bff, skyTop: 0x4aa8ff, skyBottom: 0xdff3ff, bg: 0x9fd8ff, ground: 'grass', winScore: 900, roster: null, countScale: 1, style: 'toon', /*SPEC*/ ...{"title":"Black Hole City","sub":"Swallow everything. 90 seconds."} /*END*/ };
 const st = createStage({ style: S.style, bg: S.bg, fitWidth: 16, fov: 50 }); st.light(); sky(st.scene, S.skyTop, S.skyBottom, [160, 520]); const fx = particles(st.scene, 400);
+BC.enhance3DLighting(THREE, st.scene, { fogColor: 0xcbe8ff, fogNear: 55, fogFar: 185, sunColor: 0xfff5d6 });
+const skyDec = BC.addSkyDecor(THREE, st.scene, { clouds: 8, peaks: 0, radius: 75, yMin: 18, yMax: 28 });
 const A = 46, GROW = +(new URLSearchParams(location.search).get('grow') || 1);
 const ground = new THREE.Mesh(new THREE.PlaneGeometry(700, 700), toon(0xffffff, { map: groundTex(S.ground, 290) })); ground.rotation.x = -Math.PI / 2; st.scene.add(ground);
-for (let i = -3; i <= 3; i++) for (const [w, h] of [[2.4, A * 2.6], [A * 2.6, 2.4]]) { const r = new THREE.Mesh(new THREE.PlaneGeometry(w, h), toon(0x4a4f5c)); r.rotation.x = -Math.PI / 2; r.position.set(w < 3 ? i * 15 : 0, .02, w < 3 ? 0 : i * 15); st.scene.add(r); }
-const hole = new THREE.Mesh(new THREE.CircleGeometry(1, 40), new THREE.MeshBasicMaterial({ color: 0x000000 })); hole.rotation.x = -Math.PI / 2; hole.position.y = .06; st.scene.add(hole);
-const aura = new THREE.Mesh(new THREE.RingGeometry(1.12, 1.7, 40), new THREE.MeshBasicMaterial({ color: S.ringColor, transparent: true, opacity: .3, side: THREE.DoubleSide, depthWrite: false })); aura.rotation.x = -Math.PI / 2; aura.position.y = .065; st.scene.add(aura);
-const ring = new THREE.Mesh(new THREE.RingGeometry(1, 1.12, 40), new THREE.MeshBasicMaterial({ color: S.ringColor, side: THREE.DoubleSide })); ring.rotation.x = -Math.PI / 2; ring.position.y = .07; st.scene.add(ring);
+const roadTex = BC.makeRoadTex(THREE, { road: '#464b58', stripe: '#ffd34d', curbA: '#94a3b8', curbB: '#cbd5e1' }); roadTex.repeat.set(1, 18);
+for (let i = -3; i <= 3; i++) for (const isV of [true, false]) { const r = new THREE.Mesh(new THREE.PlaneGeometry(2.6, A * 2.6), toon(0xffffff, { map: roadTex })); r.rotation.order = 'YXZ'; r.rotation.set(-Math.PI / 2, isV ? 0 : Math.PI / 2, 0); r.position.set(isV ? i * 15 : 0, isV ? .02 : .022, isV ? 0 : i * 15); st.scene.add(r); }
+const hole = new THREE.Mesh(new THREE.CircleGeometry(1, 40), new THREE.MeshBasicMaterial({ color: 0x05030a })); hole.rotation.x = -Math.PI / 2; hole.position.y = .06; st.scene.add(hole);
+const aura = new THREE.Mesh(new THREE.RingGeometry(1.12, 1.75, 40), new THREE.MeshBasicMaterial({ color: S.ringColor, transparent: true, opacity: .34, side: THREE.DoubleSide, depthWrite: false })); aura.rotation.x = -Math.PI / 2; aura.position.y = .065; st.scene.add(aura);
+const vortex = new THREE.Mesh(new THREE.RingGeometry(1.03, 1.38, 40), new THREE.MeshBasicMaterial({ color: 0xd966ff, transparent: true, opacity: .45, side: THREE.DoubleSide, depthWrite: false })); vortex.rotation.x = -Math.PI / 2; vortex.position.y = .068; st.scene.add(vortex);
+const ring = new THREE.Mesh(new THREE.RingGeometry(1, 1.12, 40), new THREE.MeshBasicMaterial({ color: S.ringColor, side: THREE.DoubleSide })); ring.rotation.x = -Math.PI / 2; ring.position.y = .072; st.scene.add(ring);
 // id, plural label, geometry, footprint radius r, height h (for sinking), volume score, count, model scale sc, tints, leg height (walk cycle), mob speed (runs away), sound, where (road|any|grid)
 const PET = [0xff9a3c, 0xf4efe4, 0x9aa0aa, 0x6b4a2e], DOG = [0xc98a4b, 0xf4efe4, 0x4a3a2a, 0xd9b27c], SHIRT = [0xe63946, 0x2a9d8f, 0xf1c453, 0x457b9d, 0xff7ab6], LEAF = [0x2f8f4a, 0x3aa65a, 0x5cb85c], WALL = [0xff8a3c, 0xffd23c, 0xff6b9a, 0x6ec6ff, 0xb8e986], CAR = [0xe63946, 0x457b9d, 0xf1c453, 0xeeeeee, 0x7b4bff];
 const ALL = [
@@ -36,8 +41,10 @@ const ALL = [
 ];
 const TYPES = (S.roster ? ALL.filter(T => S.roster.includes(T.id)) : ALL).sort((a, b) => a.r - b.r);
 const onRoad = (x, z) => [-45, -30, -15, 0, 15, 30, 45].some(c => Math.abs(x - c) < 2 || Math.abs(z - c) < 2);
+const winTex = BC.makeWindowTex(THREE, { base: '#ffffff', win: '#fef08a', cols: 4, rows: 6 });
 for (const T of TYPES) {
   T.count = Math.max(2, Math.round(T.count * S.countScale)); T.cr = crowd(st.scene, T.geo(), T.count, true, T.legs || 0); T.items = [];
+  if (['house', 'tower', 'mansion', 'skyscraper'].includes(T.id)) { T.cr.mesh.material.map = winTex; T.cr.mesh.material.needsUpdate = true; }
   for (let i = 0; i < T.count; i++) { let x, z, tries = 0;
     do { x = rand(-A, A); z = rand(-A, A); tries++; } while ((T.where === 'road' ? !onRoad(x, z) : onRoad(x, z) || Math.hypot(x, z) < 6) && tries < 40);
     if (T.where === 'grid') { x = (Math.floor(rand(-3, 3)) + .5) * 15 + rand(-3, 3); z = (Math.floor(rand(-3, 3)) + .5) * 15 + rand(-3, 3); }
@@ -76,8 +83,10 @@ function update(dt) {
 }
 const camP = new THREE.Vector3(0, 12, 12), look = new THREE.Vector3();
 function pre() {
+  skyDec.tick(0.016);
   for (const T of TYPES) { T.items.forEach((it, i) => { const yaw = T.mob ? Math.PI / 2 - it.rot : it.rot; T.cr.set(i, it.x, it.gone ? -50 : -(it.fall > 0 ? it.fall * T.h * .6 : 0), it.z, T.sc * it.s, yaw, it.fall > 0 ? it.fall * .6 : 0, it.fall > 0 ? it.fall * .4 : 0); }); T.cr.done(T.count); }
-  hole.scale.setScalar(size); ring.scale.setScalar(size); aura.scale.setScalar(size); aura.rotation.z = st.t * 2; hole.position.x = ring.position.x = aura.position.x = hx; hole.position.z = ring.position.z = aura.position.z = hz;
+  const vp = 1 + 0.05 * Math.sin(st.t * 4.5);
+  hole.scale.setScalar(size); ring.scale.setScalar(size); aura.scale.setScalar(size * vp); vortex.scale.setScalar(size); aura.rotation.z = st.t * 2; vortex.rotation.z = -st.t * 3.4; hole.position.x = ring.position.x = aura.position.x = vortex.position.x = hx; hole.position.z = ring.position.z = aura.position.z = vortex.position.z = hz;
   const h = 8 + size * 6.0, z = 7 + size * 4.6; camP.set(hx, h, hz + z); st.camera.position.lerp(camP, .08); look.set(hx, 0, hz - 1); st.camera.lookAt(look);
 }
 st.camera.position.set(0, 14, 14); st.run(update, pre);

@@ -4,6 +4,7 @@
   DON'T BUILD: levels list, hints shop, undo packs, menus. Edit the SPEC JSON (gamepress make).*/
 import { createGame, sfx, comboPitch, R, rnd, pick, shuffle, clamp } from '../_vendor/gp2d.js';
 import { face, heroKind, heroColor } from '../_vendor/gpsprites.js';
+import * as BC from '../arcade/beauty-cat.js';
 const S = { title: 'CAT SORT', sub: 'Tap a tube, then another', hook: 'Satisfying? Try the last tube.', hero: 'cat', bg: '#3a2a5e', slack: 4, style: 'toon', /*SPEC*/ ...{"hook":"Satisfying? Try the last tube."} /*END*/ };
 const g = createGame({ id: S.title.toLowerCase().replace(/\W+/g, '-'), title: S.title, sub: S.sub, hook: S.hook, bg: S.bg, style: S.style });
 const COL = ['#ff9a3c', '#f4efe4', '#7ab0ff', '#ff7ab6', '#7dd87d'], CAP = 4, NT = 7, TW = 92, TH = 290;
@@ -27,8 +28,15 @@ function update(dt) {
   g.hud.l = `PUZZLE ${puzzleLevel}/${maxPuzzleLevels} · MOVES ${moves}`; g.state = { moves, solved, sol: sol.length };
 }
 function draw(c) {
-  for (let i = 0; i < NT; i++) { const x = tx(i), y = ty(i), up = sel === i ? -26 : 0; c.fillStyle = 'rgba(255,255,255,.12)'; c.beginPath(); c.roundRect(x - TW / 2, y, TW, TH, 28); c.fill(); c.lineWidth = 6; c.strokeStyle = sel === i ? '#ffd34d' : (tubes[i].length === CAP && tubes[i].every(x => x === tubes[i][0]) ? '#7dff7d' : '#fff'); c.stroke();
-    tubes[i].forEach((col, k) => { const lift = sel === i && k >= tubes[i].length - run(tubes[i]) ? up : 0, cy = y + TH - 42 - k * 66 + lift; c.beginPath(); c.arc(x, cy, 30, 0, 7); c.fillStyle = COL[col]; c.fill(); c.lineWidth = 4; c.strokeStyle = '#000'; c.stroke(); face(c, heroKind(S.hero), x, cy + 2, 24, COL[col]); }); }
+  BC.drawSkyBackdrop(c, 540, 960, g.t, { skyTop: '#241842', skyMid: '#3a2a5e', skyBot: '#1d1336', hillFar: null, hillNear: null, sunX: 0.8, sunY: 0.14, sunCol: 'rgba(216,180,255,0.24)', stars: 26, clouds: 0 });
+  for (let i = 0; i < NT; i++) { const x = tx(i), y = ty(i), up = sel === i ? -26 : 0, solvedTube = tubes[i].length === CAP && tubes[i].every(x => x === tubes[i][0]);
+    if (sel === i || solvedTube) BC.drawGlowRing(c, x, y + TH / 2, 54, sel === i ? '#ffd34d' : '#7dff7d', g.t, 2.5);
+    c.fillStyle = 'rgba(0,0,0,0.28)'; c.beginPath(); c.roundRect(x - TW / 2 + 4, y + 6, TW, TH, 28); c.fill();
+    c.fillStyle = 'rgba(255,255,255,.12)'; c.beginPath(); c.roundRect(x - TW / 2, y, TW, TH, 28); c.fill();
+    c.fillStyle = 'rgba(255,255,255,.09)'; c.beginPath(); c.roundRect(x - TW / 2 + 10, y + 18, 10, TH - 36, 5); c.fill();
+    c.lineWidth = 6; c.strokeStyle = sel === i ? '#ffd34d' : (solvedTube ? '#7dff7d' : '#fff'); c.beginPath(); c.roundRect(x - TW / 2, y, TW, TH, 28); c.stroke();
+    tubes[i].forEach((col, k) => { const lift = sel === i && k >= tubes[i].length - run(tubes[i]) ? up : 0, cy = y + TH - 42 - k * 66 + lift; BC.drawLitOrb(c, x, cy, 30, COL[col], { lw: 3.5 }); face(c, heroKind(S.hero), x, cy + 2, 24, COL[col]); }); }
+  BC.drawVignette(c, 540, 960, 0.18);
   if (g.mode === 'play' && moves > 0) g.text(sel < 0 ? 'PICK A TUBE' : 'POUR WHERE?', 270, 925, { size: 34, align: 'center' });
 }
 g.run(update, draw);

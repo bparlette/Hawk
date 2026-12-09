@@ -6,6 +6,7 @@ import { createGame, sfx, comboPitch, R, rnd, clamp, dist } from '../_vendor/gp2
 import { drawChar, heart, heroKind, heroColor } from '../_vendor/gpsprites.js';
 import { drawEnemy, foeId } from '../_vendor/gpenemies.js';
 import { TouchController, isTouchDevice } from '../_vendor/gptouch.js';
+import * as BC from '../arcade/beauty-cat.js';
 const S = { title: 'CAT DUNGEON', sub: 'Drag to move. Tap to slash.', hook: 'Get the key. Open the door.', hero: 'cat', heroColor: '#ff9a3c', foe: 'zombie', bg: '#1b1626', floor: '#4a3f5e', wall: '#2c2540', style: 'toon', /*SPEC*/ ...{"hook":"Get the key. Open the door."} /*END*/ };
 const g = createGame({ id: S.title.toLowerCase().replace(/\W+/g, '-'), title: S.title, sub: S.sub, hook: S.hook, bg: S.bg, style: S.style });
 const TC = isTouchDevice() ? new TouchController({ buttons: [ { id: 'a', label: '⚔' } ] }) : null; /* TOUCH: floating joystick (left half) + SWORD button (right). See docs/TOUCH.md */
@@ -35,15 +36,22 @@ if (p.y < 30 && room === 2 && doorOpen) { load(3); g.showBanner('BOSS ROOM', 1.0
   g.state = { hp: p.hp, room, enemies: en.filter(e => e.hp > 0).length, key: hasKey, x: Math.round(p.x), y: Math.round(p.y) };
 }
 function draw(c) {
+  BC.drawSkyBackdrop(c, 540, 960, g.t, { skyTop: '#110d1e', skyMid: '#1f1833', skyBot: '#161126', hillFar: null, hillNear: null, sunCol: 'rgba(160,130,255,0.2)', sunX: 0.5, sunY: 0.12, stars: 26, clouds: 0 });
   c.save(); c.translate(0, OY); const map = ROOMS[room];
-  for (let y = 0; y < RH; y++) for (let x = 0; x < RW; x++) { const t = map[y][x], px = x * T, py = y * T; c.fillStyle = t === '#' ? S.wall : ((x + y) % 2 ? S.floor : '#43385a'); c.fillRect(px, py, T, T); if (t === '#') { c.strokeStyle = 'rgba(255,255,255,.08)'; c.strokeRect(px + 1, py + 1, T - 2, T - 2); } }
-  c.fillStyle = doorOpen ? (room === 1 ? '#ffd34d' : '#6b4a2e') : '#7a5a3a'; c.fillRect(5 * T, 0, 2 * T, T); c.strokeStyle = '#000'; c.lineWidth = 4; c.strokeRect(5 * T, 0, 2 * T, T); if (room === 0 || room === 2) g.text(doorOpen ? 'OPEN' : 'LOCKED', 6 * T, 30, { size: 22, align: 'center', stroke: 3 }); else g.text('STAIRS', 6 * T, 30, { size: 22, align: 'center', stroke: 3 });
-  if (key) { c.fillStyle = '#ffd34d'; c.beginPath(); c.arc(key.x, key.y - 14 + Math.sin(g.t * 5) * 4, 11, 0, 7); c.fill(); c.fillRect(key.x - 3, key.y - 4 + Math.sin(g.t * 5) * 4, 6, 18); c.strokeStyle = '#000'; c.lineWidth = 3; c.stroke(); }
-  for (const e of [...en, p].sort((a, b) => a.y - b.y)) { c.fillStyle = 'rgba(0,0,0,.3)'; c.beginPath(); c.ellipse(e.x, e.y + 8, 20, 7, 0, 0, 7); c.fill(); }
+  for (let y = 0; y < RH; y++) for (let x = 0; x < RW; x++) { const t = map[y][x], px = x * T, py = y * T;
+    if (t === '#') BC.drawLitBlock(c, px + 1, py + 1, T - 2, T - 2, S.wall, { radius: 4, lw: 1.5, border: 'rgba(255,255,255,0.14)', shadowY: 2 });
+    else { c.fillStyle = (x + y) % 2 ? S.floor : '#43385a'; c.fillRect(px, py, T, T); c.strokeStyle = 'rgba(0,0,0,0.08)'; c.lineWidth = 1; c.strokeRect(px, py, T, T); } }
+  const torch = c.createRadialGradient(270, 290, 20, 270, 290, 280); torch.addColorStop(0, 'rgba(255,205,120,0.12)'); torch.addColorStop(1, 'rgba(0,0,0,0.18)'); c.fillStyle = torch; c.fillRect(T, T, (RW - 2) * T, (RH - 2) * T);
+  BC.drawLitBlock(c, 5 * T, 0, 2 * T, T, doorOpen ? (room === 1 ? '#ffd34d' : '#6b4a2e') : '#7a5a3a', { radius: 5, lw: 3, shadowY: 0 });
+  if (doorOpen) BC.drawGlowRing(c, 6 * T, T / 2, 34, '#ffd34d', g.t, 2);
+  if (room === 0 || room === 2) g.text(doorOpen ? 'OPEN' : 'LOCKED', 6 * T, 30, { size: 22, align: 'center', stroke: 3 }); else g.text('STAIRS', 6 * T, 30, { size: 22, align: 'center', stroke: 3 });
+  if (key) { const ky = key.y - 14 + Math.sin(g.t * 5) * 4; BC.drawGlowRing(c, key.x, ky + 6, 18, '#ffd34d', g.t, 2); BC.drawLitOrb(c, key.x, ky, 11, '#ffd34d', { lw: 3 }); c.fillStyle = '#ffd34d'; c.fillRect(key.x - 3, ky + 8, 6, 14); c.strokeStyle = '#000'; c.lineWidth = 3; c.strokeRect(key.x - 3, ky + 8, 6, 14); }
+  for (const e of [...en, p].sort((a, b) => a.y - b.y)) BC.drawContactShadow(c, e.x, e.y + 8, 22, 8, 0.34);
   for (const e of en) { c.save(); if (e.hp <= 0) c.globalAlpha = Math.max(0, 1 + e.hp * .001); if (e.hp > 0) { if (S.enemies === 'viral') drawEnemy(foeId(S.foe, 0), c, e.x, e.y + 8, 70, { dir: e.d, t: e.t, flash: e.fl > 0 }); else drawChar(S.foe, c, e.x, e.y + 8, 70, { dir: e.d, t: e.t, anim: 'walk', hurt: e.fl > 0 }); } c.restore(); }
   c.save(); if (p.inv > 0 && Math.floor(g.t * 20) % 2) c.globalAlpha = .4; drawChar(heroKind(S.hero), c, p.x, p.y + 8, 66, { color: heroColor(S.heroColor), dir: p.d, t: p.t, anim: 'walk', hurt: g.mode === 'over' }); c.restore();
-  if (swing > 0) { c.strokeStyle = '#fff'; c.lineWidth = 8; c.lineCap = 'round'; const a0 = Math.atan2(p.face[1], p.face[0]), k = 1 - swing / .22; c.beginPath(); c.arc(p.x, p.y - 20, 50, a0 - 1.1 + k * 1.2, a0 - .3 + k * 1.2); c.stroke(); }
-  c.restore(); for (let i = 0; i < p.hp; i++) heart(c, 40 + i * 44, 110, 34); { const alive = en.some(e => e.hp > 0), obj = room === 1 ? (alive ? 'DEFEAT THEM ALL' : 'TAKE THE STAIRS!') : doorOpen ? 'GO THROUGH THE DOOR!' : key ? 'GRAB THE KEY!' : 'DEFEAT THE ZOMBIES'; g.text(obj, 270, 150, { size: 30, align: 'center', color: '#fff', stroke: 4 }); } if (hasKey) g.text('KEY', 270, 110, { size: 34, align: 'center', color: '#ffd34d' });
+  if (swing > 0) { c.strokeStyle = 'rgba(130,235,255,0.45)'; c.lineWidth = 16; c.lineCap = 'round'; const a0 = Math.atan2(p.face[1], p.face[0]), k = 1 - swing / .22; c.beginPath(); c.arc(p.x, p.y - 20, 50, a0 - 1.1 + k * 1.2, a0 - .3 + k * 1.2); c.stroke(); c.strokeStyle = '#fff'; c.lineWidth = 7; c.stroke(); }
+  c.restore(); BC.drawVignette(c, 540, 960, 0.2);
+  for (let i = 0; i < p.hp; i++) heart(c, 40 + i * 44, 110, 34); { const alive = en.some(e => e.hp > 0), obj = room === 1 ? (alive ? 'DEFEAT THEM ALL' : 'TAKE THE STAIRS!') : doorOpen ? 'GO THROUGH THE DOOR!' : key ? 'GRAB THE KEY!' : 'DEFEAT THE ZOMBIES'; g.text(obj, 270, 150, { size: 30, align: 'center', color: '#fff', stroke: 4 }); } if (hasKey) g.text('KEY', 270, 110, { size: 34, align: 'center', color: '#ffd34d' });
 }
 g.run(update, draw);
 </script></body></html>

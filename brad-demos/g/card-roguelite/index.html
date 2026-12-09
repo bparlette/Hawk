@@ -4,6 +4,7 @@
   DON'T BUILD: a shop, more than a few jokers, a run map, menus. Edit the SPEC JSON (gamepress make).*/
 import { createGame, sfx, comboPitch, R, rnd, ri, shuffle, clamp } from '../_vendor/gp2d.js';
 import { face, heroKind, heroColor } from '../_vendor/gpsprites.js';
+import * as BC from '../arcade/beauty-cat.js';
 const S = { title: 'CARD CATS', sub: 'Tap cards, then PLAY', hook: 'Beat the blind with 5 cards', hero: 'cat', bg: '#0f5a3a', target: 480, hands: 6, style: 'toon', /*SPEC*/ ...{"hook":"Beat the blind with 5 cards"} /*END*/ };
 const g = createGame({ id: S.title.toLowerCase().replace(/\W+/g, '-'), title: S.title, sub: S.sub, hook: S.hook, bg: S.bg, style: S.style });
 const SUITS = [['♥', '#e63946'], ['♦', '#ff8a1f'], ['♣', '#2a2f3a'], ['♠', '#2a2f3a']], RANK = r => (r === 14 ? 'A' : r === 13 ? 'K' : r === 12 ? 'Q' : r === 11 ? 'J' : String(r)), CH = r => (r === 14 ? 11 : Math.min(10, r));
@@ -34,10 +35,17 @@ function update(dt) {
   g.hud.l = `${total}`; g.hud.r = `HANDS ${handsLeft}`; g.state = { total, hands: handsLeft, phase };
 }
 function draw(c) {
-  const gr = c.createRadialGradient(270, 480, 60, 270, 480, 700); gr.addColorStop(0, '#1b8a58'); gr.addColorStop(1, '#0a3a26'); c.fillStyle = gr; c.fillRect(0, 0, 540, 960);
+  const gr = c.createRadialGradient(270, 480, 60, 270, 480, 700); gr.addColorStop(0, '#1d8f5c'); gr.addColorStop(0.6, '#0f5538'); gr.addColorStop(1, '#062619'); c.fillStyle = gr; c.fillRect(0, 0, 540, 960);
+  c.strokeStyle = 'rgba(255,215,100,0.08)'; c.lineWidth = 3; c.beginPath(); c.roundRect(16, 70, 508, 860, 26); c.stroke();
+  c.fillStyle = 'rgba(255,220,130,0.22)'; for (let i = 0; i < 12; i++) { const mx = (i * 117 + g.t * 10) % 540, my = (i * 173 - g.t * 14 + 9600) % 960; c.beginPath(); c.arc(mx, my, 1.5 + (i % 2), 0, 7); c.fill(); }
   g.text(`BLIND  ${S.target}`, 270, 150, { size: 48, align: 'center', color: '#ffd34d' }); g.bar(60, 170, 420, 22, total / S.target, total >= S.target ? '#7dff7d' : '#ffd34d'); face(c, heroKind(S.hero), 40, 100, 26);
-  hand.forEach((cd, i) => { const p = cardPos(i), s = SUITS[cd.s], hot = tally && tally.idx.includes(i); c.save(); c.translate(p.x + p.w / 2, p.y + p.h / 2); if (hot && tally.idx.indexOf(i) < tally.shown) c.scale(1.08, 1.08); c.shadowColor = 'rgba(0,0,0,.4)'; c.shadowBlur = 14; c.fillStyle = sel.has(i) ? '#fff6c8' : '#fff'; c.beginPath(); c.roundRect(-p.w / 2, -p.h / 2, p.w, p.h, 12); c.fill(); c.shadowBlur = 0; c.lineWidth = sel.has(i) ? 6 : 3; c.strokeStyle = sel.has(i) ? '#ffd34d' : '#222'; c.stroke(); c.restore();
+  hand.forEach((cd, i) => { const p = cardPos(i), s = SUITS[cd.s], hot = tally && tally.idx.includes(i), sc = hot && tally.idx.indexOf(i) < tally.shown ? 1.08 : 1;
+    if (sel.has(i)) BC.drawGlowRing(c, p.x + p.w / 2, p.y + p.h / 2, 66, '#ffd34d', g.t, 3);
+    c.save(); c.translate(p.x + p.w / 2, p.y + p.h / 2); c.scale(sc, sc);
+    BC.drawLitBlock(c, -p.w / 2, -p.h / 2, p.w, p.h, sel.has(i) ? '#fff6c8' : '#f8fafc', { radius: 12, lw: sel.has(i) ? 4.5 : 3, border: sel.has(i) ? '#ffd34d' : '#1e293b', shadowY: 6 });
+    c.strokeStyle = 'rgba(15,23,42,0.08)'; c.lineWidth = 2; c.beginPath(); c.roundRect(-p.w / 2 + 8, -p.h / 2 + 8, p.w - 16, p.h - 16, 8); c.stroke(); c.restore();
     g.text(RANK(cd.r), p.x + 14, p.y + 42, { size: 40, color: s[1], stroke: 0 }); g.text(s[0], p.x + 14, p.y + 76, { size: 32, color: s[1], stroke: 0 }); face(c, heroKind(S.hero), p.x + p.w / 2 + 8, p.y + p.h / 2 + 24, 22, ['#ff6a6a', '#ffb02a', '#9aa0aa', '#4a4f5a'][cd.s]); });
+  BC.drawVignette(c, 540, 960, 0.22);
   if (sel.size && phase === 'pick') { const sc = scoreOf([...sel].map(i => hand[i])); g.text(`${sc.name}   ${sc.chips} x ${sc.mult}`, 270, 270, { size: 36, align: 'center', color: '#fff' }); }
   if (phase === 'tally' && tally.done) g.text(`${tally.sc.name}`, 270, 270, { size: 40, align: 'center', color: '#ffd34d' });
   if (phase === 'pick' && !sel.size && g.mode === 'play') g.text(total ? 'PICK UP TO 5 CARDS' : 'TAP CARDS, THEN PLAY', 270, 270, { size: 32, align: 'center', color: '#fff' });

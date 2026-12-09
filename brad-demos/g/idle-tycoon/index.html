@@ -4,6 +4,7 @@
   DON'T BUILD: prestige, more than 3 machines, offline progress, menus. Edit the SPEC JSON (gamepress make).*/
 import { createGame, sfx, comboPitch, R, rnd, clamp } from '../_vendor/gp2d.js';
 import { face, coin as coinS, heroKind, heroColor } from '../_vendor/gpsprites.js';
+import * as BC from '../arcade/beauty-cat.js';
 const S = { title: 'CAT FACTORY', sub: 'Tap the cat. Buy machines.', hook: 'Make 1,000,000 fish', hero: 'cat', bg: '#1d3b5e', goal: 1800, seconds: 48, style: 'toon', /*SPEC*/ ...{"hook":"Make 1,000,000 fish"} /*END*/ };
 const g = createGame({ id: S.title.toLowerCase().replace(/\W+/g, '-'), title: S.title, sub: S.sub, hook: S.hook, bg: S.bg, style: S.style });
 const MACH = [{ n: 'FISHING NET', base: 10, rate: 4, c: '#7ad7ff' }, { n: 'BOAT', base: 80, rate: 24, c: '#ffd34d' }, { n: 'FACTORY', base: 450, rate: 120, c: '#ff8a1f' }];
@@ -24,13 +25,18 @@ function update(dt) {
   g.hud.l = ''; g.state = { fish: Math.floor(fish), total: Math.floor(total), rate: rate(), left: Math.ceil(left) };
 }
 function draw(c) {
-  const gr = c.createLinearGradient(0, 0, 0, 960); gr.addColorStop(0, '#244a78'); gr.addColorStop(1, '#14283f'); c.fillStyle = gr; c.fillRect(0, 0, 540, 960);
+  BC.drawSkyBackdrop(c, 540, 960, g.t, { skyTop: '#16304e', skyMid: '#244a78', skyBot: '#102238', hillFar: null, hillNear: null, sunX: 0.8, sunY: 0.14, sunCol: 'rgba(122,215,255,0.28)', stars: 24, clouds: 0 });
   g.text(fmt(fish), 270, 130, { size: 96, align: 'center', color: '#fff' }); g.text('FISH  +' + rate().toFixed(1) + '/s', 270, 175, { size: 30, align: 'center', color: '#7ad7ff', stroke: 4 });
   g.bar(60, 195, 420, 18, total / S.goal, '#7dff7d'); g.text(`${fmt(total)} / ${fmt(S.goal)}`, 270, 240, { size: 26, align: 'center', stroke: 4 }); g.text(Math.max(0, Math.ceil(left)) + 's', 500, 60, { size: 40, align: 'right', color: left < 6 ? '#ff6b6b' : '#ffd34d' });
-  const s = 1 + pulse * 1.2; c.save(); c.translate(270, 340); c.scale(s, s); c.fillStyle = 'rgba(255,255,255,.12)'; c.beginPath(); c.arc(0, 0, 124, 0, 7); c.fill(); c.fillStyle = '#ff9a3c'; c.beginPath(); c.arc(0, 0, 104, 0, 7); c.fill(); c.lineWidth = 6; c.strokeStyle = '#000'; c.stroke(); c.restore(); face(c, heroKind(S.hero), 270, 345, 80 * s, '#ff9a3c');
-  for (let i = 0; i < 3; i++) { const r = rect(i), m = MACH[i], can = fish >= cost(i); c.fillStyle = can ? 'rgba(255,255,255,.95)' : 'rgba(255,255,255,.35)'; c.beginPath(); c.roundRect(r.x, r.y, r.w, r.h, 16); c.fill(); c.strokeStyle = can ? m.c : '#555'; c.lineWidth = 5; c.stroke();
-    c.fillStyle = m.c; c.beginPath(); c.roundRect(r.x + 12, r.y + 12, 60, 62, 10); c.fill(); c.lineWidth = 3; c.strokeStyle = '#000'; c.stroke(); if (lv[i]) { c.fillStyle = '#fff'; for (let k = 0; k < Math.min(lv[i], 5); k++) c.fillRect(r.x + 18 + k * 10, r.y + 20 + ((g.t * 30 + k * 8) % 40), 6, 6); }
-    g.text(m.n, r.x + 86, r.y + 38, { size: 30, color: '#1d2a3a', stroke: 0 }); g.text(`LV ${lv[i]}  +${m.rate}/s each`, r.x + 86, r.y + 70, { size: 22, color: '#4a5a70', stroke: 0 }); g.text(fmt(cost(i)), r.x + r.w - 16, r.y + 54, { size: 38, align: 'right', color: can ? '#1c8f4a' : '#999', stroke: 0 }); }
+  const s = 1 + pulse * 1.2; BC.drawGlowRing(c, 270, 340, 118 * s, '#7ad7ff', g.t, 3);
+  c.save(); c.translate(270, 340); c.scale(s, s); c.fillStyle = 'rgba(255,255,255,.1)'; c.beginPath(); c.arc(0, 0, 124, 0, 7); c.fill(); BC.drawLitOrb(c, 0, 0, 104, '#ff9a3c', { lw: 5 }); c.restore(); face(c, heroKind(S.hero), 270, 345, 80 * s, '#ff9a3c');
+  for (let i = 0; i < 3; i++) { const r = rect(i), m = MACH[i], can = fish >= cost(i);
+    if (can) BC.drawLitBlock(c, r.x, r.y, r.w, r.h, '#f4f8fc', { radius: 16, lw: 4, border: m.c, shadowY: 4 });
+    else { c.fillStyle = 'rgba(255,255,255,.32)'; c.beginPath(); c.roundRect(r.x, r.y, r.w, r.h, 16); c.fill(); c.strokeStyle = '#64748b'; c.lineWidth = 4; c.stroke(); }
+    BC.drawLitBlock(c, r.x + 12, r.y + 12, 60, 62, m.c, { radius: 10, lw: 3, shadowY: 0 });
+    if (lv[i]) { c.fillStyle = '#fff'; for (let k = 0; k < Math.min(lv[i], 5); k++) c.fillRect(r.x + 18 + k * 10, r.y + 20 + ((g.t * 30 + k * 8) % 40), 6, 6); }
+    g.text(m.n, r.x + 86, r.y + 38, { size: 30, color: can ? '#1d2a3a' : '#0f172a', stroke: 0 }); g.text(`LV ${lv[i]}  +${m.rate}/s each`, r.x + 86, r.y + 70, { size: 22, color: can ? '#4a5a70' : '#1e293b', stroke: 0 }); g.text(fmt(cost(i)), r.x + r.w - 16, r.y + 54, { size: 38, align: 'right', color: can ? '#1c8f4a' : '#cbd5e1', stroke: can ? 0 : 3 }); }
+  BC.drawVignette(c, 540, 960, 0.16);
   if (g.mode === 'play') { if (total < 20) g.text('TAP THE CAT!', 270, 480, { size: 44, align: 'center', color: '#ffd34d' }); else if (lv[0] === 0 && fish >= cost(0)) g.text('BUY A NET!', 270, 545, { size: 34, align: 'center', color: '#7dff7d' }); }
 }
 g.run(update, draw);

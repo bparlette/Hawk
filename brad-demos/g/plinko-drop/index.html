@@ -5,6 +5,7 @@
 import { createGame, sfx, comboPitch, R, rnd, clamp } from '../_vendor/gp2d.js';
 import { face, heroKind, heroColor } from '../_vendor/gpsprites.js';
 import { World } from '../_vendor/gpphys.js';
+import * as BC from '../arcade/beauty-cat.js';
 const S = { title: 'CAT PLINKO', sub: 'Tap where to drop', hook: 'Drop it. Win big.', hero: 'cat', bg: '#1b2b5e', target: 500, drops: 12, bet: 20, style: 'toon', /*SPEC*/ ...{"hook":"Drop it. Win big."} /*END*/ };
 const g = createGame({ id: S.title.toLowerCase().replace(/\W+/g, '-'), title: S.title, sub: S.sub, hook: S.hook, bg: S.bg, style: S.style });
 const MULT = [10, 3, 1, .3, 1, 3, 10], SW = 540 / 7, SY = 800;
@@ -22,11 +23,12 @@ function update(dt) {
   w.step(dt); if (ball) { trail.push({ x: ball.x, y: ball.y }); if (trail.length > 16) trail.shift(); } g.hud.l = `${total}`; g.hud.r = `DROPS ${dropsLeft}`; g.hud.hint = !ball && total === 0 ? 'TAP WHERE TO DROP. AIM FOR x10' : ''; g.state = { total, drops: dropsLeft, last };
 }
 function draw(c) {
-  const gr = c.createLinearGradient(0, 0, 0, 960); gr.addColorStop(0, '#24397a'); gr.addColorStop(1, '#101a3c'); c.fillStyle = gr; c.fillRect(0, 0, 540, 960);
-  for (const p of w.bodies) if (p.static) { c.beginPath(); c.arc(p.x, p.y, p.r, 0, 7); c.fillStyle = '#7ad7ff'; c.fill(); c.lineWidth = 3; c.strokeStyle = '#000'; c.stroke(); }
-  for (let i = 0; i < 7; i++) { const m = MULT[i]; c.fillStyle = m >= 3 ? '#ffd34d' : m >= 1 ? '#4caf50' : '#e63946'; c.globalAlpha = last === i ? 1 : .8; c.fillRect(i * SW + 3, SY, SW - 6, 110); c.globalAlpha = 1; c.strokeStyle = '#000'; c.lineWidth = 4; c.strokeRect(i * SW + 3, SY, SW - 6, 110); g.text('x' + m, i * SW + SW / 2, SY + 66, { size: 34, align: 'center', color: '#fff' }); }
-  for (let i = 0; i < trail.length; i++) { c.globalAlpha = i / trail.length * .5; c.fillStyle = '#fff'; c.beginPath(); c.arc(trail[i].x, trail[i].y, 9, 0, 7); c.fill(); } c.globalAlpha = 1; if (ball) face(c, heroKind(S.hero), ball.x, ball.y, 17, '#ff9a3c');
-  if (!ball && g.mode === 'play') { const x = clamp(g.ptr.x, 30, 510); c.globalAlpha = .5; face(c, heroKind(S.hero), x, 170, 17, '#ff9a3c'); c.globalAlpha = 1; }
+  BC.drawSkyBackdrop(c, 540, 960, g.t, { skyTop: '#162452', skyMid: '#24397a', skyBot: '#0f183a', hillFar: null, hillNear: null, sunX: 0.8, sunY: 0.12, sunCol: 'rgba(122,215,255,0.28)', stars: 28, clouds: 0 });
+  for (const p of w.bodies) if (p.static) BC.drawLitOrb(c, p.x, p.y, p.r, '#7ad7ff', { lw: 2.5 });
+  for (let i = 0; i < 7; i++) { const m = MULT[i], col = m >= 3 ? '#ffd34d' : m >= 1 ? '#4caf50' : '#e63946'; if (m >= 10 || last === i) BC.drawGlowRing(c, i * SW + SW / 2, SY + 55, 34, '#ffd34d', g.t, 2.5); c.save(); c.globalAlpha = last === i ? 1 : .86; BC.drawLitBlock(c, i * SW + 3, SY, SW - 6, 110, col, { radius: 8, lw: 3, shadowY: 0 }); c.restore(); g.text('x' + m, i * SW + SW / 2, SY + 66, { size: 34, align: 'center', color: '#fff' }); }
+  for (let i = 0; i < trail.length; i++) { c.globalAlpha = i / trail.length * .5; c.fillStyle = '#fff'; c.beginPath(); c.arc(trail[i].x, trail[i].y, 9, 0, 7); c.fill(); } c.globalAlpha = 1; if (ball) { BC.drawGlowRing(c, ball.x, ball.y, 19, '#ffd34d', g.t, 2); face(c, heroKind(S.hero), ball.x, ball.y, 17, '#ff9a3c'); }
+  if (!ball && g.mode === 'play') { const x = clamp(g.ptr.x, 30, 510); BC.drawGlowRing(c, x, 170, 22, '#7ad7ff', g.t, 2); c.globalAlpha = .55; face(c, heroKind(S.hero), x, 170, 17, '#ff9a3c'); c.globalAlpha = 1; }
+  BC.drawVignette(c, 540, 960, 0.22);
   g.bar(60, 190, 420, 16, total / S.target, '#7dff7d'); g.text(`TARGET ${S.target}`, 270, 230, { size: 26, align: 'center', stroke: 4 });
 }
 g.run(update, draw);
