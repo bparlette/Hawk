@@ -11,7 +11,25 @@ export const STAGE1_IDS = new Set([
 
 export const BEAUTY_THUMBS = {
   "gate-blaster": "./assets/thumbs/gate-blaster.png",
+  "mob-cannon": "./assets/thumbs/mob-cannon.jpg",
+  "tall-runner": "./assets/thumbs/tall-runner.jpg",
+  "hole-swallow": "./assets/thumbs/hole-swallow.jpg",
+  "paper-turf": "./assets/thumbs/paper-turf.jpg",
+  "water-sort": "./assets/thumbs/water-sort.jpg",
+  "parking-jam": "./assets/thumbs/parking-jam.jpg",
+  "hero-tower": "./assets/thumbs/hero-tower.jpg",
+  "pin-pull": "./assets/thumbs/pin-pull.jpg",
+  "save-pup": "./assets/thumbs/save-pup.jpg",
+  "screw-jam": "./assets/thumbs/screw-jam.jpg",
+  "block-blast": "./assets/thumbs/block-blast.jpg",
   "fruit-merge": "./assets/thumbs/fruit-merge.png",
+  "chain-2048": "./assets/thumbs/chain-2048.jpg",
+  "tile-triple": "./assets/thumbs/tile-triple.jpg",
+  "knife-hit": "./assets/thumbs/knife-hit.jpg",
+  "stack-tower": "./assets/thumbs/stack-tower.jpg",
+  "helix-drop": "./assets/thumbs/helix-drop.jpg",
+  "brick-ballz": "./assets/thumbs/brick-ballz.jpg",
+  "slice-flip": "./assets/thumbs/slice-flip.jpg",
   "star-invaders": "./assets/thumbs/star-invaders.png",
   "sports-penalty-kick": "./assets/thumbs/sports-penalty-kick.png",
   "sports-bowling": "./assets/thumbs/sports-bowling.png",
@@ -1997,3 +2015,5 @@ export function renderPinball(ctx, s) {
   ctx.lineWidth = 1.5;
   ctx.strokeRect(8, 8, W - 16, H - 16);
 }
+
+export * from "./beauty-mobile.js";

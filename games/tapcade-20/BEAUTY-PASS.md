@@ -1,8 +1,35 @@
 # Tapcade 112 — Visual Beauty Pass Log (`games/tapcade-20/`)
 
 **Spec:** [`Hawk3/tasking/neon-tapcade-beauty.md`](https://github.com/bparlette/Hawk3/blob/main/tasking/neon-tapcade-beauty.md)  
-**Stage:** **Stage 1 Complete (6 Sample Games + Arcade Shell / Picker / Play Frame)** — **PAUSED awaiting Cherie's verdict before Stage 2 (remaining 106 games).**  
-**Gameplay Guarantee:** Presentation/rendering only (`assets/beauty-renderers.js` + `assets/beauty-shell.css` + `assets/index-beauty.js`). Zero modifications to gameplay physics, hitboxes, controls, `gptouch` virtual pad mechanics, timing, or scoring across any of the 112 games.
+**Progress:** **Batch 1 Pushed — 24 of 112 Games Complete (Ad Hits Deck 20/20 Complete + 4 Samples from Classics/Sports/Archetypes) + Shell/Picker/Play Frame.** Rolling out remaining 88 games deck-by-deck (Classics -> Micro-Sports -> Archetypes).  
+**Gameplay Guarantee:** Presentation/rendering only (`assets/beauty-shared.js` + `assets/beauty-mobile.js` + `assets/beauty-renderers.js` + `assets/beauty-shell.css` + `assets/index-beauty.js`). Zero modifications to gameplay physics, hitboxes, controls, `gptouch` virtual pad mechanics, timing, or scoring.
+
+---
+
+## Ad Hits Deck (`mobile` — 20/20 Complete)
+
+| # | Game | Method | Visual Changes (Lighting, Shadows, Depth, Readability) | Compare |
+| --- | --- | --- | --- | --- |
+| 01 | **Gate Blaster** (`gate-blaster`) | Canvas 2D renderer | Coastal sky + parallax clouds, shaded viaduct deck, glossy translucent gates, spherical troopers & barrel contact shadows. | [mobile-gate-blaster-before-after.png](./beauty-compares/mobile-gate-blaster-before-after.png) |
+| 02 | **Mob Cannon** (`mob-cannon`) | Canvas 2D renderer | Courtyard flanking lawns + battlements, shaded cobble battle lane, crenelated crimson keep, beveled multiplier gates, shaded squads + turret. | [mobile-mob-cannon-before-after.jpg](./beauty-compares/mobile-mob-cannon-before-after.jpg) |
+| 03 | **Tall Runner** (`tall-runner`) | Canvas 2D renderer | Azure sky + parallax clouds + landscaped cliff hedges, elevated runway track, lit buzzsaws/diamonds/+/- gates, articulated green runner + ground shadow. | [mobile-tall-runner-before-after.jpg](./beauty-compares/mobile-tall-runner-before-after.jpg) |
+| 04 | **City Swallow** (`hole-swallow`) | Canvas 2D renderer | Textured neighborhood asphalt streets, raised park sidewalks, violet-rimmed accretion void, 3D-lit houses/cars/trees/cones with cast shadows. | [mobile-hole-swallow-before-after.jpg](./beauty-compares/mobile-hole-swallow-before-after.jpg) |
+| 05 | **Paper Turf** (`paper-turf`) | Canvas 2D renderer | Crisp studio graph-paper mat, extruded raised territory blocks with top gloss & drop shadows, lit ribbons & shaded cube avatars. | [mobile-paper-turf-before-after.jpg](./beauty-compares/mobile-paper-turf-before-after.jpg) |
+| 06 | **Water Sort** (`water-sort`) | Semantic CSS / DOM polish | Studio lab gradient stage, shadowed rack, translucent cylindrical glass flasks with vertical specular highlight streaks & inner shading. | [mobile-water-sort-before-after.jpg](./beauty-compares/mobile-water-sort-before-after.jpg) |
+| 07 | **Parking Jam** (`parking-jam`) | Semantic CSS / DOM polish | Sunlit courtyard lot surround, beveled dark asphalt deck frame, 3D glossy shaded vehicles with ground cast shadows. | [mobile-parking-jam-before-after.jpg](./beauty-compares/mobile-parking-jam-before-after.jpg) |
+| 08 | **Hero Tower Math** (`hero-tower`) | Semantic CSS / DOM polish | Twilight fortress depth plane, beveled citadel card frame, illuminated blue Hero pedestal (fixed low-contrast text legibility bug). | [mobile-hero-tower-before-after.jpg](./beauty-compares/mobile-hero-tower-before-after.jpg) |
+| 09 | **Pin Pull Loot** (`pin-pull`) | Canvas 2D renderer | Torchlit rock cavern & vaulted stone hopper chamber, brushed brass pull-pins with ring cast shadows, treasure cauldron, glossy spheres & glowing magma. | [mobile-pin-pull-before-after.jpg](./beauty-compares/mobile-pin-pull-before-after.jpg) |
+| 10 | **Save the Pup** (`save-pup`) | Canvas 2D renderer | Golden-hour sunny meadow sky, drifting clouds & hills, shaded oak branch & amber beehive, glossy pup with grounded meadow shadow, fluttering bees. | [mobile-save-pup-before-after.jpg](./beauty-compares/mobile-save-pup-before-after.jpg) |
+| 11 | **Nut & Bolt Unscrew** (`screw-jam`) | Semantic CSS / DOM polish | Dark workshop surface framing sunlit warm wooden board, glossy beveled acrylic planks casting drop shadows over brushed chrome bolts. | [mobile-screw-jam-before-after.jpg](./beauty-compares/mobile-screw-jam-before-after.jpg) |
+| 12 | **Block Blast** (`block-blast`) | Semantic CSS / DOM polish | Cosmic studio glow around beveled 8×8 dark tray with recessed cell pockets, glossy 3D gem blocks & clean piece docks. | [mobile-block-blast-before-after.jpg](./beauty-compares/mobile-block-blast-before-after.jpg) |
+| 13 | **Melon Drop** (`fruit-merge`) | Canvas 2D renderer | Sunlit orchard sky & oak counter, beveled crystal jar with glass glare, 3D radial-shaded fruits with stems, leaves & kawaii faces. | [mobile-fruit-merge-before-after.png](./beauty-compares/mobile-fruit-merge-before-after.png) |
+| 14 | **Chain 2048** (`chain-2048`) | Semantic CSS / DOM polish | Neon lane-shooter frame with cyan rim lighting, deep lane slots, glossy shaded numbered cubes with top highlights & shadows. | [mobile-chain-2048-before-after.jpg](./beauty-compares/mobile-chain-2048-before-after.jpg) |
+| 15 | **Tile Triple Match** (`tile-triple`) | Semantic CSS / DOM polish | Velvet emerald mahjong table framed by gold border, 3D-extruded pastel ivory tiles with thickness lip & drop shadow, recessed oak dock tray. | [mobile-tile-triple-before-after.jpg](./beauty-compares/mobile-tile-triple-before-after.jpg) |
+| 16 | **Knife Hit** (`knife-hit`) | Canvas 2D renderer | Timber workshop radial overhead spotlight, heavy cast shadow behind oak heartwood target log, gleaming red apples & steel bevel blades. | [mobile-knife-hit-before-after.jpg](./beauty-compares/mobile-knife-hit-before-after.jpg) |
+| 17 | **Stack Tower** (`stack-tower`) | Canvas 2D renderer | Atmospheric dusk cosmos with drifting clouds, monumental stone plinth, faux-3D beveled vibrant tower slabs with cast shadows & perfect glow. | [mobile-stack-tower-before-after.jpg](./beauty-compares/mobile-stack-tower-before-after.jpg) |
+| 18 | **Helix Drop** (`helix-drop`) | Canvas 2D renderer | Warm coral sunrise backdrop, specular cylindrical chrome column, extruded 3D platform arc skirts (slate vs crimson hazards) & shaded ball. | [mobile-helix-drop-before-after.jpg](./beauty-compares/mobile-helix-drop-before-after.jpg) |
+| 19 | **Brick Ballz** (`brick-ballz`) | Canvas 2D renderer | Optical grid obsidian court, metallic bevel HUD & launch rail, glossy HP-hue crystal bricks casting shadows, neon `+1` rings & glowing ball stream. | [mobile-brick-ballz-before-after.jpg](./beauty-compares/mobile-brick-ballz-before-after.jpg) |
+| 20 | **Slice Flip** (`slice-flip`) | Canvas 2D renderer | Sunlit shoji tatami workshop & butcher-block oak counter, beveled multiplier towers, glossy slices & steel chef knife. | [mobile-slice-flip-before-after.jpg](./beauty-compares/mobile-slice-flip-before-after.jpg) |
 
 ---
 
