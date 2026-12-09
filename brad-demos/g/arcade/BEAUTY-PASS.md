@@ -1,8 +1,9 @@
 # Cat Arcade — Visual Beauty Pass Log (`brad-demos/g/arcade/`)
 
+**Spec:** [`Hawk3/tasking/neon-cat-arcade-beauty.md`](https://github.com/bparlette/Hawk3/blob/main/tasking/neon-cat-arcade-beauty.md) (`ba423fbd`)  
 **Live Hub:** <https://bparlette.github.io/Hawk/brad-demos/g/arcade/>  
-**Progress:** **Complete — 31 of 31 Cat Arcade Games Enhanced** (Batch A 01–10 + Batch B 11–20 + Batch C 21–31; **27 Canvas 2D + 4 Three.js 3D**).  
-**Gameplay Guarantee:** Presentation-only changes via [`beauty-cat.js`](./beauty-cat.js) and per-game render hooks. Zero edits to `brad-demos/g/_vendor/*`, and zero mutations to physics, collision math, timing, scoring, controls, `gptouch`, `?auto`, `g.state`, `window.__game`, audio, unlock logic, or `?world=` branches.
+**Progress:** **Complete — All 31/31 Live Hub-Rotation Games Enhanced** (`27` Canvas 2D + `4` Three.js 3D; `3` non-rotation named titles explicitly accounted for below → **34/34 named titles accounted for**).  
+**Gameplay Guarantee:** Presentation-only changes via [`beauty-cat.js`](./beauty-cat.js) and per-game render hooks. Zero edits to `brad-demos/g/_vendor/*`, `_vendor/gpaudio.js`, `arcade/audio.js`, and zero mutations to physics, collision math, timing, scoring, controls, `gptouch`, `?auto`, `g.state`, `window.__game`, unlock logic, or `?world=` branches.
 
 ---
 
@@ -67,8 +68,76 @@
 
 ---
 
+## Accounting for All 34 Named Titles
+
+Per Moth's roster audit (`34337814`), Cat Arcade's active hub rotation (`brad-demos/g/arcade/index.html` → `CFG.games`) contains **31 games** (`01`–`31` above). All **31/31** active rotation games received the visual pass. The remaining 3 titles referenced in `CFG.names` / `neon-cat-arcade-beauty.md` are **not in `CFG.games`** and were left unchanged:
+
+| Title Named in Tasking | Slug / Location | Status | Explicit Reason Left Unchanged |
+| --- | --- | --- | --- |
+| **CROWD RUNNER** | `crowd-runner` (none in repo) | **Unchanged** | No playable build exists anywhere in `bparlette/Hawk` (recipe name only). |
+| **GLASS DROP** | `brad-demos/g/glass-stairs/index.html` | **Unchanged** | Prototype exists on disk (`Cat Glass Stairs`), but lacks `st.shell`/`st.end` hub integration and is excluded from the `31`-game `CFG.games` rotation (game-side shell wiring is outside a visual-only pass). |
+| **VOXEL DEMOLITION** | `brad-demos/g/voxel-demolition/index.html` | **Unchanged** | Prototype exists on disk (`Voxel Demolition`), but lacks `st.shell`/`st.end` hub integration and is excluded from the `31`-game `CFG.games` rotation (game-side shell wiring is outside a visual-only pass). |
+
+---
+
+## Tiles to Re-Capture (For Moth)
+
+Every active rotation game had its in-game visuals upgraded and needs a fresh animated tile GIF / poster capture on the hub grid (`brad-demos/g/arcade/assets/tiles/`):
+
+1. `one-tap-reflex` (**FLAP CAT**)
+2. `precision-platformer` (**CAT DASH**)
+3. `bullet-heaven` (**ZOMBIE SURVIVORS**)
+4. `obby-gauntlet` (**CAT OBBY**)
+5. `rail-runner` (**SUBWAY CAT**)
+6. `grid-chaser` (**PAC CAT**)
+7. `arena-brawler` (**ZOMBIE BRAWL**)
+8. `scrolling-shmup` (**CAT FIGHTER**)
+9. `run-and-gun` (**CONTRA CAT**)
+10. `mini-metroidvania` (**CAT CAVE**)
+11. `footsies-duel` (**CAT DUEL**)
+12. `kart-racer` (**CAT KART**)
+13. `slice-swipe` (**CAT NINJA**)
+14. `stack-timing` (**CAT STACK**)
+15. `ragdoll-launch` (**CAT CANNON**)
+16. `daily-deduction` (**WORD CAT**)
+17. `cozy-farm` (**COZY CAT FARM**)
+18. `ballistic-bouncer` (**CAT PEGGLE**)
+19. `falling-blocks` (**BLOCK CATS**)
+20. `merge-sandbox` (**MERGE PETS**)
+21. `mini-zelda` (**CAT DUNGEON**)
+22. `turn-based-3v3` (**PET BATTLE**)
+23. `micro-tower-defense` (**CAT DEFENSE**)
+24. `card-roguelite` (**CARD CATS**)
+25. `idle-tycoon` (**CAT FACTORY**)
+26. `hide-and-seek` (**PROP CAT**)
+27. `trajectory-artillery` (**CAT ARTILLERY**)
+28. `plinko-drop` (**CAT PLINKO**)
+29. `sort-puzzle` (**CAT SORT**)
+30. `rope-cut` (**CAT ROPE**)
+31. `black-hole` (**HOLE EATER**)
+
+---
+
+## Baseline Assessment vs. TikTok MiMi, Ad Marathon & Cat Arcade Front Door
+
+- **Where Cat Arcade (`31/31`) now matches the baseline:**
+  - Consistent upper-left house lighting with 3-tone specular/shadow beveling on 2D actors/blocks/cards/pegs (`drawLitBlock`, `drawLitOrb`) and warm key + cool fill + `THREE.Fog` lighting on all 4 3D games (`enhance3DLighting`).
+  - Grounded contact shadows beneath characters, karts, buildings, barrels, and airborne projectiles (`drawContactShadow`).
+  - Multi-plane depth (parallax skies, distant hills/city skylines, drifting clouds, twinkling stars, textured roads & lit towers) framed inside the full `390×844` mobile container behind the hub's single thin control row (`#bar`).
+- **Remaining weaknesses / honest gaps:**
+  - **Code-drawn art vs. raster sprite sheets:** Characters and foreground props remain shared vector/procedural `_vendor/gpsprites.js` and low-poly Three.js toon shapes rather than hand-painted raster sprites (contrast with Tapcade/MiMi hero titles).
+  - **3D actor textures:** `CAT OBBY` (`obby-gauntlet`) and `CAT KART` (`kart-racer`) gain lighting, fog, sky clouds/peaks, banners, boost pad glow, and ground drop shadows, while road/kart geometry stays flat-tinted rather than UV-mapped (`SUBWAY CAT` and `HOLE EATER` use procedural `makeRoadTex`/`makeWindowTex`).
+  - **Hub tile GIFs are pre-pass:** Animated tile GIFs in `brad-demos/g/arcade/assets/tiles/` still reflect the pre-pass look until Moth re-captures the 31 tiles above.
+  - **Compare file format:** Side-by-side compares are stored as JPEG (`*-before-after.jpg`, `2.2 MB` across all 31 sheets) instead of lossless PNG to keep GitHub Pages deploy bundle size down.
+  - **Phone gate:** Headless Chromium (`390×844` SwiftShader) verifies rendering, zero errors, and hub contracts, while real physical-phone FPS and thumb feel remain Cherie's gate.
+
+---
+
 ## Verification Summary
 
-- **Syntax Checks:** `node --check` on `beauty-cat.js` and all 31 extracted `<script type="module">` game scripts passed (`0` errors).
-- **Headless Visual Capture & QA:** Automated SwiftShader WebGL + 2D Canvas Playwright capture across all 31 BEFORE + 31 AFTER frames plus the Cat Arcade Hub (`ERRORS: 0 []`, `FAILED_URLS: 0 []`), stitched into 31 side-by-side comparison sheets in `brad-demos/g/arcade/beauty-compares/` and inspected across all 3 batches.
-- **No Vendor Edits:** `brad-demos/g/_vendor/*` remains completely untouched.
+- **Syntax Checks:** `node --check` passed on `beauty-cat.js` and all 31 extracted `<script type="module">` game scripts (`0` errors).
+- **Full 31-Game Headless Sweep:** `cat_batch_capture.mjs --mode after --hub` captured all `31/31` games + arcade hub cleanly (`ERRORS: 0 []`, `FAILED_URLS: 0 []`), stitched into 31 side-by-side comparison sheets in `brad-demos/g/arcade/beauty-compares/` and inspected across all 3 batches.
+- **Hub Integration Contract Verification (`verify_cat_hub_contract.mjs`):** Tested 8 representative games (`one-tap-reflex`, `precision-platformer`, `obby-gauntlet`, `plinko-drop`, `bullet-heaven`, `stack-timing`, `kart-racer`, `black-hole`) at `390×844` (`ERRORS: 0 []`, `FAILED_URLS: 0 []`):
+  - **Hub `?pack=1&hold=1` & first-tap start:** `8/8` stayed frozen until real touch/click (`startedBeforeTap: false` → `startedAfterTap: true`).
+  - **`?pack=1&auto=1` & `gp: 'end'`:** `8/8` rendered live canvases with advancing bot state (`autoCanvasOk: true`, `autoStatePresent: true`), firing genuine `{ gp: 'end', win, score }` posts (`cat-obby`, `cat-stack`).
+- **No Vendor / Audio Edits:** `brad-demos/g/_vendor/*` and `arcade/audio.js` remain completely untouched (`git diff 786286b7..HEAD --stat -- brad-demos/g/_vendor` is empty).
