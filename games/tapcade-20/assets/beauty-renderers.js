@@ -103,6 +103,25 @@ export const BEAUTY_THUMBS = {
   "sports-cricket-over": "./assets/thumbs/sports-cricket-over.jpg",
   "sports-rugby-run": "./assets/thumbs/sports-rugby-run.jpg",
   "sports-speed-fishing": "./assets/thumbs/sports-speed-fishing.jpg",
+  "arch-horde-survivor": "./assets/thumbs/arch-horde-survivor.jpg",
+  "arch-dynamic-td": "./assets/thumbs/arch-dynamic-td.jpg",
+  "arch-artillery-collapse": "./assets/thumbs/arch-artillery-collapse.jpg",
+  "arch-grapple-swing": "./assets/thumbs/arch-grapple-swing.jpg",
+  "arch-gravity-wave": "./assets/thumbs/arch-gravity-wave.jpg",
+  "arch-stealth-heist": "./assets/thumbs/arch-stealth-heist.jpg",
+  "arch-falling-sand": "./assets/thumbs/arch-falling-sand.jpg",
+  "arch-line-sled": "./assets/thumbs/arch-line-sled.jpg",
+  "arch-beat-runner": "./assets/thumbs/arch-beat-runner.jpg",
+  "arch-escort-diggers": "./assets/thumbs/arch-escort-diggers.jpg",
+  "arch-orbital-slingshot": "./assets/thumbs/arch-orbital-slingshot.jpg",
+  "arch-laser-optics": "./assets/thumbs/arch-laser-optics.jpg",
+  "arch-sticky-katamari": "./assets/thumbs/arch-sticky-katamari.jpg",
+  "arch-cell-arena": "./assets/thumbs/arch-cell-arena.jpg",
+  "arch-sokoban": "./assets/thumbs/arch-sokoban.jpg",
+  "arch-word-blaster": "./assets/thumbs/arch-word-blaster.jpg",
+  "arch-minimax-blitz": "./assets/thumbs/arch-minimax-blitz.jpg",
+  "arch-kitchen-dash": "./assets/thumbs/arch-kitchen-dash.jpg",
+  "arch-micro-metroidvania": "./assets/thumbs/arch-micro-metroidvania.jpg",
 };
 
 function mixHex(hex, targetHex, t) {
@@ -2088,3 +2107,4 @@ export function renderPinball(ctx, s) {
 export * from "./beauty-mobile.js";
 export * from "./beauty-retro.js";
 export * from "./beauty-sports.js";
+export * from "./beauty-archetypes.js";
