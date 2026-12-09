@@ -4,6 +4,7 @@
   DON'T BUILD: themes shop, power-ups, modes, menus. Edit the SPEC JSON (gamepress make).*/
 import { createGame, sfx, comboPitch, R, rnd, clamp, shade } from '../_vendor/gp2d.js';
 import { drawChar, heroKind, heroColor } from '../_vendor/gpsprites.js';
+import * as BC from '../arcade/beauty-cat.js';
 const S = { title: 'CAT STACK', sub: 'Tap to drop the block', hook: 'One mistimed tap and it shrinks', hero: 'cat', heroColor: '#ff9a3c', bg: '#2a1f4e', goal: 24, style: 'toon', /*SPEC*/ ...{"hook":"One mistimed tap and it shrinks"} /*END*/ };
 const g = createGame({ id: S.title.toLowerCase().replace(/\W+/g, '-'), title: S.title, sub: S.sub, hook: S.hook, bg: S.bg, style: S.style });
 const BH = 46, BASE_Y = 820;
@@ -25,12 +26,20 @@ function update(dt) {
   for (const f of fall) { f.vy += 1800 * dt; f.y += f.vy * dt; } fall = fall.filter(f => f.y < 1400); const target = Math.max(0, (tower.length - 9) * BH); camY += (target - camY) * Math.min(1, dt * 5);
   g.hud.l = `${tower.length - 1}/${S.goal}`; g.hud.hint = tower.length < 4 ? 'TAP TO DROP. LINE IT UP' : ''; g.state = { height: tower.length - 1, perfect, w: Math.round(tower.at(-1).w) };
 }
+const BLKS = ['#4ad8ff', '#5a9cff', '#8c7bff', '#d47bff', '#ff7eb6', '#ff9a3c', '#ffd34d', '#6ee06e'];
 function draw(c) {
-  const gr = c.createLinearGradient(0, 0, 0, 960); gr.addColorStop(0, '#3a2a70'); gr.addColorStop(1, '#1a1238'); c.fillStyle = gr; c.fillRect(0, 0, 540, 960); for (let i = 0; i < 30; i++) { c.fillStyle = 'rgba(255,255,255,.35)'; c.fillRect((i * 97) % 540, (i * 53 + camY * .2) % 960, 3, 3); }
-  const blk = (x, y, w, n, a = 1) => { c.globalAlpha = a; c.fillStyle = hue(n); c.fillRect(x - w / 2, y, w, BH - 3); c.fillStyle = 'rgba(255,255,255,.3)'; c.fillRect(x - w / 2, y, w, 8); c.lineWidth = 4; c.strokeStyle = '#000'; c.strokeRect(x - w / 2, y, w, BH - 3); c.globalAlpha = 1; };
-  c.save(); c.translate(0, camY); for (const [i, b] of tower.entries()) blk(b.x, BASE_Y - (i + 1) * BH + BH, b.w, b.n); if (mv) { blk(mv.x, BASE_Y - tower.length * BH - BH + BH, mv.w, mv.n); } for (const f of fall) blk(f.x, f.y, f.w, f.n, .8);
-  { const t0 = tower.at(-1); c.fillStyle = 'rgba(255,255,255,.14)'; c.fillRect(t0.x - t0.w / 2, -2000, t0.w, BASE_Y - tower.length * BH + 2000 + BH); }
-  const top = tower.at(-1); drawChar(heroKind(S.hero), c, top.x, BASE_Y - tower.length * BH + BH - BH * 0 - 0, 80, { color: heroColor(S.heroColor), dir: 1, t: g.t, anim: 'idle', hurt: g.mode === 'over' && !g.result?.win }); c.restore();
+  BC.drawSkyBackdrop(c, 540, 960, g.t, { skyTop: '#1c1244', skyMid: '#3a2a70', skyBot: '#21154a', hillFar: null, hillNear: null, sunX: 0.78, sunY: 0.17, sunCol: 'rgba(255,240,194,0.45)', stars: 36, clouds: 3, cloudCol: 'rgba(220,210,255,0.2)' });
+  const blk = (x, y, w, n, a = 1) => { c.save(); c.globalAlpha = a; BC.drawLitBlock(c, x - w / 2, y, w, BH - 3, BLKS[n % BLKS.length], { radius: 6, lw: 3.5, shadowY: 4 }); c.restore(); };
+  c.save(); c.translate(0, camY);
+  for (const [i, b] of tower.entries()) blk(b.x, BASE_Y - (i + 1) * BH + BH, b.w, b.n);
+  if (mv) { blk(mv.x, BASE_Y - tower.length * BH - BH + BH, mv.w, mv.n); }
+  for (const f of fall) blk(f.x, f.y, f.w, f.n, .8);
+  { const t0 = tower.at(-1); const g2 = c.createLinearGradient(0, -400, 0, BASE_Y - tower.length * BH + BH); g2.addColorStop(0, 'rgba(255,255,255,0)'); g2.addColorStop(1, 'rgba(255,255,255,0.14)'); c.fillStyle = g2; c.fillRect(t0.x - t0.w / 2, -2000, t0.w, BASE_Y - tower.length * BH + 2000 + BH); }
+  const top = tower.at(-1);
+  BC.drawContactShadow(c, top.x, BASE_Y - tower.length * BH + BH, Math.min(34, top.w * 0.4), 7, 0.3);
+  drawChar(heroKind(S.hero), c, top.x, BASE_Y - tower.length * BH + BH, 80, { color: heroColor(S.heroColor), dir: 1, t: g.t, anim: 'idle', hurt: g.mode === 'over' && !g.result?.win });
+  c.restore();
+  BC.drawVignette(c, 540, 960, 0.2);
   if (g.mode === 'play' && tower.length < 3) g.text('TAP!', 270, 560, { size: 60, align: 'center' });
 }
 g.run(update, draw);

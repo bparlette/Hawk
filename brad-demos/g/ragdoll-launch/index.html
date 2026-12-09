@@ -4,6 +4,7 @@
   DON'T BUILD: upgrades, more than 3 launches, shops, menus. Edit the SPEC JSON (gamepress make).*/
 import { createGame, sfx, comboPitch, R, rnd, clamp } from '../_vendor/gp2d.js';
 import { drawChar, heroKind, heroColor } from '../_vendor/gpsprites.js';
+import * as BC from '../arcade/beauty-cat.js';
 const S = { title: 'CAT CANNON', sub: 'Tap at full power', hook: 'How far can a cat fly?', hero: 'cat', heroColor: '#ff9a3c', bg: '#8fd8ff', target: 900, launches: 5, style: 'toon', /*SPEC*/ ...{"hook":"How far can a cat fly?"} /*END*/ };
 const g = createGame({ id: S.title.toLowerCase().replace(/\W+/g, '-'), title: S.title, sub: S.sub, hook: S.hook, bg: S.bg, style: S.style });
 const GY = 760, U = 4, PADS = [[1400], [2200], [3000]];
@@ -22,14 +23,22 @@ function update(dt) {
   g.hud.l = `${best} m`; g.hud.r = `CATS ${tleft}`; g.state = { best, left: tleft, phase };
 }
 function draw(c) {
-  const gr = c.createLinearGradient(0, 0, 0, 760); gr.addColorStop(0, '#6ec6ff'); gr.addColorStop(1, '#d8f1ff'); c.fillStyle = gr; c.fillRect(0, 0, 540, 960); c.save(); c.translate(-cam, 0);
-  for (let i = 0; i < 12; i++) { const x = i * 330 + 60; c.fillStyle = 'rgba(255,255,255,.8)'; c.beginPath(); c.arc(x, 150 + (i % 3) * 70, 36, 0, 7); c.arc(x + 40, 140 + (i % 3) * 70, 46, 0, 7); c.fill(); }
-  c.fillStyle = '#6b4a2e'; c.fillRect(cam - 20, GY, 700, 220); c.fillStyle = '#6bbf59'; c.fillRect(cam - 20, GY, 700, 18); for (let m = 0; m <= 2400; m += 100) { const x = m * U; if (x > cam - 60 && x < cam + 600) { c.fillStyle = '#fff'; c.fillRect(x, GY + 30, 6, 40); g.text(m + 'm', x + 12, GY + 66, { size: 24, stroke: 3 }); } }
-  { const x = S.target * U; c.fillStyle = '#fff'; c.fillRect(x, GY - 170, 8, 170); c.fillStyle = '#e63946'; c.beginPath(); c.moveTo(x + 8, GY - 170); c.lineTo(x + 78, GY - 140); c.lineTo(x + 8, GY - 110); c.fill(); c.strokeStyle = '#000'; c.lineWidth = 4; c.stroke(); g.text('GOAL', x + 4, GY - 190, { size: 28, align: 'center', stroke: 4 }); }
-  for (const [px] of PADS) { c.fillStyle = '#7dff7d'; c.fillRect(px - 60, GY - 14, 120, 14); c.strokeStyle = '#000'; c.lineWidth = 4; c.strokeRect(px - 60, GY - 14, 120, 14); g.text('BOOST', px, GY - 24, { size: 22, align: 'center', stroke: 3 }); }
-  c.fillStyle = '#555'; c.save(); c.translate(120, GY - 40); c.rotate(-.78); c.fillRect(0, -22, 90, 44); c.strokeStyle = '#000'; c.lineWidth = 5; c.strokeRect(0, -22, 90, 44); c.restore(); c.fillStyle = '#3a3a44'; c.beginPath(); c.arc(120, GY - 18, 34, 0, 7); c.fill(); c.stroke();
-  if (ball) { c.save(); c.translate(ball.x, ball.y); c.rotate(ball.rot); drawChar(heroKind(S.hero), c, 0, 40, 90, { color: heroColor(S.heroColor), dir: 1, t: g.t, anim: 'idle', hurt: ball.y >= GY - 40 && Math.abs(ball.vx) < 200 }); c.restore(); } else if (phase === 'aim') drawChar(heroKind(S.hero), c, 120, GY - 66, 70, { color: heroColor(S.heroColor), dir: 1, t: g.t, anim: 'idle' });
-  c.restore(); if (phase === 'aim') { c.fillStyle = 'rgba(0,0,0,.5)'; c.fillRect(60, 880, 420, 36); c.fillStyle = power > .93 ? '#7dff7d' : power > .6 ? '#ffd34d' : '#ff9a3c'; c.fillRect(64, 884, 412 * power, 28); c.fillStyle = 'rgba(125,255,125,.55)'; c.fillRect(64 + 412 * .93, 884, 412 * .07, 28); c.strokeStyle = '#fff'; c.lineWidth = 3; c.strokeRect(60, 880, 420, 36); g.text('TAP AT FULL POWER', 270, 870, { size: 26, align: 'center', stroke: 4 }); }
+  BC.drawSkyBackdrop(c, 540, 760, g.t, { skyTop: '#469cf4', skyMid: '#8ed7ff', skyBot: '#e3f5ff', sunX: 0.8, sunY: 0.18, sunCol: 'rgba(255,245,190,0.82)', hillFar: '#4d917e', hillNear: '#5ba868', horizonY: 0.99, clouds: 0 });
+  c.save(); c.translate(-cam, 0);
+  for (let i = 0; i < 14; i++) { const x = ((i * 330 + 60 - g.t * 14) % 4400 + 4400) % 4400 - 200, cy = 140 + (i % 3) * 65; c.fillStyle = 'rgba(255,255,255,.82)'; c.beginPath(); c.arc(x, cy, 34, 0, 7); c.arc(x + 38, cy - 10, 44, 0, 7); c.arc(x + 76, cy, 30, 0, 7); c.fill(); }
+  BC.drawLitBlock(c, cam - 20, GY, 700, 220, '#6b4a2e', { radius: 0, lw: 0, gloss: false, shadowY: 0 });
+  BC.drawLitBlock(c, cam - 20, GY, 700, 18, '#6bbf59', { radius: 0, lw: 0, shadowY: 0 });
+  for (let m = 0; m <= 2400; m += 100) { const x = m * U; if (x > cam - 60 && x < cam + 600) { BC.drawLitBlock(c, x - 3, GY + 26, 8, 42, '#f4efe4', { radius: 3, lw: 2, shadowY: 2 }); g.text(m + 'm', x + 14, GY + 64, { size: 24, stroke: 3 }); } }
+  { const x = S.target * U; c.fillStyle = '#f4efe4'; c.fillRect(x, GY - 170, 8, 170); c.fillStyle = '#e63946'; c.beginPath(); c.moveTo(x + 8, GY - 170); c.lineTo(x + 78, GY - 140); c.lineTo(x + 8, GY - 110); c.fill(); c.strokeStyle = '#000'; c.lineWidth = 4; c.stroke(); g.text('GOAL', x + 4, GY - 190, { size: 28, align: 'center', stroke: 4 }); }
+  for (const [px] of PADS) { BC.drawGlowRing(c, px, GY - 10, 56, '#7dff7d', g.t, 2.5); BC.drawLitBlock(c, px - 60, GY - 14, 120, 14, '#7dff7d', { radius: 6, lw: 3, shadowY: 0 }); g.text('BOOST', px, GY - 24, { size: 22, align: 'center', stroke: 3 }); }
+  BC.drawContactShadow(c, 125, GY + 2, 42, 10, 0.32);
+  c.save(); c.translate(120, GY - 40); c.rotate(-.78); BC.drawLitBlock(c, 0, -22, 90, 44, '#5e6678', { radius: 8, lw: 4, shadowY: 0 }); c.restore();
+  BC.drawLitOrb(c, 120, GY - 18, 34, '#3a3f4d', { lw: 4 });
+  if (ball) { const hRatio = clamp(1 - (GY - 36 - ball.y) / 600, 0.25, 1); BC.drawContactShadow(c, ball.x, GY + 2, 34 * hRatio, 8 * hRatio, 0.3 * hRatio); c.save(); c.translate(ball.x, ball.y); c.rotate(ball.rot); drawChar(heroKind(S.hero), c, 0, 40, 90, { color: heroColor(S.heroColor), dir: 1, t: g.t, anim: 'idle', hurt: ball.y >= GY - 40 && Math.abs(ball.vx) < 200 }); c.restore(); }
+  else if (phase === 'aim') drawChar(heroKind(S.hero), c, 120, GY - 66, 70, { color: heroColor(S.heroColor), dir: 1, t: g.t, anim: 'idle' });
+  c.restore();
+  BC.drawVignette(c, 540, 960, 0.14);
+  if (phase === 'aim') { c.fillStyle = 'rgba(0,0,0,.55)'; c.beginPath(); c.roundRect(60, 880, 420, 36, 10); c.fill(); BC.drawLitBlock(c, 64, 884, Math.max(8, 412 * power), 28, power > .93 ? '#7dff7d' : power > .6 ? '#ffd34d' : '#ff9a3c', { radius: 7, lw: 0, shadowY: 0 }); c.fillStyle = 'rgba(125,255,125,.55)'; c.fillRect(64 + 412 * .93, 884, 412 * .07, 28); c.strokeStyle = '#fff'; c.lineWidth = 3; c.beginPath(); c.roundRect(60, 880, 420, 36, 10); c.stroke(); g.text('TAP AT FULL POWER', 270, 870, { size: 26, align: 'center', stroke: 4 }); }
   g.text(`TARGET ${S.target} m`, 270, 130, { size: 30, align: 'center', stroke: 4 });
 }
 g.run(update, draw);

@@ -4,6 +4,7 @@
   DON'T BUILD: hold queue, marathon modes, multiple piece sets, menus. Edit the SPEC JSON (gamepress make).*/
 import { createGame, sfx, comboPitch, R, rnd, ri, pick, shuffle } from '../_vendor/gp2d.js';
 import { face, heroKind, heroColor } from '../_vendor/gpsprites.js';
+import * as BC from '../arcade/beauty-cat.js';
 const S = { title: 'BLOCK CATS', sub: 'Stack it or lose it', hook: 'Stack it or lose it', hero: 'cat', bg: '#14183a', lines: 16, style: 'toon', /*SPEC*/ ...{"hook":"Stack it or lose it"} /*END*/ };
 const g = createGame({ id: S.title.toLowerCase().replace(/\W+/g, '-'), title: S.title, sub: S.sub, hook: S.hook, bg: S.bg, style: S.style });
 const CW = 10, CH = 20, CS = 36, OX = 90, OY = 120;
@@ -29,11 +30,13 @@ function update(dt) {
   g.hud.l = `${g.score}`; g.hud.r = `LINES ${lines}/${S.lines}`; g.state = { lines, score: g.score };
 }
 function draw(c) {
-  c.fillStyle = '#0c0f26'; c.fillRect(OX - 8, OY - 8, CW * CS + 16, CH * CS + 16); c.strokeStyle = '#4a5ad0'; c.lineWidth = 6; c.strokeRect(OX - 8, OY - 8, CW * CS + 16, CH * CS + 16);
+  BC.drawSkyBackdrop(c, 540, 960, g.t, { skyTop: '#0d112b', skyMid: '#182150', skyBot: '#101538', hillFar: null, hillNear: null, sunX: 0.82, sunY: 0.12, sunCol: 'rgba(138,168,255,0.32)', stars: 34, clouds: 0 });
+  c.save(); c.shadowColor = '#5a78ff'; c.shadowBlur = 18; BC.drawLitBlock(c, OX - 8, OY - 8, CW * CS + 16, CH * CS + 16, '#0c0f26', { radius: 10, lw: 5, border: '#5c70ee', gloss: false, shadowY: 0 }); c.restore();
   c.strokeStyle = 'rgba(255,255,255,.06)'; c.lineWidth = 1; for (let x = 0; x <= CW; x++) { c.beginPath(); c.moveTo(OX + x * CS, OY); c.lineTo(OX + x * CS, OY + CH * CS); c.stroke(); } for (let y = 0; y <= CH; y++) { c.beginPath(); c.moveTo(OX, OY + y * CS); c.lineTo(OX + CW * CS, OY + y * CS); c.stroke(); }
-  const cell = (x, y, k, a = 1) => { c.globalAlpha = a; c.fillStyle = COL[k]; c.beginPath(); c.roundRect(OX + x * CS + 2, OY + y * CS + 2, CS - 4, CS - 4, 7); c.fill(); c.lineWidth = 3; c.strokeStyle = '#000'; c.stroke(); c.fillStyle = 'rgba(255,255,255,.35)'; c.fillRect(OX + x * CS + 7, OY + y * CS + 6, CS - 18, 5); c.globalAlpha = 1; };
+  const cell = (x, y, k, a = 1) => { c.save(); c.globalAlpha = a; BC.drawLitBlock(c, OX + x * CS + 2, OY + y * CS + 2, CS - 4, CS - 4, COL[k], { radius: 7, lw: 3, shadowY: 0 }); c.restore(); };
   for (let y = 0; y < CH; y++) for (let x = 0; x < CW; x++) if (bd[y][x]) cell(x, y, bd[y][x]);
-  if (g.mode === 'play') { let gp = { ...cur }; while (ok({ ...gp, y: gp.y + 1 })) gp.y++; for (const [x, y] of cellsOf(gp)) if (y >= 0) cell(x, y, cur.k, .22); for (const [x, y] of cellsOf(cur)) if (y >= 0) cell(x, y, cur.k); const m = cellsOf(cur)[1]; if (m && m[1] >= 0) face(c, heroKind(S.hero), OX + m[0] * CS + CS / 2, OY + m[1] * CS + CS / 2, 11); }
+  if (g.mode === 'play') { let gp = { ...cur }; while (ok({ ...gp, y: gp.y + 1 })) gp.y++; for (const [x, y] of cellsOf(gp)) if (y >= 0) cell(x, y, cur.k, .24); for (const [x, y] of cellsOf(cur)) if (y >= 0) cell(x, y, cur.k); const m = cellsOf(cur)[1]; if (m && m[1] >= 0) face(c, heroKind(S.hero), OX + m[0] * CS + CS / 2, OY + m[1] * CS + CS / 2, 11); }
+  BC.drawVignette(c, 540, 960, 0.2);
 }
 g.run(update, draw);
 </script></body></html>

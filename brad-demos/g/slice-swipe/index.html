@@ -4,6 +4,7 @@
   DON'T BUILD: blades or skins, more than 3 fruit kinds, modes, menus. Edit the SPEC JSON (gamepress make).*/
 import { createGame, sfx, comboPitch, R, rnd, pick, clamp } from '../_vendor/gp2d.js';
 import { face, heart, heroKind, heroColor } from '../_vendor/gpsprites.js';
+import * as BC from '../arcade/beauty-cat.js';
 const S = { title: 'CAT NINJA', sub: 'Swipe to slice. Avoid bombs.', hook: 'Slice everything. Do not touch the bomb.', hero: 'cat', skin: '', bg: '#2a6e5a', goal: 28, lives: 5, style: 'toon', /*SPEC*/ ...{"hook":"Slice everything. Do not touch the bomb."} /*END*/ };
 const g = createGame({ id: S.title.toLowerCase().replace(/\W+/g, '-'), title: S.title, sub: S.sub, hook: S.hook, bg: S.bg, style: S.style });
 let objs, halves, trail, lives, sliced, combo, comboT, spawnT, wave, last, botQ;
@@ -34,9 +35,13 @@ const draw1 = (c, o, half) => { c.save(); c.translate(o.x, o.y); c.rotate(o.rot)
   else if (o.k === 'melon') { c.fillStyle = '#4caf50'; c.beginPath(); c.arc(0, 0, 38, 0, 7); c.fill(); c.stroke(); c.strokeStyle = '#2f8f3a'; c.lineWidth = 4; for (let i = -2; i <= 2; i++) { c.beginPath(); c.moveTo(i * 12, -34); c.quadraticCurveTo(i * 20, 0, i * 12, 34); c.stroke(); } if (half) { c.fillStyle = '#ff5a6a'; c.beginPath(); c.arc(0, 0, 30, 0, 7); c.fill(); } }
   else { c.fillStyle = '#2a2f3a'; c.beginPath(); c.arc(0, 0, 38, 0, 7); c.fill(); c.stroke(); c.fillStyle = '#8fcf7a'; c.beginPath(); c.arc(0, 4, 24, 0, 7); c.fill(); c.fillStyle = '#e22'; c.fillRect(-12, -4, 7, 7); c.fillRect(5, -4, 7, 7); c.fillStyle = '#ffd34d'; c.fillRect(-2, -52, 5, 16); c.beginPath(); c.arc(0, -56 + Math.sin(g.t * 20) * 2, 7, 0, 7); c.fill(); } c.restore(); };
 function draw(c) {
-  for (let i = 0; i < 6; i++) { c.fillStyle = i % 2 ? 'rgba(255,255,255,.05)' : 'rgba(0,0,0,.06)'; c.fillRect(0, i * 160, 540, 160); }
-  for (const o of objs) draw1(c, o); for (const h of halves) { c.globalAlpha = h.life; draw1(c, { ...h }, h.s); c.globalAlpha = 1; }
-  for (const t of trail) { c.globalAlpha = 1 - t.t / .18; c.strokeStyle = '#fff'; c.lineWidth = 10; c.lineCap = 'round'; c.beginPath(); c.moveTo(t.x0, t.y0); c.lineTo(t.x1, t.y1); c.stroke(); } c.globalAlpha = 1;
+  BC.drawArenaFloor(c, 540, 960, g.t, { topCol: '#246352', botCol: '#0f3329', gridCol: 'rgba(255,255,255,0.045)', step: 90, vignette: 0.22 });
+  const sp = c.createRadialGradient(270, 420, 20, 270, 420, 340); sp.addColorStop(0, 'rgba(130,255,200,0.16)'); sp.addColorStop(1, 'rgba(16,53,43,0)'); c.fillStyle = sp; c.fillRect(0, 0, 540, 960);
+  c.fillStyle = 'rgba(255,245,190,0.28)'; for (let i = 0; i < 14; i++) { const x = (i * 83 + g.t * (12 + (i % 3) * 6)) % 540, y = (i * 119 - g.t * 18 + 9600) % 960; c.beginPath(); c.arc(x, y, 1.5 + (i % 3), 0, 7); c.fill(); }
+  for (const o of objs) { if (!o.half && o.k === 'bomb') BC.drawGlowRing(c, o.x, o.y, 44, '#ff4d4d', g.t, 3); BC.drawContactShadow(c, o.x + 8, o.y + 12, o.r * 0.9, o.r * 0.9, 0.22); draw1(c, o); }
+  for (const h of halves) { c.globalAlpha = h.life; draw1(c, { ...h }, h.s); c.globalAlpha = 1; }
+  for (const t of trail) { const u = 1 - t.t / .18; c.globalAlpha = u * 0.45; c.strokeStyle = '#7dffea'; c.lineWidth = 18 * u + 4; c.lineCap = 'round'; c.beginPath(); c.moveTo(t.x0, t.y0); c.lineTo(t.x1, t.y1); c.stroke(); c.globalAlpha = u; c.strokeStyle = '#fff'; c.lineWidth = 9 * u + 2; c.beginPath(); c.moveTo(t.x0, t.y0); c.lineTo(t.x1, t.y1); c.stroke(); } c.globalAlpha = 1;
+  BC.drawVignette(c, 540, 960, 0.2);
   for (let i = 0; i < lives; i++) heart(c, 40 + i * 44, 110, 34); face(c, heroKind(S.hero), 500, 110, 26);
 }
 g.run(update, draw);

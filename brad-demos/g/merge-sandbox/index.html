@@ -5,6 +5,7 @@
 import { createGame, sfx, comboPitch, R, rnd, ri, clamp, shade } from '../_vendor/gp2d.js';
 import { face, heroKind, heroColor } from '../_vendor/gpsprites.js';
 import { World } from '../_vendor/gpphys.js';
+import * as BC from '../arcade/beauty-cat.js';
 const S = { title: 'MERGE PETS', sub: 'Drag, release to drop', hook: 'Merge to a MEGA cat', hero: 'cat', bg: '#3b2a5e', winTier: 6, drops: 52, style: 'toon', /*SPEC*/ ...{"hook":"Merge to a MEGA cat"} /*END*/ };
 const g = createGame({ id: S.title.toLowerCase().replace(/\W+/g, '-'), title: S.title, sub: S.sub, hook: S.hook, bg: S.bg, style: S.style });
 const X0 = 60, X1 = 480, Y1 = 880, TOP = 250, TIERS = [[18, '#ff9a3c'], [26, '#f4efe4'], [34, '#9aa0aa'], [44, '#ffd34d'], [56, '#ff7ab6'], [70, '#7ad7ff'], [86, '#8fcf7a'], [104, '#c06bff']];
@@ -24,14 +25,18 @@ function update(dt) {
   w.step(dt * 1.15); let hot = false; for (const b of w.bodies) if (b.y - b.r < TOP && g.t - b.data.born > 1.2 && Math.abs(b.vy) < 90) hot = true; over = hot ? over + dt : 0; if (left <= 0 && g.mode === 'play') { outT += dt; if (outT > 2.2) g.end({ win: false, score: g.score, label: 'SCORE' }); } if (over > 2.2) { sfx('hit'); g.end({ win: false, score: g.score, label: 'SCORE' }); }
   g.hud.l = `${g.score}`; g.hud.r = `PETS ${left}`; g.state = { bodies: w.bodies.length, tier: maxTier, score: g.score };
 }
-const pet = (c, x, y, tier, rot = 0) => { const [r, col] = TIERS[tier]; c.save(); c.translate(x, y); c.rotate(rot); c.beginPath(); c.arc(0, 0, r, 0, 7); c.fillStyle = col; c.fill(); c.lineWidth = 4; c.strokeStyle = '#000'; c.stroke(); c.restore(); face(c, tier % 2 ? 'dog' : heroKind(S.hero), x, y + r * .05, r * .85, col); };
+const pet = (c, x, y, tier, rot = 0) => { const [r, col] = TIERS[tier]; c.save(); c.translate(x, y); c.rotate(rot); BC.drawLitOrb(c, 0, 0, r, col, { lw: 4 }); c.restore(); face(c, tier % 2 ? 'dog' : heroKind(S.hero), x, y + r * .05, r * .85, col); };
 function draw(c) {
-  c.fillStyle = 'rgba(255,255,255,.1)'; c.beginPath(); c.roundRect(X0 - 6, TOP - 120, X1 - X0 + 12, Y1 - TOP + 126, 24); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 6; c.beginPath(); c.moveTo(X0 - 3, TOP - 120); c.lineTo(X0 - 3, Y1 + 3); c.lineTo(X1 + 3, Y1 + 3); c.lineTo(X1 + 3, TOP - 120); c.stroke();
+  BC.drawSkyBackdrop(c, 540, 960, g.t, { skyTop: '#261a44', skyMid: '#3c2a60', skyBot: '#1f1438', hillFar: null, hillNear: null, sunX: 0.2, sunY: 0.14, sunCol: 'rgba(255,212,248,0.28)', stars: 26, clouds: 0 });
+  c.fillStyle = 'rgba(255,255,255,.1)'; c.beginPath(); c.roundRect(X0 - 6, TOP - 120, X1 - X0 + 12, Y1 - TOP + 126, 24); c.fill();
+  c.fillStyle = 'rgba(255,255,255,.08)'; c.beginPath(); c.roundRect(X0 + 8, TOP - 100, 14, Y1 - TOP + 80, 7); c.fill();
+  c.strokeStyle = 'rgba(255,255,255,.9)'; c.lineWidth = 6; c.beginPath(); c.moveTo(X0 - 3, TOP - 120); c.lineTo(X0 - 3, Y1 + 3); c.lineTo(X1 + 3, Y1 + 3); c.lineTo(X1 + 3, TOP - 120); c.stroke();
   c.setLineDash([14, 12]); c.strokeStyle = over > 0 ? `rgba(255,70,70,${.5 + Math.sin(g.t * 20) * .5})` : 'rgba(255,255,255,.35)'; c.lineWidth = 4; c.beginPath(); c.moveTo(X0, TOP); c.lineTo(X1, TOP); c.stroke(); c.setLineDash([]);
   for (const b of w.bodies) pet(c, b.x, b.y, b.data.tier, b.vx * .002);
   if (g.mode === 'play') { c.globalAlpha = .35; c.strokeStyle = '#fff'; c.lineWidth = 3; c.beginPath(); c.moveTo(dropX, TOP - 70); c.lineTo(dropX, Y1); c.stroke(); c.globalAlpha = 1; pet(c, clamp(dropX, X0 + TIERS[nextT][0], X1 - TIERS[nextT][0]), TOP - 80, nextT); }
-  g.text('NEXT', 485, 120, { size: 22 }); c.beginPath(); c.arc(510, 175, TIERS[nextT][0] * .7, 0, 7); c.fillStyle = TIERS[nextT][1]; c.fill(); c.strokeStyle = '#000'; c.lineWidth = 3; c.stroke();
-  for (let i = 0; i <= S.winTier; i++) { c.beginPath(); c.arc(130 + i * 44, 100, 14, 0, 7); c.fillStyle = TIERS[i][1]; c.globalAlpha = i <= maxTier ? 1 : .35; c.fill(); c.strokeStyle = '#000'; c.lineWidth = 2; c.stroke(); c.globalAlpha = 1; }
+  g.text('NEXT', 485, 120, { size: 22 }); BC.drawLitOrb(c, 510, 175, TIERS[nextT][0] * .7, TIERS[nextT][1], { lw: 3 });
+  for (let i = 0; i <= S.winTier; i++) { c.save(); c.globalAlpha = i <= maxTier ? 1 : .35; BC.drawLitOrb(c, 130 + i * 44, 100, 14, TIERS[i][1], { lw: 2 }); c.restore(); }
+  BC.drawVignette(c, 540, 960, 0.18);
   g.text('= WIN', 384, 108, { size: 24, color: '#ffd34d', stroke: 4 });
   if (g.mode === 'play' && left === S.drops) { c.globalAlpha = .6 + Math.sin(g.t * 6) * .3; g.text('DRAG TO AIM, RELEASE TO DROP', 270, 400, { size: 28, align: 'center', color: '#fff', stroke: 5 }); g.text('2 SAME PETS MERGE', 270, 440, { size: 24, align: 'center', color: '#ffd34d', stroke: 4 }); c.globalAlpha = 1; }
 }

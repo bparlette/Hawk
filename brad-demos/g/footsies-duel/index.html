@@ -5,6 +5,7 @@
 import { createGame, sfx, comboPitch, R, rnd, clamp } from '../_vendor/gp2d.js';
 import { drawChar, heroKind, heroColor } from '../_vendor/gpsprites.js';
 import { TouchController, isTouchDevice } from '../_vendor/gptouch.js';
+import * as BC from '../arcade/beauty-cat.js';
 const S = { title: 'CAT DUEL', sub: 'Strike, parry, step. Push them off.', hook: 'First to push wins', hero: 'cat', heroColor: '#ff9a3c', foe: 'zombie', bg: '#ff9a5a', style: 'toon', /*SPEC*/ ...{"hook":"First to push wins"} /*END*/ };
 const g = createGame({ id: S.title.toLowerCase().replace(/\W+/g, '-'), title: S.title, sub: S.sub, hook: S.hook, bg: S.bg, style: S.style });
 const TC = isTouchDevice() ? new TouchController({ buttons: [ { id: 'a', label: '⚔' }, { id: 'b', label: '🛡' } ] }) : null; /* TOUCH: floating joystick (left half) + STRIKE/PARRY buttons (right). See docs/TOUCH.md */
@@ -31,13 +32,26 @@ function update(dt) {
   g.hud.l = `${g.score}`; g.hud.r = `${wins}-${losses} (FIRST TO 2)`; g.state = { a: Math.round(a.x), b: Math.round(b.x), streak };
 }
 function draw(c) {
-  const gr = c.createLinearGradient(0, 0, 0, 700); gr.addColorStop(0, '#ff7a4a'); gr.addColorStop(1, '#ffd9a8'); c.fillStyle = gr; c.fillRect(0, 0, 540, 780); c.fillStyle = '#ffeaa8'; c.beginPath(); c.arc(270, 520, 90, 0, 7); c.fill();
-  c.fillStyle = '#ff4a1a'; c.fillRect(0, 800, 540, 160); for (let i = 0; i < 9; i++) { c.fillStyle = '#ffb02a'; c.beginPath(); c.arc(i * 70 + Math.sin(g.t * 3 + i) * 10, 810 + Math.sin(g.t * 2 + i) * 6, 22, 0, 7); c.fill(); }
-  c.fillStyle = '#6b4a2e'; c.fillRect(L - 20, FY, Rr - L + 40, 100); c.fillStyle = '#6bbf59'; c.fillRect(L - 20, FY, Rr - L + 40, 16); c.strokeStyle = '#000'; c.lineWidth = 5; c.strokeRect(L - 20, FY, Rr - L + 40, 100);
-  c.fillStyle = 'rgba(255,60,60,.5)'; c.fillRect(0, FY - 4, L - 20, 8); c.fillRect(Rr + 20, FY - 4, 40, 8);
-  const draw1 = (f, kind, col) => { const lean = f.st === 'strike' && f.t > .1 ? f.d * 22 : f.st === 'stagger' ? -f.d * 16 : 0; drawChar(kind, c, f.x + lean, FY + 4, 150, { color: col, dir: f.d, t: g.t, anim: f.vx ? 'idle' : 'idle', hurt: f.st === 'stagger' }); if (f.st === 'parry') { c.strokeStyle = '#7dff7d'; c.lineWidth = 6; c.beginPath(); c.arc(f.x + f.d * 40, FY - 80, 50, f.d > 0 ? -1 : Math.PI - 1, f.d > 0 ? 1 : Math.PI + 1); c.stroke(); } if (f.st === 'strike' && f.t > .1) { c.fillStyle = 'rgba(255,255,255,.8)'; c.beginPath(); c.arc(f.x + f.d * 90, FY - 80, 26, 0, 7); c.fill(); } };
+  BC.drawSkyBackdrop(c, 540, 780, g.t, { skyTop: '#df4135', skyMid: '#ff8a54', skyBot: '#ffe0ad', sunX: 0.5, skyMidStop: 0.55, sunY: 0.66, sunCol: 'rgba(255,238,176,0.78)', hillFar: '#8a302d', hillNear: '#5c2024', horizonY: 0.88, clouds: 4, cloudCol: 'rgba(255,236,216,0.48)' });
+  const lgr = c.createLinearGradient(0, 790, 0, 960); lgr.addColorStop(0, '#ff5a22'); lgr.addColorStop(1, '#9c1e0c'); c.fillStyle = lgr; c.fillRect(0, 790, 540, 170);
+  for (let i = 0; i < 9; i++) { const bx = i * 70 + Math.sin(g.t * 3 + i) * 10, by = 812 + Math.sin(g.t * 2 + i) * 6; BC.drawLitOrb(c, bx, by, 20, '#ffb02a', { lw: 0 }); }
+  BC.drawLitBlock(c, L - 20, FY, Rr - L + 40, 100, '#6b4a2e', { radius: 6, lw: 4, shadowY: 0 });
+  BC.drawLitBlock(c, L - 20, FY, Rr - L + 40, 16, '#6bbf59', { radius: 4, lw: 3, shadowY: 0 });
+  c.fillStyle = 'rgba(255,60,60,.65)'; c.fillRect(0, FY - 4, L - 20, 8); c.fillRect(Rr + 20, FY - 4, 40, 8);
+  BC.drawVignette(c, 540, 960, 0.16);
+  const draw1 = (f, kind, col) => {
+    const lean = f.st === 'strike' && f.t > .1 ? f.d * 22 : f.st === 'stagger' ? -f.d * 16 : 0;
+    BC.drawContactShadow(c, f.x + lean, FY + 4, 34, 9, 0.34);
+    drawChar(kind, c, f.x + lean, FY + 4, 150, { color: col, dir: f.d, t: g.t, anim: f.vx ? 'idle' : 'idle', hurt: f.st === 'stagger' });
+    if (f.st === 'parry') { BC.drawGlowRing(c, f.x + f.d * 40, FY - 80, 44, '#7dff7d', g.t, 4); c.strokeStyle = '#7dff7d'; c.lineWidth = 6; c.beginPath(); c.arc(f.x + f.d * 40, FY - 80, 50, f.d > 0 ? -1 : Math.PI - 1, f.d > 0 ? 1 : Math.PI + 1); c.stroke(); }
+    if (f.st === 'strike' && f.t > .1) { BC.drawGlowRing(c, f.x + f.d * 90, FY - 80, 24, '#ffd34d', g.t, 3); c.fillStyle = 'rgba(255,255,255,.85)'; c.beginPath(); c.arc(f.x + f.d * 90, FY - 80, 24, 0, 7); c.fill(); }
+  };
   draw1(a, heroKind(S.hero), heroColor(S.heroColor)); draw1(b, S.foe, undefined);
-  c.fillStyle = 'rgba(255,255,255,.35)'; c.fillRect(L, 130, 500, 8); g.text('PUSH THEM OFF THE EDGE', 270, 190, { size: 28, align: 'center', color: '#fff', stroke: 4 }); c.fillStyle = S.heroColor; c.beginPath(); c.arc(L + (a.x - L) / (Rr - L) * 500, 134, 11, 0, 7); c.fill(); c.fillStyle = '#8fcf7a'; c.beginPath(); c.arc(L + (b.x - L) / (Rr - L) * 500, 134, 11, 0, 7); c.fill();
+  c.fillStyle = 'rgba(0,0,0,.35)'; c.beginPath(); c.roundRect(L - 4, 128, 508, 12, 6); c.fill();
+  c.fillStyle = 'rgba(255,255,255,.4)'; c.beginPath(); c.roundRect(L, 130, 500, 8, 4); c.fill();
+  g.text('PUSH THEM OFF THE EDGE', 270, 190, { size: 28, align: 'center', color: '#fff', stroke: 4 });
+  BC.drawLitOrb(c, L + (a.x - L) / (Rr - L) * 500, 134, 11, S.heroColor, { lw: 2.5 });
+  BC.drawLitOrb(c, L + (b.x - L) / (Rr - L) * 500, 134, 11, '#8fcf7a', { lw: 2.5 });
 }
 g.run(update, draw);
 </script></body></html>
