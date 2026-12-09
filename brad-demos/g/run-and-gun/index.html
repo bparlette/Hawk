@@ -7,6 +7,7 @@ import { drawChar, heart, heroKind, heroColor } from '../_vendor/gpsprites.js';
 import { drawEnemy, foeId } from '../_vendor/gpenemies.js';
 import { drawWorld, drawBackdrop, WORLDS } from '../_vendor/gpworld.js';
 import { TouchController, isTouchDevice } from '../_vendor/gptouch.js';
+import * as BC from '../arcade/beauty-cat.js';
 const S = { title: 'CONTRA CAT', sub: 'Run, jump, shoot', hook: 'Run. Jump. Shoot.', hero: 'cat', heroColor: '#ff9a3c', foe: 'zombie', bg: '#7fd4ff', length: 4200, style: 'toon', /*SPEC*/ ...{"hook":"Run. Jump. Shoot."} /*END*/ };
 const W = S.world ? WORLDS[S.world] : null; /* optional world skin (docs/WORLDS.md): drawing + bg only */
 const g = createGame({ id: S.title.toLowerCase().replace(/\W+/g, '-'), title: S.title, sub: S.sub, hook: S.hook, bg: W ? W.bg : S.bg, style: S.style });
@@ -37,14 +38,17 @@ function update(dt) {
 }
 function draw(c) {
   if (W) { drawBackdrop(W, c, 540, 960, cam, g.t); for (let x = -(cam % 60) + 30; x < 600; x += 60) { drawWorld(W.ground, c, x, GY + 30, 60, { t: g.t }); drawWorld(W.ground, c, x, GY + 90, 60, { t: g.t }); } c.fillStyle = W.bgBot; c.fillRect(0, GY + 120, 540, 140); }
-  else { c.fillStyle = '#ffe08a'; c.beginPath(); c.arc(420, 160, 60, 0, 7); c.fill(); }
-  if (!W) for (let l = 0; l < 2; l++) { c.fillStyle = l ? '#3f8f4a' : '#6fb87a'; for (let i = -1; i < 8; i++) { const x = i * 120 - (cam * (.2 + l * .25)) % 120; c.beginPath(); c.moveTo(x, GY - 20); c.lineTo(x + 60, GY - 200 + l * 70 - (i * 31 % 40)); c.lineTo(x + 120, GY - 20); c.fill(); } }
-  if (!W) { c.fillStyle = '#6b4a2e'; c.fillRect(0, GY, 540, 260); c.fillStyle = '#6bbf59'; c.fillRect(0, GY, 540, 20); c.strokeStyle = '#000'; c.lineWidth = 4; c.beginPath(); c.moveTo(0, GY); c.lineTo(540, GY); c.stroke(); }
+  else {
+    BC.drawSkyBackdrop(c, 540, GY + 20, g.t + cam * 0.005, { skyTop: '#0ea5e9', skyMid: '#7dd3fc', skyBot: '#fef08a', hillFar: '#166534', hillNear: '#15803d', horizonY: 0.9, clouds: 5 });
+    const gD = c.createLinearGradient(0, GY, 0, 960); gD.addColorStop(0, '#8b5a2b'); gD.addColorStop(1, '#4a2e12'); c.fillStyle = gD; c.fillRect(0, GY, 540, 260);
+    BC.drawLitBlock(c, 0, GY, 540, 22, '#6bbf59', { radius: 0, border: '#0f172a', lw: 3, shadowY: 0 });
+  }
   c.save(); c.translate(-cam, 0);
-  for (const e of en) { if (e.hp <= 0) continue; if (e.k === 'z') { if (S.enemies === 'viral') drawEnemy(foeId(S.foe, 0), c, e.x, e.y, 96, { dir: -1, t: e.t, flash: e.fl > 0 }); else drawChar(S.foe, c, e.x, e.y, 96, { dir: -1, t: e.t, anim: 'walk', hurt: e.fl > 0 }); } else if (W) drawWorld(W.hazard, c, e.x - 10, e.y - 32, 64, { t: g.t }); else { c.fillStyle = '#555'; c.fillRect(e.x - 26, e.y - 50, 52, 50); c.strokeStyle = '#000'; c.lineWidth = 4; c.strokeRect(e.x - 26, e.y - 50, 52, 50); c.fillStyle = e.fl > 0 ? '#fff' : '#e63946'; c.fillRect(e.x - 40, e.y - 66, 40, 16); c.strokeRect(e.x - 40, e.y - 66, 40, 16); } }
-  if (boss && boss.hp > 0) { if (S.enemies === 'viral') drawEnemy(foeId(S.foe, 2), c, boss.x, boss.y, 230, { dir: -1, t: boss.t, flash: boss.fl > 0 }); else drawChar(S.foe, c, boss.x, boss.y, 230, { dir: -1, t: boss.t, anim: 'walk', hurt: boss.fl > 0, color: '#5a9a4a' }); g.bar(boss.x - 70, boss.y - 250, 140, 12, boss.hp / boss.max, '#ff5a5a'); }
-  if (p.inv <= 0 || Math.floor(g.t * 20) % 2) { drawChar(heroKind(S.hero), c, p.x, p.y, 92, { color: heroColor(S.heroColor), dir: p.d, t: p.t, anim: p.air ? 'idle' : 'walk', hurt: g.mode === 'over' }); c.fillStyle = '#333'; c.fillRect(p.x + p.d * 24 - 4, p.y - 60, p.d * 34, 10); }
-  c.fillStyle = '#ffd34d'; for (const b of bl) c.fillRect(b.x - 10, b.y - 3, 20, 6); c.fillStyle = '#ff5a8a'; for (const b of eb) { c.beginPath(); c.arc(b.x, b.y, 8, 0, 7); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 2; c.stroke(); } c.restore();
+  for (const e of en) { if (e.hp <= 0) continue; BC.drawContactShadow(c, e.x, GY + 2, 24, 7, 0.34); if (e.k === 'z') { if (S.enemies === 'viral') drawEnemy(foeId(S.foe, 0), c, e.x, e.y, 96, { dir: -1, t: e.t, flash: e.fl > 0 }); else drawChar(S.foe, c, e.x, e.y, 96, { dir: -1, t: e.t, anim: 'walk', hurt: e.fl > 0 }); } else if (W) drawWorld(W.hazard, c, e.x - 10, e.y - 32, 64, { t: g.t }); else { BC.drawLitBlock(c, e.x - 26, e.y - 50, 52, 50, '#64748b', { radius: 6, border: '#0f172a', lw: 3, shadowY: 0 }); BC.drawLitBlock(c, e.x - 40, e.y - 66, 40, 16, e.fl > 0 ? '#fff' : '#ef4444', { radius: 4, border: '#0f172a', lw: 3, shadowY: 0 }); } }
+  if (boss && boss.hp > 0) { BC.drawContactShadow(c, boss.x, GY + 4, 62, 14, 0.42); if (S.enemies === 'viral') drawEnemy(foeId(S.foe, 2), c, boss.x, boss.y, 230, { dir: -1, t: boss.t, flash: boss.fl > 0 }); else drawChar(S.foe, c, boss.x, boss.y, 230, { dir: -1, t: boss.t, anim: 'walk', hurt: boss.fl > 0, color: '#5a9a4a' }); g.bar(boss.x - 70, boss.y - 250, 140, 12, boss.hp / boss.max, '#ff5a5a'); }
+  if (!p.air) BC.drawContactShadow(c, p.x, GY + 2, 26, 7, 0.36);
+  if (p.inv <= 0 || Math.floor(g.t * 20) % 2) { drawChar(heroKind(S.hero), c, p.x, p.y, 92, { color: heroColor(S.heroColor), dir: p.d, t: p.t, anim: p.air ? 'idle' : 'walk', hurt: g.mode === 'over' }); BC.drawLitBlock(c, p.d > 0 ? p.x + 20 : p.x - 54, p.y - 60, 34, 10, '#475569', { radius: 3, border: '#0f172a', lw: 2, shadowY: 0 }); }
+  for (const b of bl) { BC.drawGlowRing(c, b.x, b.y, 8, '#ffd34d', g.t, 1); c.fillStyle = '#fef08a'; c.fillRect(b.x - 10, b.y - 3, 20, 6); } for (const b of eb) { BC.drawGlowRing(c, b.x, b.y, 8, '#ff5a8a', g.t, 1); BC.drawLitOrb(c, b.x, b.y, 8, '#ff5a8a', { border: '#fff', lw: 2 }); } c.restore();
   for (let i = 0; i < p.hp; i++) heart(c, 40 + i * 44, 110, 34);
 }
 g.run(update, draw);

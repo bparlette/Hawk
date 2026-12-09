@@ -7,6 +7,7 @@ import { drawChar, heroKind, heroColor } from '../_vendor/gpsprites.js';
 import { drawWorld, drawBackdrop, WORLDS } from '../_vendor/gpworld.js';
 import { moveBox } from '../_vendor/gpphys.js';
 import { TouchController, isTouchDevice } from '../_vendor/gptouch.js';
+import * as BC from '../arcade/beauty-cat.js';
 const S = { title: 'CAT CAVE', sub: 'Find the double jump', hook: 'Find the double jump', hero: 'cat', heroColor: '#ff9a3c', bg: '#241a3a', rock: '#5a4a7a', moss: '#7a6ab0', style: 'toon', /*SPEC*/ ...{"hook":"Find the double jump"} /*END*/ };
 const W = S.world ? WORLDS[S.world] : null; /* optional world skin (docs/WORLDS.md): drawing + bg only */
 const g = createGame({ id: S.title.toLowerCase().replace(/\W+/g, '-'), title: S.title, sub: S.sub, hook: S.hook, bg: W ? W.bg : S.bg, style: S.style });
@@ -45,18 +46,20 @@ function update(dt) {
 }
 function draw(c) {
   if (W) drawBackdrop(W, c, 540, 960, cam, g.t);
+  else BC.drawSkyBackdrop(c, 540, 960, g.t, { skyTop: '#160d2a', skyMid: '#241a3a', skyBot: '#3b2466', hillFar: '#1e1035', hillNear: null, sunCol: 'rgba(122, 215, 255, 0.25)', sunX: 0.5, sunY: 0.25, clouds: 0, stars: 36 });
   c.save(); c.translate(-cam, OY); if (!W) { c.fillStyle = 'rgba(255,255,255,.04)'; for (let i = 0; i < 20; i++) c.fillRect(i * 90 + 20, -40, 40, ROWS * T + 80); }
   for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) { const t = map[y][x], px = x * T, py = y * T;
     if (W && t === '#') drawWorld(y >= 12 || !solid(x, y - 1) ? W.platform : W.ground, c, px + T / 2, py + T / 2, T, { t: g.t });
     else if (W && t === '^') drawWorld(W.hazard, c, px + T / 2, py + T / 2, T, { t: g.t });
     else if (W && t === 'D') { const b = Math.sin(g.t * 4) * 5; c.fillStyle = 'rgba(122,215,255,.3)'; c.beginPath(); c.arc(px + T / 2, py + T / 2 + b, 26, 0, 7); c.fill(); drawWorld(W.key, c, px + T / 2, py + T / 2 + b, 40, { t: g.t }); }
-    else if (t === '#') { c.fillStyle = S.rock; c.fillRect(px, py, T, T); if (!solid(x, y - 1)) { c.fillStyle = S.moss; c.fillRect(px, py, T, 10); } c.strokeStyle = 'rgba(0,0,0,.4)'; c.lineWidth = 2; c.strokeRect(px + 1, py + 1, T - 2, T - 2); }
-    else if (t === '^') { c.fillStyle = '#e63946'; for (let i = 0; i < 2; i++) { c.beginPath(); c.moveTo(px + i * 22, py + T); c.lineTo(px + i * 22 + 11, py + 8); c.lineTo(px + i * 22 + 22, py + T); c.fill(); c.strokeStyle = '#000'; c.lineWidth = 2; c.stroke(); } }
-    else if (t === 'D') { const b = Math.sin(g.t * 4) * 5; c.fillStyle = 'rgba(122,215,255,.3)'; c.beginPath(); c.arc(px + T / 2, py + T / 2 + b, 26, 0, 7); c.fill(); c.fillStyle = '#7ad7ff'; c.beginPath(); c.arc(px + T / 2, py + T / 2 + b, 14, 0, 7); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 3; c.stroke(); }
+    else if (t === '#') { BC.drawLitBlock(c, px, py, T, T, S.rock, { radius: 4, border: '#160d2a', lw: 2, gloss: false, shadowY: 0 }); if (!solid(x, y - 1)) BC.drawLitBlock(c, px - 1, py, T + 2, 11, S.moss, { radius: 3, border: '#3a2b5c', lw: 1.5, shadowY: 0 }); }
+    else if (t === '^') { for (let i = 0; i < 2; i++) { c.fillStyle = '#e63946'; c.beginPath(); c.moveTo(px + i * 22, py + T); c.lineTo(px + i * 22 + 11, py + 7); c.lineTo(px + i * 22 + 22, py + T); c.fill(); c.fillStyle = 'rgba(255,255,255,.26)'; c.beginPath(); c.moveTo(px + i * 22 + 2, py + T); c.lineTo(px + i * 22 + 11, py + 7); c.lineTo(px + i * 22 + 11, py + T); c.fill(); c.strokeStyle = '#0f172a'; c.lineWidth = 2; c.stroke(); } }
+    else if (t === 'D') { const b = Math.sin(g.t * 4) * 5; BC.drawGlowRing(c, px + T / 2, py + T / 2 + b, 22, '#7ad7ff', g.t, 2); BC.drawLitOrb(c, px + T / 2, py + T / 2 + b, 14, '#7ad7ff', { border: '#fff', lw: 3 }); }
     else if (t === 'F') { c.fillStyle = '#ddd'; c.fillRect(px + 18, py - 60, 6, 105); c.fillStyle = '#ffd34d'; c.beginPath(); c.moveTo(px + 24, py - 60); c.lineTo(px + 70, py - 42 + Math.sin(g.t * 6) * 4); c.lineTo(px + 24, py - 24); c.fill(); } }
-  if (hasDouble) { c.fillStyle = 'rgba(122,215,255,.25)'; c.beginPath(); c.arc(p.x + 15, p.y + 24, 34 + Math.sin(g.t * 6) * 3, 0, 7); c.fill(); }
+  if (hasDouble) BC.drawGlowRing(c, p.x + 15, p.y + 24, 34, '#7ad7ff', g.t, 2);
+  if (!p.air) BC.drawContactShadow(c, p.x + 15, p.y + 44, 22, 6, 0.36);
   drawChar(heroKind(S.hero), c, p.x + 15, p.y + 46, 62, { color: heroColor(S.heroColor), dir: p.dir, t: p.t, anim: p.air ? 'idle' : (Math.abs(p.vx) > 1 ? 'walk' : 'idle'), hurt: g.mode === 'over' }); c.restore();
-  for (let i = 0; i < 3; i++) { c.fillStyle = Math.floor(p.x / (RW * T)) === i ? '#ffd34d' : '#555'; c.fillRect(200 + i * 44, 100, 36, 12); } g.text(`CAVE ${stage}/${maxStages} · ` + (hasDouble ? 'FLY TO THE FLAG' : 'FIND THE BLUE ORB'), 270, 150, { size: 26, align: 'center', color: hasDouble ? '#7ad7ff' : '#999' });
+  for (let i = 0; i < 3; i++) { BC.drawLitBlock(c, 200 + i * 44, 100, 36, 12, Math.floor(p.x / (RW * T)) === i ? '#ffd34d' : '#555', { radius: 4, lw: 1.5, shadowY: 2 }); } g.text(`CAVE ${stage}/${maxStages} · ` + (hasDouble ? 'FLY TO THE FLAG' : 'FIND THE BLUE ORB'), 270, 150, { size: 26, align: 'center', color: hasDouble ? '#7ad7ff' : '#999' });
 }
 g.run(update, draw);
 </script></body></html>

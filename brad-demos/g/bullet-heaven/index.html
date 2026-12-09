@@ -7,6 +7,7 @@ import { drawChar, heart, heroKind, heroColor } from '../_vendor/gpsprites.js';
 import { drawEnemy, foeId } from '../_vendor/gpenemies.js';
 import { drawWorld, drawBackdrop, WORLDS } from '../_vendor/gpworld.js';
 import { TouchController, isTouchDevice } from '../_vendor/gptouch.js';
+import * as BC from '../arcade/beauty-cat.js';
 const S = { title: 'ZOMBIE SURVIVORS', sub: 'Drag to move. Survive.', hook: '10,000 zombies vs one cat', hero: 'cat', heroColor: '#ff9a3c', foe: 'zombie', bg: '#5aa84a', seconds: 32, style: 'toon', /*SPEC*/ ...{"hook":"10,000 zombies vs one cat"} /*END*/ };
 const W = S.world ? WORLDS[S.world] : null; /* optional world skin (docs/WORLDS.md): drawing + bg only */
 const g = createGame({ id: S.title.toLowerCase().replace(/\W+/g, '-'), title: S.title, sub: S.sub, hook: S.hook, bg: W ? W.bg : S.bg, style: S.style });
@@ -37,12 +38,16 @@ function update(dt) {
   g.hud.l = `${kills} KILLS`; g.hud.r = `${Math.max(0, Math.ceil(S.seconds - t0))}s`; g.state = { hp: p.hp, kills, enemies: en.length, t: Math.round(t0) };
 }
 function draw(c) {
-  c.save(); c.translate(270 - cam.x, 520 - cam.y); c.fillStyle = 'rgba(0,0,0,.08)'; for (let x = Math.floor((cam.x - 300) / 120) * 120; x < cam.x + 300; x += 120) for (let y = Math.floor((cam.y - 560) / 120) * 120; y < cam.y + 560; y += 120) if (((x + y) / 120) % 2 === 0) c.fillRect(x, y, 120, 120);
+  if (!W) BC.drawArenaFloor(c, 540, 960, g.t, { topCol: '#3f7d34', botCol: '#244d1e', gridCol: 'rgba(255,255,255,0.06)', step: 96, camX: cam.x, camY: cam.y, vignette: 0.28 });
+  c.save(); c.translate(270 - cam.x, 520 - cam.y);
+  for (let x = Math.floor((cam.x - 300) / 120) * 120; x < cam.x + 300; x += 120) for (let y = Math.floor((cam.y - 560) / 120) * 120; y < cam.y + 560; y += 120) if (((x + y) / 120) % 2 === 0) { c.fillStyle = 'rgba(0,0,0,.06)'; c.fillRect(x, y, 120, 120); }
   if (W) for (const q of gems) drawWorld(W.bonus, c, q.x, q.y, 30, { t: g.t + q.x });
-  else for (const q of gems) { c.fillStyle = '#5ad7ff'; c.beginPath(); c.moveTo(q.x, q.y - 12); c.lineTo(q.x + 9, q.y); c.lineTo(q.x, q.y + 12); c.lineTo(q.x - 9, q.y); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 2; c.stroke(); }
-  for (const e of [...en].sort((a, b) => a.y - b.y)) { c.fillStyle = 'rgba(0,0,0,.25)'; c.beginPath(); c.ellipse(e.x, e.y, 18, 7, 0, 0, 7); c.fill(); if (S.enemies === 'viral') drawEnemy(foeId(S.foe, e.hp > 2 ? 1 : 0), c, e.x, e.y, e.hp > 2 ? 96 : 62, { dir: e.d, t: e.t, flash: e.fl > 0 }); else drawChar(S.foe, c, e.x, e.y, e.hp > 2 ? 96 : 62, { dir: e.d, t: e.t, anim: 'walk', hurt: e.fl > 0, color: e.hp > 2 ? '#5a9a4a' : undefined }); }
-  c.fillStyle = 'rgba(0,0,0,.25)'; c.beginPath(); c.ellipse(p.x, p.y, 24, 9, 0, 0, 7); c.fill(); if (p.inv <= 0 || Math.floor(g.t * 20) % 2) drawChar(heroKind(S.hero), c, p.x, p.y, 74, { color: heroColor(S.heroColor), dir: p.d, t: p.t, anim: 'walk', hurt: g.mode === 'over' });
-  c.fillStyle = '#ffd34d'; for (const b of bl) { c.beginPath(); c.arc(b.x, b.y, 7, 0, 7); c.fill(); c.strokeStyle = '#000'; c.lineWidth = 2; c.stroke(); } c.restore();
+  else for (const q of gems) { BC.drawGlowRing(c, q.x, q.y, 12, '#38BDF8', g.t + q.x, 1.5); c.fillStyle = '#38BDF8'; c.beginPath(); c.moveTo(q.x, q.y - 12); c.lineTo(q.x + 9, q.y); c.lineTo(q.x, q.y + 12); c.lineTo(q.x - 9, q.y); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 2; c.stroke(); }
+  for (const e of [...en].sort((a, b) => a.y - b.y)) { BC.drawContactShadow(c, e.x, e.y + 2, 20, 8, 0.34); if (S.enemies === 'viral') drawEnemy(foeId(S.foe, e.hp > 2 ? 1 : 0), c, e.x, e.y, e.hp > 2 ? 96 : 62, { dir: e.d, t: e.t, flash: e.fl > 0 }); else drawChar(S.foe, c, e.x, e.y, e.hp > 2 ? 96 : 62, { dir: e.d, t: e.t, anim: 'walk', hurt: e.fl > 0, color: e.hp > 2 ? '#5a9a4a' : undefined }); }
+  BC.drawGlowRing(c, p.x, p.y - 12, 36, '#38BDF8', g.t, 1.5);
+  BC.drawContactShadow(c, p.x, p.y + 2, 26, 10, 0.38);
+  if (p.inv <= 0 || Math.floor(g.t * 20) % 2) drawChar(heroKind(S.hero), c, p.x, p.y, 74, { color: heroColor(S.heroColor), dir: p.d, t: p.t, anim: 'walk', hurt: g.mode === 'over' });
+  for (const b of bl) { BC.drawGlowRing(c, b.x, b.y, 8, '#ffd34d', g.t, 1); BC.drawLitOrb(c, b.x, b.y, 7, '#ffd34d', { border: '#0f172a', lw: 2 }); } c.restore();
   if (joy) { c.strokeStyle = 'rgba(255,255,255,.5)'; c.lineWidth = 4; c.beginPath(); c.arc(joy.x, joy.y, 50, 0, 7); c.stroke(); c.fillStyle = 'rgba(255,255,255,.4)'; c.beginPath(); c.arc(g.ptr.x, g.ptr.y, 24, 0, 7); c.fill(); }
   for (let i = 0; i < p.hp; i++) heart(c, 40 + i * 44, 110, 34); g.bar(24, 140, 220, 14, xp / (3 + lvl * 2), '#5ad7ff'); g.text('LV ' + lvl, 252, 154, { size: 24 }); g.text(novaT <= 0 ? (TC ? 'NOVA READY: tap NOVA' : 'NOVA READY') : 'NOVA ' + Math.ceil(novaT) + 's', 24, 190, { size: 22, color: novaT <= 0 ? '#ffd34d' : '#cfe8c8' });
 }

@@ -5,6 +5,7 @@
 import { createGame, sfx, comboPitch, R, rnd, clamp, lerp } from '../_vendor/gp2d.js';
 import { drawChar, heroKind, heroColor } from '../_vendor/gpsprites.js';
 import { drawWorld, drawBackdrop, WORLDS } from '../_vendor/gpworld.js';
+import * as BC from '../arcade/beauty-cat.js';
 const S = { title: 'FLAP CAT', sub: 'Tap to flap', hook: 'One tap. One cat. Impossible?', hero: 'cat', heroColor: '#ff9a3c', bg: '#59c9ff', pipe: '#4caf50', gap: 260, speed: 210, winScore: 16, style: 'toon', /*SPEC*/ ...{"hook":"One tap. One cat. Impossible?"} /*END*/ };
 const W = S.world ? WORLDS[S.world] : null; /* optional world skin (docs/WORLDS.md): drawing + bg only */
 const g = createGame({ id: S.title.toLowerCase().replace(/\W+/g, '-'), title: S.title, sub: S.sub, hook: S.hook, bg: W ? W.bg : S.bg, style: S.style });
@@ -30,12 +31,25 @@ function update(dt) {
 let sc = 0;
 function draw(c) {
   if (W) { sc += (g.mode === 'play' ? speed : 0) * g.dt; drawBackdrop(W, c, g.W, g.H, sc, g.t); }
-  else for (const cl of clouds) { cl.x = (cl.x - 20 * g.dt + 700) % 700; c.fillStyle = 'rgba(255,255,255,.75)'; c.beginPath(); c.arc(cl.x - 40, cl.y, 36 * cl.s, 0, 7); c.arc(cl.x, cl.y - 14, 46 * cl.s, 0, 7); c.arc(cl.x + 44, cl.y, 34 * cl.s, 0, 7); c.fill(); }
+  else BC.drawSkyBackdrop(c, g.W, g.H, g.t, { skyTop: '#0EA5E9', skyMid: '#38BDF8', skyBot: '#E0F2FE', hillFar: '#1E40AF', hillNear: '#15803D', horizonY: 0.78, clouds: 6 });
   if (W) for (const p of pipes) { for (let y = p.gy - 48; y > -60; y -= 96) drawWorld(W.wall, c, p.x + p.w / 2, y, 96, { t: g.t }); for (let y = p.gy + S.gap + 48; y < g.H + 48; y += 96) drawWorld(W.wall, c, p.x + p.w / 2, y, 96, { t: g.t }); drawWorld(W.barrier, c, p.x + p.w / 2, p.gy - 48, 96, { t: g.t }); drawWorld(W.barrier, c, p.x + p.w / 2, p.gy + S.gap + 48, 96, { t: g.t }); }
-  else for (const p of pipes) for (const [y0, y1] of [[-20, p.gy], [p.gy + S.gap, g.H]]) { c.fillStyle = S.pipe; c.fillRect(p.x, y0, p.w, y1 - y0); c.fillStyle = 'rgba(255,255,255,.25)'; c.fillRect(p.x + 8, y0, 14, y1 - y0); const cap = y0 < 0 ? y1 - 40 : y0; c.fillStyle = S.pipe; c.fillRect(p.x - 10, cap, p.w + 20, 40); c.strokeStyle = '#143d16'; c.lineWidth = 5; c.strokeRect(p.x, y0, p.w, y1 - y0); c.strokeRect(p.x - 10, cap, p.w + 20, 40); }
+  else for (const p of pipes) for (const [y0, y1] of [[-20, p.gy], [p.gy + S.gap, g.H]]) {
+    const pg = c.createLinearGradient(p.x, 0, p.x + p.w, 0); pg.addColorStop(0, S.pipe); pg.addColorStop(0.26, '#9ae68e'); pg.addColorStop(0.75, S.pipe); pg.addColorStop(1, '#1e5e22');
+    c.fillStyle = pg; c.fillRect(p.x, y0, p.w, y1 - y0);
+    const cap = y0 < 0 ? y1 - 40 : y0;
+    const cg = c.createLinearGradient(p.x - 10, 0, p.x + p.w + 10, 0); cg.addColorStop(0, S.pipe); cg.addColorStop(0.24, '#b8f4ad'); cg.addColorStop(0.75, S.pipe); cg.addColorStop(1, '#184b1b');
+    c.fillStyle = cg; c.beginPath(); c.roundRect(p.x - 10, cap, p.w + 20, 40, 8); c.fill();
+    c.strokeStyle = '#143d16'; c.lineWidth = 4.5; c.strokeRect(p.x, y0, p.w, y1 - y0); c.beginPath(); c.roundRect(p.x - 10, cap, p.w + 20, 40, 8); c.stroke();
+  }
   if (W) for (let x = 35; x < g.W + 70; x += 70) drawWorld(W.ground, c, x, g.H - 35, 70, { t: g.t });
-  else { c.fillStyle = '#8b5a2b'; c.fillRect(0, g.H - 70, g.W, 70); c.fillStyle = '#6bbf59'; c.fillRect(0, g.H - 70, g.W, 18); }
+  else {
+    const gr = c.createLinearGradient(0, g.H - 70, 0, g.H); gr.addColorStop(0, '#8b5a2b'); gr.addColorStop(1, '#4a2e12'); c.fillStyle = gr; c.fillRect(0, g.H - 70, g.W, 70);
+    const ts = c.createLinearGradient(0, g.H - 70, 0, g.H - 50); ts.addColorStop(0, '#86efac'); ts.addColorStop(1, '#4caf50'); c.fillStyle = ts; c.fillRect(0, g.H - 70, g.W, 20);
+    c.strokeStyle = '#143d16'; c.lineWidth = 4; c.beginPath(); c.moveTo(0, g.H - 70); c.lineTo(g.W, g.H - 70); c.stroke();
+  }
+  if (!W) BC.drawContactShadow(c, cat.x, g.H - 64, 34, 8, Math.max(0.08, 0.34 - (g.H - 70 - cat.y) / 900));
   c.save(); c.translate(cat.x, cat.y); c.rotate(clamp(cat.vy / 900, -.5, .9)); c.fillStyle = '#ffd34d'; c.beginPath(); c.moveTo(-34, 14); c.lineTo(-62 - Math.sin(g.t * 50) * 8, 30); c.lineTo(-34, 36); c.fill(); drawChar(heroKind(S.hero), c, 0, 46, 96, { color: heroColor(S.heroColor), t: g.t, anim: 'walk', hurt: g.mode === 'over' }); c.restore();
+  if (!W) BC.drawVignette(c, g.W, g.H, 0.16);
   g.text(String(g.score), g.W / 2, 150, { size: 120, align: 'center' });
   if (g.mode === 'play' && flaps < 4) { const k = 1 + Math.sin(g.t * 8) * .06; g.text('TAP ANYWHERE', g.W / 2, 800, { size: 64 * k, align: 'center' }); g.text('to flap up', g.W / 2, 860, { size: 34, align: 'center', color: '#fff' }); }
 }

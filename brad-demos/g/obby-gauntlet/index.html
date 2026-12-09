@@ -6,11 +6,14 @@ import { createStage, sfx, rand, clamp, THREE } from '../_vendor/gp3d.js';
 import { toon, catGeo, hero, particles, sky, groundTex } from '../_vendor/gpkit.js';
 import { urlHero, urlHeroColor, buildHero, animate as animHero } from '../_vendor/gphero3d.js';
 import { TouchController, isTouchDevice } from '../_vendor/gptouch.js';
+import * as BC from '../arcade/beauty-cat.js';
 const S = { title: 'CAT OBBY', sub: 'Tap to jump. Drag to steer.', hook: 'Beat the obby or rage quit', bg: 0x8fd3ff, skyTop: 0x3f8cff, skyBottom: 0xffe7b8, lava: 0xff4a1a, pad: 0x4aa8ff, catColor: 0xff9a3c, hero: 'cat', speed: 8, style: 'toon', /*SPEC*/ ...{"hook":"Beat the obby or rage quit"} /*END*/ };
 const P = new URLSearchParams(location.search), AUTO = P.has('auto'), FAILFIRST = P.get('failfirst') !== '0';
-const st = createStage({ style: S.style, bg: S.bg, fitWidth: 9, fov: 55, fog: [60, 160] }); st.light(); sky(st.scene, S.skyTop, S.skyBottom, [90, 240]); const fx = particles(st.scene, 300);
+const st = createStage({ style: S.style, bg: S.bg, fitWidth: 9, fov: 55, fog: [60, 160] }); st.light(); BC.enhance3DLighting(THREE, st.scene, { fogColor: 0xffe7b8, fogNear: 48, fogFar: 155 }); const skyDec = BC.addSkyDecor(THREE, st.scene, { radius: 85, peakColor: 0x5c7ea8 }); sky(st.scene, S.skyTop, S.skyBottom, [90, 240]); const fx = particles(st.scene, 300);
 const TC = isTouchDevice() ? new TouchController({ buttons: [{ id: 'a', label: '⤒' }] }) : null; /* TOUCH: left-half stick steers, right button jumps (docs/TOUCH.md) */
-const lava = new THREE.Mesh(new THREE.PlaneGeometry(300, 300), new THREE.MeshBasicMaterial({ color: S.lava })); lava.rotation.x = -Math.PI / 2; lava.position.set(0, -9, 60); st.scene.add(lava);
+const lava = new THREE.Mesh(new THREE.PlaneGeometry(320, 320), new THREE.MeshBasicMaterial({ color: S.lava })); lava.rotation.x = -Math.PI / 2; lava.position.set(0, -9, 60); st.scene.add(lava);
+const shdMat = new THREE.MeshBasicMaterial({ color: 0x050914, transparent: true, opacity: .36, depthWrite: false });
+const heroShd = new THREE.Mesh(new THREE.CircleGeometry(.68, 20), shdMat); heroShd.rotation.x = -Math.PI / 2; heroShd.position.set(0, .03, 0); st.scene.add(heroShd);
 // course: [z start, length, width, kind]
 const COURSE = [[0, 10, 6, 'pad'], [13, 8, 6, 'pad'], [25, 6, 4.5, 'pad'], [34, 14, 6.5, 'spin'], [51, 7, 2.2, 'beam'], [62, 8, 5, 'pad'], [73, 8, 5, 'pad'], [84, 6, 4.5, 'pad'], [93, 14, 6.5, 'spin2'], [110, 8, 2.2, 'beam'], [121, 8, 5, 'pad'], [132, 8, 5, 'pad'], [143, 17, 6, 'goal']];
 const END = 160, cols = [S.pad, 0xffd34d, 0xff6b9a, 0x7dff7d];
@@ -41,6 +44,6 @@ bar2.rotation.y = -spinAng; bar2.position.set(spinPivot2.x + Math.cos(-spinAng) 
   if (p.z >= END - 2) { over = true; overT = 0; st.score = 500; sfx('win'); st.hud.banner('FLAG!', 2); st.slowmo(.35, 1); st.flash('#fff', .5); fx.burst(40, { x: p.x, y: 2, z: p.z, size: .35, life: 1.2, color: 0xffd34d, g: 4 }, 9); st.end({ win: true, score: Math.round(p.z), label: 'METERS' }); }
   st.hud.left(`<span style="color:#ffd34d">${Math.round(p.z)}m</span>`); st.hud.right(`${Math.max(0, END - Math.round(p.z))}m to go`); st.hud.hint(TC ? 'Stick: steer · ⤒: jump' : 'Tap: jump · drag: steer'); window.__game = { z: +p.z.toFixed(1), y: +p.y.toFixed(1), attempt, over };
 }
-function pre() { if (cat.userData.rig) animHero(cat, 1 / 60, p.air ? 'idle' : 'run'); cat.position.set(p.x, p.y, p.z); cat.rotation.y = p.vx * .08; cat.rotation.x = p.air ? -p.vy * .02 : Math.sin(p.t * 16) * .05; cat.position.y += p.air ? 0 : Math.abs(Math.sin(p.t * 14)) * .08; st.camera.position.set(p.x * .5, 4.2, p.z - 7); st.camera.lookAt(p.x * .6, 1.2, p.z + 6); }
+function pre() { skyDec.tick(1 / 60); if (cat.userData.rig) animHero(cat, 1 / 60, p.air ? 'idle' : 'run'); cat.position.set(p.x, p.y, p.z); heroShd.position.set(p.x, .03, p.z); heroShd.visible = !!platAt(p.x, p.z); heroShd.scale.setScalar(clamp(1 - p.y * .15, .35, 1)); cat.rotation.y = p.vx * .08; cat.rotation.x = p.air ? -p.vy * .02 : Math.sin(p.t * 16) * .05; cat.position.y += p.air ? 0 : Math.abs(Math.sin(p.t * 14)) * .08; st.camera.position.set(p.x * .5, 4.2, p.z - 7); st.camera.lookAt(p.x * .6, 1.2, p.z + 6); }
 st.run(update, pre);
 </script></body></html>

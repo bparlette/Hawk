@@ -7,6 +7,7 @@ import { drawChar, coin as coinS, heroKind, heroColor } from '../_vendor/gpsprit
 import { drawWorld, drawBackdrop, WORLDS } from '../_vendor/gpworld.js';
 import { moveBox } from '../_vendor/gpphys.js';
 import { TouchController, isTouchDevice } from '../_vendor/gptouch.js';
+import * as BC from '../arcade/beauty-cat.js';
 const S = { title: 'CAT DASH', sub: 'Run, jump, reach the flag', hook: "Don't fall. Don't blink.", hero: 'cat', heroColor: '#ff9a3c', bg: '#7fd4ff', ground: '#6b4a2e', grass: '#6bbf59', spike: '#e63946', style: 'toon', /*SPEC*/ ...{"hook":"Don't fall. Don't blink."} /*END*/ };
 const W = S.world ? WORLDS[S.world] : null; /* optional world skin (docs/WORLDS.md): drawing + bg only */
 const g = createGame({ id: S.title.toLowerCase().replace(/\W+/g, '-'), title: S.title, sub: S.sub, hook: S.hook, bg: W ? W.bg : S.bg, style: S.style });
@@ -43,18 +44,19 @@ function update(dt) {
 }
 function draw(c) {
   if (W) drawBackdrop(W, c, 540, 960, cam, g.t);
-  else for (const cl of clouds) { const x = (cl.x - cam * .3 + 3000) % 1400 - 200; c.fillStyle = 'rgba(255,255,255,.8)'; c.beginPath(); c.arc(x, cl.y, 34 * cl.s, 0, 7); c.arc(x + 36, cl.y - 12, 42 * cl.s, 0, 7); c.arc(x + 76, cl.y, 32 * cl.s, 0, 7); c.fill(); }
+  else BC.drawSkyBackdrop(c, 540, 960, g.t + cam * 0.008, { skyTop: '#0284C7', skyMid: '#7DD3FC', skyBot: '#E0F2FE', hillFar: '#1E3A8A', hillNear: '#15803D', horizonY: 0.72, clouds: 5 });
   c.save(); c.translate(-cam, OY);
   for (let y = 0; y < ROWS; y++) for (let x = Math.floor(cam / T); x < Math.floor((cam + 540) / T) + 2; x++) { const t = map[y]?.[x], px = x * T, py = y * T;
     if (W && t === '#') drawWorld(y >= 10 ? W.ground : W.platform, c, px + T / 2, py + T / 2, T, { t: g.t });
     else if (W && t === '^') drawWorld(W.hazard, c, px + T / 2, py + T / 2, T, { t: g.t });
     else if (W && t === 'o') drawWorld(W.pickup, c, px + T / 2, py + T / 2, 38, { t: g.t + x });
-    else if (t === '#') { c.fillStyle = S.ground; c.fillRect(px, py, T, T); if (!solid(x, y - 1)) { c.fillStyle = S.grass; c.fillRect(px, py, T, 12); } c.strokeStyle = 'rgba(0,0,0,.35)'; c.lineWidth = 2; c.strokeRect(px + 1, py + 1, T - 2, T - 2); }
-    else if (t === '^') { c.fillStyle = S.spike; for (let i = 0; i < 2; i++) { c.beginPath(); c.moveTo(px + i * 24, py + T); c.lineTo(px + i * 24 + 12, py + 8); c.lineTo(px + i * 24 + 24, py + T); c.fill(); c.strokeStyle = '#000'; c.lineWidth = 2; c.stroke(); } }
-    else if (t === 'o') coinS(c, px + T / 2, py + T / 2, 12, g.t + x);
+    else if (t === '#') { BC.drawLitBlock(c, px, py, T, T, S.ground, { radius: 4, border: '#2d1c0c', lw: 2, gloss: false, shadowY: 0 }); if (!solid(x, y - 1)) { BC.drawLitBlock(c, px - 1, py, T + 2, 13, S.grass, { radius: 4, border: '#143d16', lw: 2, shadowY: 0 }); } }
+    else if (t === '^') { for (let i = 0; i < 2; i++) { c.fillStyle = S.spike; c.beginPath(); c.moveTo(px + i * 24, py + T); c.lineTo(px + i * 24 + 12, py + 7); c.lineTo(px + i * 24 + 24, py + T); c.fill(); c.fillStyle = 'rgba(255,255,255,0.28)'; c.beginPath(); c.moveTo(px + i * 24 + 2, py + T); c.lineTo(px + i * 24 + 12, py + 7); c.lineTo(px + i * 24 + 12, py + T); c.fill(); c.strokeStyle = '#0f172a'; c.lineWidth = 2; c.stroke(); } }
+    else if (t === 'o') { BC.drawGlowRing(c, px + T / 2, py + T / 2, 15, '#ffd34d', g.t + x, 1.5); coinS(c, px + T / 2, py + T / 2, 12, g.t + x); }
     else if (t === 'F') { c.fillStyle = '#ddd'; c.fillRect(px + 20, py - 90, 6, 138); c.fillStyle = '#e63946'; c.beginPath(); c.moveTo(px + 26, py - 90); c.lineTo(px + 76, py - 70 + Math.sin(g.t * 6) * 4); c.lineTo(px + 26, py - 50); c.fill(); } }
+  if (!p.air) BC.drawContactShadow(c, p.x + 15, p.y + 44, 22, 6, 0.34);
   drawChar(heroKind(S.hero), c, p.x + 15, p.y + 46, 62, { color: heroColor(S.heroColor), dir: p.dir, t: p.t, anim: p.air ? 'idle' : (Math.abs(p.vx) > 1 ? 'walk' : 'idle'), hurt: g.mode === 'over' });
-  c.restore(); g.text(`COINS ${coins}`, 24, 70, { size: 38, color: '#ffd34d' }); g.text(`${Math.round(p.x / T)}/${COLS - 2}`, 516, 70, { size: 38, align: 'right' });
+  c.restore(); if (!W) BC.drawVignette(c, 540, 960, 0.16); g.text(`COINS ${coins}`, 24, 70, { size: 38, color: '#ffd34d' }); g.text(`${Math.round(p.x / T)}/${COLS - 2}`, 516, 70, { size: 38, align: 'right' });
 }
 g.run(update, draw);
 </script></body></html>
