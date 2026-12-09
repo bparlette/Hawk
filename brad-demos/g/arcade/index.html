@@ -1,21 +1,21 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>Cat Arcade — 31 Tiny Cat Games</title>
-<meta name="description" content="31 tiny cat games in one arcade — pick a hero, tap a game to start, then it rotates through the rest. Finish a loop to unlock a new hero.">
+<title>Cat Arcade — 34 Tiny Cat Games</title>
+<meta name="description" content="34 tiny cat games in one arcade — pick a hero, tap a game to start, then it rotates through the rest. Finish a loop to unlock a new hero.">
 <meta name="theme-color" content="#05070d">
 <link rel="icon" type="image/png" href="assets/logo.png">
 <link rel="apple-touch-icon" href="assets/logo.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Cat Arcade — 31 Tiny Cat Games">
-<meta property="og:description" content="31 tiny cat games in one arcade — pick a hero, tap a game to start, then it rotates through the rest.">
+<meta property="og:title" content="Cat Arcade — 34 Tiny Cat Games">
+<meta property="og:description" content="34 tiny cat games in one arcade — pick a hero, tap a game to start, then it rotates through the rest.">
 <meta property="og:url" content="https://bparlette.github.io/Hawk/brad-demos/g/arcade/">
 <meta property="og:image" content="https://bparlette.github.io/Hawk/brad-demos/g/arcade/assets/og-card.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Cat Arcade — 31 tiny cat games in one arcade">
+<meta property="og:image:alt" content="Cat Arcade — 34 tiny cat games in one arcade">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Cat Arcade — 31 Tiny Cat Games">
-<meta name="twitter:description" content="31 tiny cat games in one arcade — pick a hero, tap a game to start, then it rotates through the rest.">
+<meta name="twitter:title" content="Cat Arcade — 34 Tiny Cat Games">
+<meta name="twitter:description" content="34 tiny cat games in one arcade — pick a hero, tap a game to start, then it rotates through the rest.">
 <meta name="twitter:image" content="https://bparlette.github.io/Hawk/brad-demos/g/arcade/assets/og-card.jpg">
 <style>
 :root{--a:#ffd34d;--sb:env(safe-area-inset-bottom);--st:env(safe-area-inset-top)}
@@ -23,7 +23,7 @@ html,body{margin:0;height:100%;background:#05070d;overflow:hidden;user-select:no
 button{font:inherit;color:inherit;cursor:pointer}
 iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#000}
 iframe.off{display:none}
-/* ---- thin player bar: one row — back to grid · name + n/31 · next ---- */
+/* ---- thin player bar: one row — back to grid · name + n/34 · next ---- */
 #bar{position:fixed;left:0;right:0;top:0;z-index:1100;display:none;align-items:center;gap:8px;padding:max(5px,var(--st)) 8px 5px;background:rgba(5,7,13,.88);font-size:15px;text-shadow:0 2px 0 #000}
 body.playing #bar{display:flex}
 #bar #name{flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.4px}
@@ -98,7 +98,7 @@ td,th{padding:6px 8px;border-bottom:1px solid #fff2;text-align:left}th{color:var
   <div class="masthead">
     <img class="badge" src="assets/logo.png" alt="Cat Arcade logo">
     <h1>CAT ARCADE</h1>
-    <span class="tagline">31 tiny games &middot; tap one to start, it rotates through the rest</span>
+    <span class="tagline">34 tiny games &middot; tap one to start, it rotates through the rest</span>
     <button id="muteg" aria-label="Toggle sound">&#128266; SOUND ON</button>
   </div>
   <div class="striphead"><span class="lab">YOUR HERO</span><span id="heroname"></span><button id="heroes">ALL HEROES</button></div>
@@ -109,7 +109,7 @@ td,th{padding:6px 8px;border-bottom:1px solid #fff2;text-align:left}th{color:var
     <button id="scores">SCORES</button>
   </div>
   <div class="grid" id="tiles"></div>
-  <p class="foot">Finish all 31 in one loop to unlock a new hero.</p>
+  <p class="foot">Finish all 34 in one loop to unlock a new hero.</p>
 </div>
 
 <div class="scr" id="hsel">
@@ -146,7 +146,7 @@ td,th{padding:6px 8px;border-bottom:1px solid #fff2;text-align:left}th{color:var
 <script type="module">
 import { CHAR, drawChar } from '../_vendor/gpsprites.js';
 import { initArcadeAudio } from './audio.js';
-const CFG = {"id":"arcade","games":["one-tap-reflex","precision-platformer","bullet-heaven","obby-gauntlet","rail-runner","grid-chaser","arena-brawler","scrolling-shmup","run-and-gun","mini-metroidvania","footsies-duel","kart-racer","slice-swipe","stack-timing","ragdoll-launch","daily-deduction","cozy-farm","ballistic-bouncer","falling-blocks","merge-sandbox","mini-zelda","turn-based-3v3","micro-tower-defense","card-roguelite","idle-tycoon","hide-and-seek","trajectory-artillery","plinko-drop","sort-puzzle","rope-cut","black-hole"],"fullGames":31,"demoGames":["one-tap-reflex","rail-runner","bullet-heaven","kart-racer","run-and-gun"],"names":{"one-tap-reflex":"FLAP CAT","daily-deduction":"WORD CAT","precision-platformer":"CAT DASH","cozy-farm":"COZY CAT FARM","bullet-heaven":"ZOMBIE SURVIVORS","obby-gauntlet":"CAT OBBY","rail-runner":"SUBWAY CAT","ballistic-bouncer":"CAT PEGGLE","grid-chaser":"PAC CAT","falling-blocks":"BLOCK CATS","merge-sandbox":"MERGE PETS","arena-brawler":"ZOMBIE BRAWL","scrolling-shmup":"CAT FIGHTER","run-and-gun":"CONTRA CAT","mini-metroidvania":"CAT CAVE","footsies-duel":"CAT DUEL","mini-zelda":"CAT DUNGEON","turn-based-3v3":"PET BATTLE","micro-tower-defense":"CAT DEFENSE","kart-racer":"CAT KART","card-roguelite":"CARD CATS","idle-tycoon":"CAT FACTORY","hide-and-seek":"PROP CAT","trajectory-artillery":"CAT ARTILLERY","slice-swipe":"CAT NINJA","stack-timing":"CAT STACK","plinko-drop":"CAT PLINKO","ragdoll-launch":"CAT CANNON","sort-puzzle":"CAT SORT","rope-cut":"CAT ROPE","black-hole":"HOLE EATER","hole-eater":"HOLE EATER","crowd-runner":"CROWD RUNNER","glass-drop":"GLASS DROP","demolition":"VOXEL DEMOLITION"},"base":"../","demo":false,"buyUrl":"","world":"","heroes":[{"id":"cat","name":"Biscuit","kind":"cat","color":"#ff9a3c","tier":"free","blurb":"The classic. Lands on its feet, mostly."},{"id":"capyyuzu","name":"Yuzu Capy","kind":"capyyuzu","color":"#b9824f","tier":"free","blurb":"Calm under pressure. Wears a yuzu."},{"id":"noob","name":"Noob","kind":"noob","color":"#ffd23c","tier":"free","blurb":"Everyone starts somewhere. Blocky and brave."},{"id":"spud","name":"Spud","kind":"spud","color":"#b98a5c","tier":"free","blurb":"One very determined potato."},{"id":"duckknife","name":"Quack Knife","kind":"duckknife","color":"#ffd23c","tier":"free","blurb":"A duck with a tiny blade and big plans."},{"id":"mushfrog","name":"Mushfrog","kind":"mushfrog","color":"#4cc36b","tier":"locked","blurb":"Frog with a mushroom hat. Bouncy."},{"id":"raccoon","name":"Bandit","kind":"raccoon","color":"#8e96a3","tier":"locked","blurb":"Steals the spotlight and the snacks."},{"id":"melon","name":"Melon","kind":"melon","color":"#3fae4f","tier":"locked","blurb":"Juicy, round, hard to put down."},{"id":"slime","name":"Goo","kind":"slime","color":"#4fdc7a","tier":"locked","blurb":"Squishes through anything."},{"id":"axolotl","name":"Axo","kind":"axolotl","color":"#ffb3c7","tier":"locked","blurb":"Smiles through every level."},{"id":"doge","name":"Doge","kind":"doge","color":"#e8b062","tier":"locked","blurb":"Much speed. Very wow."},{"id":"ragdoll","name":"Ragdoll","kind":"ragdoll","color":"#f7efe4","tier":"locked","blurb":"Floppy but unstoppable."},{"id":"reaper","name":"Reaper","kind":"reaper","color":"#7a5cff","tier":"locked","blurb":"Cool hood, collects high scores."},{"id":"banana","name":"Nana","kind":"banana","color":"#ffe14d","tier":"locked","blurb":"Slips past every obstacle."},{"id":"hacker","name":"Hacker","kind":"hacker","color":"#37ff8b","tier":"locked","blurb":"Bends the rules of the arcade."},{"id":"jester","name":"Jester","kind":"jester","color":"#f4e6d0","tier":"locked","blurb":"Chaos in checkerboard."},{"id":"vampire","name":"Count","kind":"vampire","color":"#e9e6f0","tier":"locked","blurb":"Never skips a night shift."},{"id":"joker","name":"Wildcard","kind":"joker","color":"#fbf7ee","tier":"locked","blurb":"Wild grin, wilder moves."},{"id":"phantom","name":"Phantom","kind":"phantom","color":"#6c6cff","tier":"locked","blurb":"Appears when you least expect."},{"id":"scrapper","name":"Scrapper","kind":"scrapper","color":"#ff7a1a","tier":"locked","blurb":"Built from spare parts and spite."}],"cast":""};
+const CFG = {"id":"arcade","games":["one-tap-reflex","precision-platformer","bullet-heaven","obby-gauntlet","rail-runner","grid-chaser","arena-brawler","scrolling-shmup","run-and-gun","mini-metroidvania","footsies-duel","kart-racer","slice-swipe","stack-timing","ragdoll-launch","daily-deduction","cozy-farm","ballistic-bouncer","falling-blocks","merge-sandbox","mini-zelda","turn-based-3v3","micro-tower-defense","card-roguelite","idle-tycoon","hide-and-seek","trajectory-artillery","plinko-drop","sort-puzzle","rope-cut","black-hole","glass-stairs","voxel-demolition","crowd-runner"],"fullGames":34,"demoGames":["one-tap-reflex","rail-runner","bullet-heaven","kart-racer","run-and-gun"],"names":{"one-tap-reflex":"FLAP CAT","daily-deduction":"WORD CAT","precision-platformer":"CAT DASH","cozy-farm":"COZY CAT FARM","bullet-heaven":"ZOMBIE SURVIVORS","obby-gauntlet":"CAT OBBY","rail-runner":"SUBWAY CAT","ballistic-bouncer":"CAT PEGGLE","grid-chaser":"PAC CAT","falling-blocks":"BLOCK CATS","merge-sandbox":"MERGE PETS","arena-brawler":"ZOMBIE BRAWL","scrolling-shmup":"CAT FIGHTER","run-and-gun":"CONTRA CAT","mini-metroidvania":"CAT CAVE","footsies-duel":"CAT DUEL","mini-zelda":"CAT DUNGEON","turn-based-3v3":"PET BATTLE","micro-tower-defense":"CAT DEFENSE","kart-racer":"CAT KART","card-roguelite":"CARD CATS","idle-tycoon":"CAT FACTORY","hide-and-seek":"PROP CAT","trajectory-artillery":"CAT ARTILLERY","slice-swipe":"CAT NINJA","stack-timing":"CAT STACK","plinko-drop":"CAT PLINKO","ragdoll-launch":"CAT CANNON","sort-puzzle":"CAT SORT","rope-cut":"CAT ROPE","black-hole":"HOLE EATER","hole-eater":"HOLE EATER","crowd-runner":"CROWD RUNNER","glass-drop":"GLASS DROP","glass-stairs":"GLASS DROP","demolition":"VOXEL DEMOLITION","voxel-demolition":"VOXEL DEMOLITION"},"base":"../","demo":false,"buyUrl":"","world":"","heroes":[{"id":"cat","name":"Biscuit","kind":"cat","color":"#ff9a3c","tier":"free","blurb":"The classic. Lands on its feet, mostly."},{"id":"capyyuzu","name":"Yuzu Capy","kind":"capyyuzu","color":"#b9824f","tier":"free","blurb":"Calm under pressure. Wears a yuzu."},{"id":"noob","name":"Noob","kind":"noob","color":"#ffd23c","tier":"free","blurb":"Everyone starts somewhere. Blocky and brave."},{"id":"spud","name":"Spud","kind":"spud","color":"#b98a5c","tier":"free","blurb":"One very determined potato."},{"id":"duckknife","name":"Quack Knife","kind":"duckknife","color":"#ffd23c","tier":"free","blurb":"A duck with a tiny blade and big plans."},{"id":"mushfrog","name":"Mushfrog","kind":"mushfrog","color":"#4cc36b","tier":"locked","blurb":"Frog with a mushroom hat. Bouncy."},{"id":"raccoon","name":"Bandit","kind":"raccoon","color":"#8e96a3","tier":"locked","blurb":"Steals the spotlight and the snacks."},{"id":"melon","name":"Melon","kind":"melon","color":"#3fae4f","tier":"locked","blurb":"Juicy, round, hard to put down."},{"id":"slime","name":"Goo","kind":"slime","color":"#4fdc7a","tier":"locked","blurb":"Squishes through anything."},{"id":"axolotl","name":"Axo","kind":"axolotl","color":"#ffb3c7","tier":"locked","blurb":"Smiles through every level."},{"id":"doge","name":"Doge","kind":"doge","color":"#e8b062","tier":"locked","blurb":"Much speed. Very wow."},{"id":"ragdoll","name":"Ragdoll","kind":"ragdoll","color":"#f7efe4","tier":"locked","blurb":"Floppy but unstoppable."},{"id":"reaper","name":"Reaper","kind":"reaper","color":"#7a5cff","tier":"locked","blurb":"Cool hood, collects high scores."},{"id":"banana","name":"Nana","kind":"banana","color":"#ffe14d","tier":"locked","blurb":"Slips past every obstacle."},{"id":"hacker","name":"Hacker","kind":"hacker","color":"#37ff8b","tier":"locked","blurb":"Bends the rules of the arcade."},{"id":"jester","name":"Jester","kind":"jester","color":"#f4e6d0","tier":"locked","blurb":"Chaos in checkerboard."},{"id":"vampire","name":"Count","kind":"vampire","color":"#e9e6f0","tier":"locked","blurb":"Never skips a night shift."},{"id":"joker","name":"Wildcard","kind":"joker","color":"#fbf7ee","tier":"locked","blurb":"Wild grin, wilder moves."},{"id":"phantom","name":"Phantom","kind":"phantom","color":"#6c6cff","tier":"locked","blurb":"Appears when you least expect."},{"id":"scrapper","name":"Scrapper","kind":"scrapper","color":"#ff7a1a","tier":"locked","blurb":"Built from spare parts and spite."}],"cast":""};
 const $ = id => document.getElementById(id);
 const Q = new URLSearchParams(location.search);
 const KEY = CFG.cast ? 'gp-hub-' + CFG.cast : 'gp-hub', HEROES = CFG.heroes, byId = Object.fromEntries(HEROES.map(h => [h.id, h]));
@@ -344,7 +344,7 @@ function start(demo) {
   AU.unlock();
   go('game'); show(0);
 }
-/** Tile tap: start at this game, then rotate through the rest in roster order, wrapping to 1 after 31. */
+/** Tile tap: start at this game, then rotate through the rest in roster order, wrapping to 1 after 34. */
 function startAt(i) {
   again = false; demoMode = false; games = [...CFG.games.slice(i), ...CFG.games.slice(0, i)]; N = games.length; loop = 0; results = []; idx = -1;
   AU.unlock();
