@@ -1,52 +1,90 @@
-// gpaudio: layered synth sfx (2-3 oscillators per sound) with pitch control, so combos/streaks can climb in pitch. Every call is logged to
-// window.__events as {t,type,pitch}; `gamepress drive` rebuilds the audio offline from that log (presets/sfx.json, pitch via asetrate).
+// gpaudio: shared soft-palette synth sfx for every gp2d game. Cherie's arcade audio law (Dec 8, 2026): one
+// relaxing sound family everywhere — soft sine/triangle pops, wooden taps, glass chimes, all notes drawn from
+// the C-major / A-minor pentatonic scale (C D E G A), low volume, no harsh transients, no voices, no per-game
+// music (the hub page owns one continuous ambient bed). Each game gets a tonal centre from the same scale,
+// hashed from its folder id, so games sound like siblings, never strangers. Every call is logged to
+// window.__events as {t,type,pitch}; `gamepress drive` rebuilds the audio offline from that log.
 import { castSfx } from './gpcast.js';
 export const events = (window.__events = window.__events || []);
-let ac, muted = false;
-export const setMuted = m => { muted = m; };
-/** layer = [wave, f0, f1, dur, vol, delay]; wave 'noise' = filtered noise burst */
+
+// ------------------------------------------------------------ shared mute (one pref for the whole origin:
+// the hub writes it, every game reads it; the hub also posts {gp:'mute'} for live toggles)
+const MUTE_KEY = 'gp-muted';
+let muted = false;
+try { muted = localStorage.getItem(MUTE_KEY) === '1'; } catch {}
+export const isMuted = () => muted;
+export const setMuted = m => { muted = !!m; try { localStorage.setItem(MUTE_KEY, muted ? '1' : '0'); } catch {} };
+try { addEventListener('message', e => { if (e.data && e.data.gp === 'mute') setMuted(!!e.data.muted); }); } catch {}
+
+// ------------------------------------------------------------ per-game root note (pentatonic family)
+// The game folder id (…/g/<id>/index.html) hashes to one of the five scale degrees; melodic presets are
+// transposed by that ratio so each game sits on its own note of the same scale. Bass/texture layers stay put.
+const PENTA = [0, 2, 4, 7, 9]; // semitone offsets of C D E G A above C
+const gameId = (() => { try { const s = location.pathname.split('/').filter(Boolean); const last = s[s.length - 1]; return (last && !/\.html?$/i.test(last)) ? last : (s[s.length - 2] || ''); } catch { return ''; } })();
+let _hash = 0; for (const ch of gameId) _hash = (_hash * 31 + ch.charCodeAt(0)) >>> 0;
+let rootRatio = 2 ** (PENTA[_hash % 5] / 12);
+export const setSfxRoot = deg => { rootRatio = 2 ** (PENTA[((deg % 5) + 5) % 5] / 12); };
+export const sfxRoot = () => rootRatio;
+// Snap an arbitrary frequency to the nearest pentatonic note (keeps playTone/startBgm in the family too).
+const snapPenta = f => { if (!(f > 0)) return f; const st = 12 * Math.log2(f / 261.63); const oct = Math.floor(st / 12); const deg = st - oct * 12; let best = PENTA[0], bd = 1e9; for (const p of [...PENTA, 12]) { const d = Math.abs(deg - p); if (d < bd) { bd = d; best = p; } } return 261.63 * 2 ** ((oct * 12 + best) / 12); };
+
+/** layer = [wave, f0, f1, dur, vol, delay]; wave 'noise' = filtered noise burst.
+ *  All presets re-voiced soft: sine/triangle only (noise kept only as a whisper of texture, lowpassed and
+ *  quiet), frequencies on the pentatonic scale, gentle attack so nothing clicks or bites. */
 const L = {
-  jump: [['sine', 300, 760, .14, .5], ['triangle', 600, 1500, .1, .22]],
-  coin: [['sine', 988, 988, .07, .45], ['sine', 1319, 1319, .22, .45, .07], ['triangle', 2637, 2637, .12, .12, .07]],
-  hit: [['square', 220, 60, .12, .35], ['sawtooth', 130, 40, .2, .3], ['noise', 1800, 400, .09, .35]],
-  boom: [['sawtooth', 90, 28, .5, .5], ['square', 60, 20, .45, .3], ['noise', 900, 120, .45, .5]],
-  shoot: [['square', 880, 220, .09, .22], ['sawtooth', 440, 110, .08, .18]],
-  laser: [['sawtooth', 1400, 300, .16, .2], ['sine', 2100, 500, .1, .15]],
-  pop: [['sine', 500, 900, .06, .4], ['triangle', 1000, 1800, .05, .2]],
-  ding: [['sine', 1320, 1320, .35, .35], ['sine', 1980, 1980, .25, .15]],
-  click: [['square', 1200, 900, .03, .25], ['sine', 600, 500, .05, .25]],
-  merge: [['sine', 400, 900, .16, .4], ['triangle', 800, 1800, .14, .25], ['sine', 1200, 1200, .2, .15, .08]],
-  powerup: [['square', 523, 523, .07, .25], ['square', 659, 659, .07, .25, .07], ['square', 784, 784, .07, .25, .14], ['sine', 1046, 1046, .25, .3, .21]],
-  thud: [['sine', 140, 45, .18, .6], ['noise', 500, 100, .1, .3]],
-  step: [['triangle', 220, 160, .05, .18], ['noise', 700, 300, .04, .12]],
-  whoosh: [['noise', 300, 2200, .25, .3], ['triangle', 320, 90, .2, .15]],
-  meow: [['sawtooth', 900, 420, .3, .2], ['sine', 1300, 600, .25, .15]],
-  bark: [['sawtooth', 300, 150, .12, .3], ['noise', 1200, 300, .08, .3]],
-  groan: [['sawtooth', 120, 60, .5, .22], ['sine', 90, 55, .5, .25]],
-  win: [['triangle', 523, 523, .15, .35], ['triangle', 659, 659, .15, .35, .13], ['triangle', 784, 784, .3, .35, .26], ['sine', 1568, 1568, .4, .15, .26]],
-  lose: [['sawtooth', 400, 100, .6, .3], ['square', 300, 70, .6, .2], ['sine', 200, 50, .7, .25]],
-  tick: [['square', 1800, 1800, .03, .15]],
-  squelch: [['noise', 1200, 200, .14, .45], ['sine', 420, 60, .12, .4]],
-  clack: [['triangle', 1400, 1400, .03, .6], ['noise', 2200, 800, .02, .3]],
-  bubble: [['sine', 380, 1100, .08, .5], ['sine', 2200, 2200, .04, .2, .05]],
-  chime: [['sine', 1046, 1046, .4, .3], ['sine', 1318, 1318, .35, .25, .04], ['sine', 1568, 1568, .5, .25, .08]],
-  glassCrack: [['noise', 3200, 1400, .12, .5], ['square', 800, 200, .06, .3]],
-  nearMiss: [['sine', 120, 80, .18, .5], ['noise', 600, 200, .15, .25]],
-  fever: [['square', 440, 880, .1, .3], ['sine', 880, 1760, .15, .35, .08], ['sawtooth', 220, 440, .2, .25, .15]],
+  jump: [['sine', 392, 659, .13, .16], ['triangle', 784, 1047, .09, .07]],
+  coin: [['sine', 1319, 1319, .07, .15], ['sine', 1760, 1760, .2, .15, .06], ['triangle', 2093, 2093, .1, .05, .06]],
+  hit: [['sine', 220, 110, .1, .2], ['triangle', 330, 165, .08, .09]],
+  boom: [['sine', 98, 49, .38, .26], ['sine', 147, 73, .3, .13], ['noise', 420, 110, .26, .05]],
+  shoot: [['triangle', 880, 587, .07, .09], ['sine', 1319, 880, .05, .05]],
+  laser: [['sine', 1568, 784, .12, .09], ['sine', 2093, 1047, .08, .045]],
+  pop: [['sine', 523, 784, .055, .17], ['triangle', 1047, 1568, .045, .07]],
+  ding: [['sine', 1319, 1319, .32, .13], ['sine', 1568, 1568, .22, .05]],
+  click: [['triangle', 1047, 1047, .028, .13], ['sine', 587, 587, .04, .07], ['noise', 2000, 2000, .014, .035]],
+  merge: [['sine', 523, 784, .15, .15], ['triangle', 1047, 1047, .13, .09, .05], ['sine', 1319, 1319, .18, .07, .1]],
+  powerup: [['sine', 523, 523, .09, .13], ['sine', 659, 659, .09, .13, .06], ['sine', 784, 784, .09, .13, .12], ['sine', 1047, 1047, .26, .14, .18]],
+  thud: [['sine', 131, 65, .17, .28], ['noise', 320, 95, .09, .045]],
+  step: [['triangle', 262, 196, .045, .06], ['noise', 520, 520, .03, .025]],
+  whoosh: [['noise', 480, 1560, .24, .07], ['triangle', 262, 131, .19, .04]],
+  meow: [['sine', 880, 587, .26, .07], ['sine', 1175, 784, .2, .04, .02]],
+  bark: [['triangle', 294, 196, .09, .11], ['noise', 900, 300, .06, .04]],
+  groan: [['sine', 147, 98, .42, .11], ['sine', 110, 73, .42, .09]],
+  win: [['triangle', 523, 523, .16, .15], ['triangle', 659, 659, .16, .15, .11], ['triangle', 784, 784, .16, .15, .22], ['triangle', 1047, 1047, .34, .16, .33], ['sine', 1568, 1568, .4, .05, .33]],
+  lose: [['sine', 440, 440, .22, .13], ['sine', 330, 330, .22, .13, .18], ['sine', 262, 262, .44, .13, .36]],
+  tick: [['sine', 1568, 1568, .022, .055]],
+  squelch: [['noise', 820, 210, .13, .07], ['sine', 330, 110, .11, .09]],
+  clack: [['triangle', 1319, 1319, .022, .15], ['noise', 2300, 2300, .014, .045]],
+  bubble: [['sine', 440, 880, .075, .13], ['sine', 1760, 1760, .035, .045, .04]],
+  chime: [['sine', 1047, 1047, .38, .11], ['sine', 1319, 1319, .32, .08, .04], ['sine', 1568, 1568, .46, .08, .08]],
+  glassCrack: [['noise', 2500, 1200, .08, .05], ['sine', 1568, 1175, .055, .05]],
+  nearMiss: [['sine', 196, 147, .16, .13], ['noise', 520, 210, .13, .035]],
+  fever: [['sine', 523, 523, .08, .11], ['sine', 587, 587, .08, .11, .06], ['sine', 659, 659, .08, .11, .12], ['sine', 784, 784, .2, .12, .18], ['triangle', 1568, 1568, .22, .05, .18]],
+  zoom: [['noise', 420, 2300, .3, .06], ['sine', 262, 523, .26, .05]],
+  snap: [['triangle', 1568, 1568, .02, .13], ['sine', 784, 659, .05, .09], ['noise', 1800, 1800, .018, .035]],
 };
+// Melodic presets are transposed to the game's root note; percussive/bass ones stay anchored.
+const MELODIC = new Set(['jump', 'coin', 'pop', 'ding', 'merge', 'powerup', 'win', 'lose', 'chime', 'bubble', 'fever', 'meow', 'snap']);
+const SFX_VOL = 0.6; // global softness: every layer plays at 60% of its authored level
+let ac, master;
+function ctx() {
+  ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+  if (!master) { master = ac.createGain(); master.gain.value = .9; master.connect(ac.destination); }
+  return ac;
+}
 let nbuf;
 export function sfx(type, { pitch = 1, vol = 1 } = {}) {
   castSfx(type);
   events.push({ t: +(performance.now() / 1000).toFixed(2), type, pitch: +pitch.toFixed(3) });
   if (muted) return;
   try {
-    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    ctx();
     if (!nbuf) { nbuf = ac.createBuffer(1, ac.sampleRate * .5, ac.sampleRate); const d = nbuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
-    const t0 = ac.currentTime;
+    const t0 = ac.currentTime, root = MELODIC.has(type) ? rootRatio : 1;
     for (const [w, f0, f1, dur, v, delay = 0] of L[type] || L.pop) {
-      const g = ac.createGain(); g.connect(ac.destination); const t = t0 + delay; g.gain.setValueAtTime(v * vol, t); g.gain.exponentialRampToValueAtTime(.001, t + dur + .02);
-      if (w === 'noise') { const s = ac.createBufferSource(), f = ac.createBiquadFilter(); s.buffer = nbuf; f.type = 'bandpass'; f.frequency.setValueAtTime(f0 * pitch, t); f.frequency.exponentialRampToValueAtTime(Math.max(40, f1 * pitch), t + dur); s.connect(f); f.connect(g); s.start(t); s.stop(t + dur + .05); }
-      else { const o = ac.createOscillator(); o.type = w; o.frequency.setValueAtTime(f0 * pitch, t); o.frequency.exponentialRampToValueAtTime(Math.max(20, f1 * pitch), t + dur); o.connect(g); o.start(t); o.stop(t + dur + .05); }
+      const g = ac.createGain(); g.connect(master); const t = t0 + delay, peak = Math.max(.0002, v * vol * SFX_VOL);
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + .008); g.gain.exponentialRampToValueAtTime(.001, t + dur + .02);
+      if (w === 'noise') { const s = ac.createBufferSource(), f = ac.createBiquadFilter(); s.buffer = nbuf; f.type = 'bandpass'; f.Q.value = .8; f.frequency.setValueAtTime(f0 * pitch, t); f.frequency.exponentialRampToValueAtTime(Math.max(40, f1 * pitch), t + dur); s.connect(f); f.connect(g); s.start(t); s.stop(t + dur + .05); }
+      else { const o = ac.createOscillator(); o.type = w; o.frequency.setValueAtTime(f0 * pitch * root, t); o.frequency.exponentialRampToValueAtTime(Math.max(20, f1 * pitch * root), t + dur); o.connect(g); o.start(t); o.stop(t + dur + .05); }
     }
   } catch {}
 }
@@ -54,7 +92,8 @@ export const comboPitch = n => 2 ** (Math.min(Math.max(n, 0), 12) / 12);
 
 export function resumeAudio() {
   try {
-    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch {}
+    ctx();
     if (ac.state === 'suspended') ac.resume();
   } catch {}
 }
@@ -67,12 +106,13 @@ export function playTone(freq, { type = 'sine', dur = 0.2, vol = 0.25, decay = t
     const osc = ac.createOscillator();
     const g = ac.createGain();
     osc.type = type;
-    osc.frequency.setValueAtTime(freq, t0);
-    g.gain.setValueAtTime(vol, t0);
+    osc.frequency.setValueAtTime(snapPenta(freq), t0);
+    g.gain.setValueAtTime(.0001, t0);
+    g.gain.exponentialRampToValueAtTime(Math.max(.0002, vol * .6), t0 + .01);
     if (decay) g.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
-    else g.gain.setValueAtTime(vol, t0 + dur);
+    else g.gain.setValueAtTime(vol * .6, t0 + dur);
     osc.connect(g);
-    g.connect(ac.destination);
+    g.connect(master);
     osc.start(t0);
     osc.stop(t0 + dur + 0.05);
   } catch {}
