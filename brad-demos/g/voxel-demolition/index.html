@@ -28,12 +28,15 @@ const marker = new THREE.Mesh(new THREE.RingGeometry(.4, .55, 24), new THREE.Mes
 const dust = instances(new THREE.SphereGeometry(.18, 6, 5), new THREE.MeshBasicMaterial({ color: 0xeadcc0, transparent: true, opacity: .6 }), 400); st.scene.add(dust.mesh); const puffs = [];
 
 let aimX = -2.2, aimY = 3.5, orbit = 0.5, orbitV = 0, shellP = null, cd = 0, shots = 0, killed = 0, queue = [], settled = 0, ammo = 12;
+let over = false, settleT = -1;
+function resetRun() { solid.clear(); vox.forEach((v, i) => { v.awake = false; v.landed = false; v.done = false; v.vx = 0; v.vy = 0; v.vz = 0; v.vrx = 0; v.vry = 0; v.rx = 0; v.ry = 0; v.rz = 0; v.px = (v.x - CX) * V; v.py = v.y * V + V / 2; v.pz = (v.z - CZ) * V; solid.set(key(v.x, v.y, v.z), i); mesh.set(i, v.px, v.py, v.pz, V * .98); }); mesh.done(); killed = 0; shots = 0; settled = 0; ammo = 12; queue = []; shellP = null; shell.visible = false; puffs.length = 0; over = false; settleT = -1; st.won = false; st.hud.banner('DEMOLISH!', 1); }
+st.shell({ id: 'demolition', title: 'VOXEL DEMOLITION', sub: 'Blast 85% of the castle away. 12 shells — make them count.', onReset: resetRun });
 function wakeVox(i, vx, vy, vz) { const v = vox[i]; if (v.awake) return; v.awake = true; v.vx = vx; v.vy = vy; v.vz = vz; v.vrx = rand(-5, 5); v.vry = rand(-5, 5); killed++; solid.delete(key(v.x, v.y, v.z)); const up = solid.get(key(v.x, v.y + 1, v.z)); if (up !== undefined) queue.push({ i: up, t: .05 + rand(0, .04) }); }
 function blast(x, y, z, R, power) {
   st.shake(10); sfx('boom'); sfx('meow', .5); fx.burst(30, { x, y, z, size: .7, life: 1.3, color: 0xe8dcc0, g: 1 }, 5); for (const c of cat) c.sc = 1; for (let k = 0; k < 14; k++) puffs.push({ x: x + rand(-1, 1), y: y + rand(-1, 1), z: z + rand(-1, 1), vx: rand(-2, 2), vy: rand(0, 3), vz: rand(-2, 2), l: 1 });
   for (let i = 0; i < count; i++) { const v = vox[i]; if (v.awake) continue; const dx = v.px - x, dy = v.py - y, dz = v.pz - z, d = Math.hypot(dx, dy, dz); if (d < R) { const f = power * (1 - d / R) + 2; wakeVox(i, dx / (d + .1) * f + rand(-1, 1), dy / (d + .1) * f + 3, dz / (d + .1) * f + rand(-1, 1)); } }
 }
-function fire() { if (cd > 0 || shellP || ammo <= 0) return; ammo--; shots++; cd = .5; sfx('whoosh');
+function fire() { if (over || cd > 0 || shellP || ammo <= 0) return; ammo--; shots++; cd = .5; sfx('whoosh');
   const cam = st.camera.position, tx = Math.sin(orbit) * 0, dir = new THREE.Vector3(Math.sin(orbit), 0, Math.cos(orbit));
   const right = new THREE.Vector3(Math.cos(orbit), 0, -Math.sin(orbit));
   const target = new THREE.Vector3().addScaledVector(right, aimX).add(new THREE.Vector3(0, aimY, 0)).addScaledVector(dir, 3.6);
@@ -57,7 +60,8 @@ function update(dt) {
   for (const p of puffs) { p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt; p.l -= dt; } for (let i = puffs.length - 1; i >= 0; i--) if (puffs[i].l <= 0) puffs.splice(i, 1);
   const pct = Math.round(100 * killed / count);
   st.hud.left(`DEMOLISHED<br><span style="color:#ffd34d;font-size:8vmin">${pct}%</span>`); st.hud.right(`SHELLS ${ammo}<br>${killed.toLocaleString()} voxels`);
-  st.hud.hint('Arrows aim · SPACE fire · A/D orbit'); if (pct >= 85 && !st.won) { st.won = true; st.hud.banner('CASTLE GONE', 3); sfx('win'); }
+  st.hud.hint('Arrows aim · SPACE fire · A/D orbit'); if (pct >= 85 && !over) { over = true; st.won = true; st.hud.banner('CASTLE GONE', 3); sfx('win'); st.end({ win: true, score: pct * 10 + ammo * 25, label: 'DEMOLISHED', progress: pct / 100 }); }
+  if (!over && ammo <= 0 && !shellP && queue.length === 0) { if (vox.some(v => v.awake && !v.landed)) settleT = -1; else { if (settleT < 0) settleT = 1.2; settleT -= dt; if (settleT <= 0) { over = true; st.end({ win: false, score: pct * 10, label: 'DEMOLISHED', progress: pct / 100 }); } } }
   window.__game = { pct, killed, voxels: count, shots, ammo };
 }
 function pre() {

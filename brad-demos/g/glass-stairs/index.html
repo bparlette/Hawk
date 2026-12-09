@@ -14,7 +14,7 @@ const panes = []; for (let r = 0; r < ROWS; r++) for (let c = 0; c < 2; c++) { c
 const frame = new THREE.Mesh(new THREE.BoxGeometry(.12, ROWS * GAP + 6, .12), new THREE.MeshStandardMaterial({ color: 0x8aa0c8 })); for (const x of [-2.6, 0, 2.6]) { const f = frame.clone(); f.position.set(x, -ROWS * GAP / 2 + 1.5, -1.3); st.scene.add(f); }
 const ball = hero(catGeo(), 0xff9a3c, .05); ball.scale.setScalar(1.3); st.scene.add(ball); let lives = 9;
 const shardI = instances(new THREE.BoxGeometry(.28, .06, .28), glass, 900); st.scene.add(shardI.mesh); const shards = [];
-let b, ballNo = 0, best = 0, camY = 3, falls = 0, idle = 0.8, slow = 1, dead = false, alive = false;
+let b, ballNo = 0, best = 0, camY = 3, falls = 0, idle = 0.8, slow = 1, dead = false, alive = false, over = false;
 const pane = (r, c) => panes[r * 2 + c];
 function drop() { ballNo++; panes.forEach(p => { p.broken = false; p.m.visible = true; }); for (let r = 0; r < ROWS; r++) { const w = Math.random() < .5 ? 0 : 1; pane(r, 0).weak = w === 0; pane(r, 1).weak = w === 1; }
   const c = Math.random() < .5 ? 0 : 1; b = { x: COLX[c], y: 4, vx: 0, vy: 0, col: c, row: -1, bounces: 0, tx: COLX[c], falls: 0, hue: (ballNo * .17) % 1 }; ball.material.color.setHex([0xff9a3c, 0x9aa0aa, 0xf4efe4, 0xd9a066, 0x3b3b44][ballNo % 5]); alive = true; dead = false; st.hud.banner('BALL ' + ballNo, 1); }
@@ -22,14 +22,14 @@ function crack(p) { p.broken = true; p.m.visible = false; sfx('crash'); st.shake
 function update(dt0) {
   fx.update(dt0); if (Math.random() < .5) fx.emit({ x: rand(-6, 6), y: -ROWS * GAP - 6, z: rand(-3, 3), vy: rand(3, 8), size: .25, life: 2, color: 0xff7a1a, g: -1 });
   slow += (1 - slow) * Math.min(1, dt0 * 2); const dt = dt0 * slow;
-  idle -= dt0; if ((st.keys[' '] || idle <= 0) && !alive) { drop(); idle = 1.4; }
+  idle -= dt0; if ((st.keys[' '] || idle <= 0) && !alive && !over) { drop(); idle = 1.4; }
   if (alive) {
     const py = b.y; b.vy -= 22 * dt; b.y += b.vy * dt; b.x += b.vx * dt; if (Math.abs(b.x - b.tx) < .06) { b.x = b.tx; b.vx = 0; }
     for (let r = 0; r < ROWS; r++) { const p = pane(r, b.col), top = p.y + .07 + BR; if (!p.broken && py >= top && b.y < top && b.vy < 0 && Math.abs(b.x - p.m.position.x) < PW / 2) {
-      if (p.weak) { crack(p); b.falls++; best = Math.max(best, r + 1); b.row = r; b.vy *= .85; if (b.falls >= 3) { alive = false; dead = true; sfx('meow'); st.shake(9); lives--; st.hud.banner(lives > 0 ? 'OUCH! ' + lives + ' LIVES' : 'GAME OVER', 1.4); idle = 1.4; if (lives <= 0) { lives = 9; ballNo = 0; best = 0; } } }
+      if (p.weak) { crack(p); b.falls++; best = Math.max(best, r + 1); b.row = r; b.vy *= .85; if (b.falls >= 3) { alive = false; dead = true; sfx('meow'); st.shake(9); lives--; st.hud.banner(lives > 0 ? 'OUCH! ' + lives + ' LIVES' : 'GAME OVER', 1.4); idle = 1.4; if (lives <= 0 && !over) { over = true; st.end({ win: false, score: best * 25, label: 'ROWS', progress: best / ROWS }); } } }
       else { b.falls = 0; b.row = r; best = Math.max(best, r + 1); b.y = top; b.vy = Math.abs(b.vy) * .45; b.bounces++; sfx('ding', .5); st.shake(1.5);
         if (b.bounces >= 2 && b.vy < 4.2) { b.bounces = 0; const nc = Math.random() < .5 ? 0 : 1; b.col = nc; b.tx = COLX[nc]; b.vx = (b.tx - b.x) / .6; b.vy = 7.2; } else if (b.bounces < 2) b.vy = Math.max(b.vy, 5); } } }
-    if (b.y < -ROWS * GAP - 2) { alive = false; st.hud.banner('CLEARED!', 2); sfx('win'); best = ROWS; idle = 2; }
+    if (b.y < -ROWS * GAP - 2 && !over) { over = true; alive = false; st.hud.banner('CLEARED!', 2); sfx('win'); best = ROWS; st.end({ win: true, score: 500 + lives * 50, label: 'ROWS', progress: 1 }); }
     if (b.y < -ROWS * GAP - 7) alive = false;
   }
   for (const s of shards) { s.vy -= 14 * dt; s.x += s.vx * dt; s.y += s.vy * dt; s.z += s.vz * dt; s.r += dt * 6; } while (shards.length > 900) shards.shift();
@@ -37,7 +37,9 @@ function update(dt0) {
   st.hud.left(`ROW<br><span style="color:#ffd34d;font-size:8vmin">${b && b.row >= 0 ? b.row + 1 : 0}</span>/${ROWS}`); st.hud.right(`LIVES ${lives}<br>BEST ${best}`); st.hud.hint('Which pane holds? SPACE or tap = drop');
   window.__game = { ball: ballNo, row: b ? b.row + 1 : 0, best, alive };
 }
-st.onPointerDown = () => { if (!alive) idle = 0; };
+st.onPointerDown = () => { if (!alive && !over) idle = 0; };
+function resetRun() { lives = 9; ballNo = 0; best = 0; alive = false; dead = false; over = false; idle = 0.8; slow = 1; shards.length = 0; panes.forEach(p => { p.broken = false; p.m.visible = true; }); }
+st.shell({ id: 'glass-drop', title: 'GLASS DROP', sub: 'Drop the cat through 20 rows of glass — one pane in each pair shatters. 9 lives.', onReset: resetRun });
 function pre() { if (b) { ball.position.set(b.x, b.y - BR, 0); ball.rotation.set(alive && b.vy < -4 ? st.t * 9 : 0, b.vx > .3 ? 1.2 : b.vx < -.3 ? -1.2 : 0.3, alive && b.vy < -4 ? st.t * 5 : 0); ball.visible = alive || b.y > -ROWS * GAP - 6; }
   shards.forEach((s, i) => shardI.set(i, s.x, s.y, s.z, 1, 1, 1, s.r, s.r * .6, 0)); shardI.mesh.count = shards.length; shardI.done();
   st.camera.position.set(0, camY + 4.5, st.dist * 1.15 + 3); st.camera.lookAt(0, camY - 1.5, 0); }
