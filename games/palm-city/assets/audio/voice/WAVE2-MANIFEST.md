@@ -1,14 +1,16 @@
 # Palm City — Voice Pack WAVE 2 Manifest (Jobs/Events + Destruction/Siege)
 
-**Status: PARTIAL — 68 of 79 lines generated, transcription-verified and landed.**
-The Dec 11, 2026 finish run (05:05 EST, after the midnight-Pacific quota reset)
-generated all 28 remaining hooks over six rounds (16 HTTP 429 misses leaked
-through); 17 passed faster-whisper transcription verification and landed
-below. Eleven failed verification and were deleted under the one-fail rule
-(no same-run regeneration) — they are the NOT GENERATED list below and await
-the next quota window. No other TTS engine was substituted and no audio was
-faked. To finish the rest: `python3 wave2_pipeline.py gen` then
-`python3 wave2_pipeline.py post` in this folder (idempotent — existing WAVs skip).
+**Status: PARTIAL — 70 of 79 lines generated, transcription-verified and landed.**
+The Dec 11, 2026 finish run (11:05 EST) generated 10 of the 11 remaining hooks
+over 30 rounds against a spent free-tier quota (HTTP 429, retry ~15h22m;
+successes leaked through); only VOX_EVT_VALET_JTURN never generated. Two of
+the 10 passed faster-whisper transcription verification and landed below.
+Eight failed verification and were deleted under the one-fail rule (no
+same-run regeneration) — with VOX_EVT_VALET_JTURN they are the NOT GENERATED
+list below and await the next quota window. No other TTS engine was
+substituted and no audio was faked. To finish the rest:
+`python3 wave2_pipeline.py gen` then `python3 wave2_pipeline.py post` in
+this folder (idempotent — existing WAVs skip).
 
 Generated with Gemini TTS (model `gemini-3.8-flash-tts`) via the Gemini API CLI
 wrapper, same pipeline as wave 1 (`wave2_pipeline.py` mirrors `generate.py` /
@@ -35,9 +37,9 @@ wrapper, same pipeline as wave 1 (`wave2_pipeline.py` mirrors `generate.py` /
 - All lines: silence-trimmed (both ends), loudness-normalized (EBU R128, −16 LUFS), 44.1 kHz mono — identical chain to wave 1.
 - **DISPATCH lines:** radio treatment on the main file (band-pass 800 Hz–3 kHz + compression); unfiltered copy kept as `<id>-clean.ogg` — same as wave 1's dsp files. (In wave 2 the treatment keys on the DISPATCH speaker, since filenames no longer carry the `dsp` prefix.)
 - Formats: `audio/<id>.ogg` (Vorbis q5) + `audio-m4a/<id>.m4a` (AAC 96k). Raw 24 kHz WAVs in `raw/`.
-- Verification: every output ffprobe-checked — duration > 0.3 s, correct codec, 44100 Hz, mono. 150/150 files pass (68 .ogg + 68 .m4a + 14 -clean .ogg).
+- Verification: every output ffprobe-checked — duration > 0.3 s, correct codec, 44100 Hz, mono. 154/154 files pass (70 .ogg + 70 .m4a + 14 -clean .ogg).
 
-## Generated lines (68/79)
+## Generated lines (70/79)
 
 | Hook | Speaker | Voice | Line | Duration | Files |
 |---|---|---|---|---|---|
@@ -110,8 +112,10 @@ wrapper, same pipeline as wave 1 (`wave2_pipeline.py` mirrors `generate.py` /
 | VOX_SWAT_FLANK_STAIRS | SWAT_LEAD | Rasalgethi | "Fire escape team moving up external flights." | 2.43 s | swat_flank_stairs.ogg (27 KB) + swat_flank_stairs.m4a |
 | VOX_SWAT_RETREAT | SWAT_LEAD | Rasalgethi | "Negative containment. Suspect slipped the roof hatch." | 2.73 s | swat_retreat.ogg (30 KB) + swat_retreat.m4a |
 | VOX_SWAT_SNIPER_PING | SWAT_LEAD | Rasalgethi | "Chopper overwatch tracking silhouette near roof hatch." | 2.32 s | swat_sniper_ping.ogg (28 KB) + swat_sniper_ping.m4a |
+| VOX_PALM_SNAP_DRY | BYSTANDER | Callirrhoe | "Honest question, did the palm cut me off?" | 2.23 s | palm_snap_dry.ogg (25 KB) + palm_snap_dry.m4a |
+| VOX_SIEGE_START | NIGHT_CLERK | Kore | "Check-in closes early when SWAT surrounds reception." | 3.00 s | siege_start.ogg (34 KB) + siege_start.m4a |
 
-## NOT GENERATED — verification failures awaiting next quota window (11/79)
+## NOT GENERATED — verification failures + 1 quota-blocked, awaiting next quota window (9/79)
 
 | Hook | Speaker | Voice (cast) | Line |
 |---|---|---|---|
@@ -121,11 +125,9 @@ wrapper, same pipeline as wave 1 (`wave2_pipeline.py` mirrors `generate.py` /
 | VOX_EVT_WRECK_CHAIN_5X | INSPECTOR | Pulcherrima | "Five-times property depreciation recorded inside one city block." |
 | VOX_EVT_VALET_JTURN | VALET_LEAD | Achird | "A hundred-eighty reverse bay lock. Astonishingly unnecessary." |
 | VOX_DEST_CAR_SMOKE | BYSTANDER | Callirrhoe | "Free oil diffuser on third avenue." |
-| VOX_PALM_SNAP_DRY | BYSTANDER | Callirrhoe | "Honest question, did the palm cut me off?" |
 | VOX_PALM_SNAP_CIVIC | INSPECTOR | Pulcherrima | "Arborist invoice exceeds the sedan's bluebook value." |
 | VOX_SWAT_LADDER_UP | SWAT_LEAD | Rasalgethi | "Raising extension ladder to floor two balcony." |
 | VOX_SWAT_FLASHBANG | SWAT_LEAD | Rasalgethi | "Breaching room two-oh-four. Eyes clear, masks down." |
-| VOX_SIEGE_START | NIGHT_CLERK | Kore | "Check-in closes early when SWAT surrounds reception." |
 
 All six mini-game addendum hooks (VOX_EVT_SPOT_BEAM/TIER2/WIN/BUSTED, VOX_HELI_STEAL/DOWN) generated, verified and landed Dec 11, 2026.
 
@@ -186,3 +188,24 @@ VOX_PALM_SNAP_DRY ("On his question" for "Honest question"),
 VOX_SIEGE_START ("Checking" for "Check-in"), VOX_SWAT_FLASHBANG
 ("204" for "two-oh-four"), VOX_SWAT_LADDER_UP ("2" for "two" — repeat
 failure). 68/79 landed; the 11 failures await the next quota window.
+
+## Finish run Dec 11, 2026 (11:05 EST start, bounded 3000 s)
+
+Free-tier quota was spent (429, retry ~15h53m at start = midnight-Pacific
+reset), but 10 of 11 remaining hooks leaked through over 30 rounds (~31 min;
+89 HTTP 429 misses); only VOX_EVT_VALET_JTURN never generated, so the run
+ended on quota/round cap with that one hook outstanding. All 10 new clips
+were transcription-verified with faster-whisper (small model, exact
+normalized word match): 2 passed and landed above (VOX_PALM_SNAP_DRY,
+VOX_SIEGE_START). Eight failed verification and were deleted under the
+one-fail rule (no same-run regeneration), most repeat failures:
+VOX_DEST_CAR_SMOKE (heard "3rd" for "third" — 3rd failure),
+VOX_EVT_WRECK_CHAIN_5X ("five times" for "Five-times" — repeat),
+VOX_EVT_WRECK_START ("45" for "Forty-five" — repeat),
+VOX_JOB_GETAWAY_CLEAR ("Safe house ... checked" for "Safehouse ... check"
+— 3rd failure), VOX_JOB_TOW_SLINGSHOT ("ordinance" for "ordnance" —
+repeat), VOX_PALM_SNAP_CIVIC ("Arborists in Voice ... Blue Book" for
+"Arborist invoice ... bluebook" — repeat), VOX_SWAT_FLASHBANG ("Reaching
+room 204" for "Breaching room two-oh-four" — repeat), VOX_SWAT_LADDER_UP
+("2" for "two" — 3rd failure). 70/79 landed; 9 remain (8 verification
+failures + VOX_EVT_VALET_JTURN), all awaiting the next quota window.
