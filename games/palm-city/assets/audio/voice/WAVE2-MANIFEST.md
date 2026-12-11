@@ -1,14 +1,13 @@
 # Palm City — Voice Pack WAVE 2 Manifest (Jobs/Events + Destruction/Siege)
 
-**Status: PARTIAL — 51 of 79 lines generated and landed.** The Gemini free-tier daily TTS quota
-was already largely spent (wave-1 mop-up earlier today); generation ran against
-HTTP 429 (`too_many_requests`, "retry in ~23h" = next midnight-Pacific reset) with
-sporadic successes leaking through shared fleet contention — the same pattern as
-wave 1. The Nov 17 finish run (03:13–04:14 EST, three round-robin passes) leaked
-24 more lines before the leak dried up (round 3: 1 of 39); the remaining hooks
-(31 original + 7 mini-game addendum = 38) are listed below as NOT GENERATED.
-No other TTS engine was substituted and no audio was faked. To finish the rest
-after the next quota reset: `python3 wave2_pipeline.py gen` then
+**Status: PARTIAL — 68 of 79 lines generated, transcription-verified and landed.**
+The Dec 11, 2026 finish run (05:05 EST, after the midnight-Pacific quota reset)
+generated all 28 remaining hooks over six rounds (16 HTTP 429 misses leaked
+through); 17 passed faster-whisper transcription verification and landed
+below. Eleven failed verification and were deleted under the one-fail rule
+(no same-run regeneration) — they are the NOT GENERATED list below and await
+the next quota window. No other TTS engine was substituted and no audio was
+faked. To finish the rest: `python3 wave2_pipeline.py gen` then
 `python3 wave2_pipeline.py post` in this folder (idempotent — existing WAVs skip).
 
 Generated with Gemini TTS (model `gemini-3.8-flash-tts`) via the Gemini API CLI
@@ -36,9 +35,9 @@ wrapper, same pipeline as wave 1 (`wave2_pipeline.py` mirrors `generate.py` /
 - All lines: silence-trimmed (both ends), loudness-normalized (EBU R128, −16 LUFS), 44.1 kHz mono — identical chain to wave 1.
 - **DISPATCH lines:** radio treatment on the main file (band-pass 800 Hz–3 kHz + compression); unfiltered copy kept as `<id>-clean.ogg` — same as wave 1's dsp files. (In wave 2 the treatment keys on the DISPATCH speaker, since filenames no longer carry the `dsp` prefix.)
 - Formats: `audio/<id>.ogg` (Vorbis q5) + `audio-m4a/<id>.m4a` (AAC 96k). Raw 24 kHz WAVs in `raw/`.
-- Verification: every output ffprobe-checked — duration > 0.3 s, correct codec, 44100 Hz, mono. 112/112 files pass (51 .ogg + 51 .m4a + 10 -clean .ogg).
+- Verification: every output ffprobe-checked — duration > 0.3 s, correct codec, 44100 Hz, mono. 150/150 files pass (68 .ogg + 68 .m4a + 14 -clean .ogg).
 
-## Generated lines (51/79)
+## Generated lines (68/79)
 
 | Hook | Speaker | Voice | Line | Duration | Files |
 |---|---|---|---|---|---|
@@ -94,7 +93,25 @@ wrapper, same pipeline as wave 1 (`wave2_pipeline.py` mirrors `generate.py` /
 | VOX_SWAT_DOOR_BREACH | SWAT_LEAD | Rasalgethi | "Lobby entry clear. Watch for cheap carpet." | 2.35 s | swat_door_breach.ogg (27 KB) + swat_door_breach.m4a |
 | VOX_SWAT_SHIELD_ADV | SWAT_LEAD | Rasalgethi | "Ballistic shield leading corridor push. Stay tight." | 2.42 s | swat_shield_adv.ogg (28 KB) + swat_shield_adv.m4a |
 
-## NOT GENERATED — quota / verification (28/79)
+| VOX_DEST_CAR_SMASH | INSPECTOR | Pulcherrima | "That sedan is legally structural compost now." | 2.95 s | dest_car_smash.ogg (36 KB) + dest_car_smash.m4a |
+| VOX_DEST_GLASS_SHOP | INSPECTOR | Pulcherrima | "Display bay opened without architectural clearance." | 3.09 s | dest_glass_shop.ogg (36 KB) + dest_glass_shop.m4a |
+| VOX_EVT_SPOT_BEAM | BYSTANDER | Callirrhoe | "You lost the light! Get back in the beam!" | 2.45 s | evt_spot_beam.ogg (26 KB) + evt_spot_beam.m4a |
+| VOX_EVT_SPOT_BUSTED | DISPATCH | Erinome | "Suspect in custody. Kill the spotlight — show's over." | 2.74 s | evt_spot_busted.ogg (30 KB) + evt_spot_busted.m4a + evt_spot_busted-clean.ogg (32 KB) |
+| VOX_EVT_SPOT_TIER2 | BYSTANDER | Callirrhoe | "The crowd's going wild — keep it sideways!" | 3.02 s | evt_spot_tier2.ogg (31 KB) + evt_spot_tier2.m4a |
+| VOX_EVT_SPOT_WIN | BYSTANDER | Callirrhoe | "Legend! Palm City just lost its mind!" | 3.51 s | evt_spot_win.ogg (36 KB) + evt_spot_win.m4a |
+| VOX_HELI_DOWN | DISPATCH | Erinome | "We just lost the air unit. Somebody is paying for that bird." | 3.70 s | heli_down.ogg (36 KB) + heli_down.m4a + heli_down-clean.ogg (43 KB) |
+| VOX_HELI_STEAL | DISPATCH | Erinome | "All units — the hospital bird is airborne, and that is not a medical flight." | 4.00 s | heli_steal.ogg (38 KB) + heli_steal.m4a + heli_steal-clean.ogg (42 KB) |
+| VOX_PALM_SNAP_JOGGER | BYSTANDER | Callirrhoe | "Hurdlers train for less than this commute." | 2.11 s | palm_snap_jogger.ogg (25 KB) + palm_snap_jogger.m4a |
+| VOX_PALM_SNAP_SHADE | BYSTANDER | Callirrhoe | "Well, there goes my afternoon reading spot." | 2.55 s | palm_snap_shade.ogg (26 KB) + palm_snap_shade.m4a |
+| VOX_SIEGE_FLOOR_CLEAR | NIGHT_CLERK | Kore | "Floor two vacated. Housekeeping appreciates your urgency." | 4.40 s | siege_floor_clear.ogg (44 KB) + siege_floor_clear.m4a |
+| VOX_SIEGE_ROOF_ESCAPE | DISPATCH | Erinome | "Suspect exited skyward. Roof hatch left open." | 3.20 s | siege_roof_escape.ogg (34 KB) + siege_roof_escape.m4a + siege_roof_escape-clean.ogg (35 KB) |
+| VOX_SIEGE_TRAP_AC | NIGHT_CLERK | Kore | "Window unit warranty definitely voids after vertical drop." | 4.00 s | siege_trap_ac.ogg (40 KB) + siege_trap_ac.m4a |
+| VOX_SIEGE_TRAP_TV | SWAT_LEAD | Rasalgethi | "Contact neutralized via zenith tube television set." | 3.41 s | siege_trap_tv.ogg (39 KB) + siege_trap_tv.m4a |
+| VOX_SWAT_FLANK_STAIRS | SWAT_LEAD | Rasalgethi | "Fire escape team moving up external flights." | 2.43 s | swat_flank_stairs.ogg (27 KB) + swat_flank_stairs.m4a |
+| VOX_SWAT_RETREAT | SWAT_LEAD | Rasalgethi | "Negative containment. Suspect slipped the roof hatch." | 2.73 s | swat_retreat.ogg (30 KB) + swat_retreat.m4a |
+| VOX_SWAT_SNIPER_PING | SWAT_LEAD | Rasalgethi | "Chopper overwatch tracking silhouette near roof hatch." | 2.32 s | swat_sniper_ping.ogg (28 KB) + swat_sniper_ping.m4a |
+
+## NOT GENERATED — verification failures awaiting next quota window (11/79)
 
 | Hook | Speaker | Voice (cast) | Line |
 |---|---|---|---|
@@ -103,39 +120,14 @@ wrapper, same pipeline as wave 1 (`wave2_pipeline.py` mirrors `generate.py` /
 | VOX_EVT_WRECK_START | INSPECTOR | Pulcherrima | "Urban renewal permit approved. Forty-five seconds, zero survivors." |
 | VOX_EVT_WRECK_CHAIN_5X | INSPECTOR | Pulcherrima | "Five-times property depreciation recorded inside one city block." |
 | VOX_EVT_VALET_JTURN | VALET_LEAD | Achird | "A hundred-eighty reverse bay lock. Astonishingly unnecessary." |
-| VOX_DEST_CAR_SMASH | INSPECTOR | Pulcherrima | "That sedan is legally structural compost now." |
 | VOX_DEST_CAR_SMOKE | BYSTANDER | Callirrhoe | "Free oil diffuser on third avenue." |
-| VOX_DEST_GLASS_SHOP | INSPECTOR | Pulcherrima | "Display bay opened without architectural clearance." |
 | VOX_PALM_SNAP_DRY | BYSTANDER | Callirrhoe | "Honest question, did the palm cut me off?" |
-| VOX_PALM_SNAP_JOGGER | BYSTANDER | Callirrhoe | "Hurdlers train for less than this commute." |
-| VOX_PALM_SNAP_SHADE | BYSTANDER | Callirrhoe | "Well, there goes my afternoon reading spot." |
 | VOX_PALM_SNAP_CIVIC | INSPECTOR | Pulcherrima | "Arborist invoice exceeds the sedan's bluebook value." |
 | VOX_SWAT_LADDER_UP | SWAT_LEAD | Rasalgethi | "Raising extension ladder to floor two balcony." |
-| VOX_SWAT_FLANK_STAIRS | SWAT_LEAD | Rasalgethi | "Fire escape team moving up external flights." |
 | VOX_SWAT_FLASHBANG | SWAT_LEAD | Rasalgethi | "Breaching room two-oh-four. Eyes clear, masks down." |
-| VOX_SWAT_SNIPER_PING | SWAT_LEAD | Rasalgethi | "Chopper overwatch tracking silhouette near roof hatch." |
-| VOX_SWAT_RETREAT | SWAT_LEAD | Rasalgethi | "Negative containment. Suspect slipped the roof hatch." |
 | VOX_SIEGE_START | NIGHT_CLERK | Kore | "Check-in closes early when SWAT surrounds reception." |
-| VOX_SIEGE_TRAP_TV | SWAT_LEAD | Rasalgethi | "Contact neutralized via zenith tube television set." |
-| VOX_SIEGE_TRAP_AC | NIGHT_CLERK | Kore | "Window unit warranty definitely voids after vertical drop." |
-| VOX_SIEGE_FLOOR_CLEAR | NIGHT_CLERK | Kore | "Floor two vacated. Housekeeping appreciates your urgency." |
-| VOX_SIEGE_ROOF_ESCAPE | DISPATCH | Erinome | "Suspect exited skyward. Roof hatch left open." |
 
-## Mini-game addendum — NOT GENERATED (6 hooks)
-
-Owner-approved Nov 16, 2026 — added to this finish run. The six VOX_EVT_SPOT_*
-hooks already fire in the Spotlight Rave code (silent until these files land).
-The two VOX_HELI_* hooks have no code hook yet — they wire in at the hospital
-helicopter's integration; generate and upload the files anyway.
-
-| Hook | Speaker | Voice (cast) | Line |
-|---|---|---|---|
-| VOX_EVT_SPOT_BEAM | BYSTANDER | Callirrhoe | "You lost the light! Get back in the beam!" |
-| VOX_EVT_SPOT_TIER2 | BYSTANDER | Callirrhoe | "The crowd's going wild — keep it sideways!" |
-| VOX_EVT_SPOT_WIN | BYSTANDER | Callirrhoe | "Legend! Palm City just lost its mind!" |
-| VOX_EVT_SPOT_BUSTED | DISPATCH | Erinome | "Suspect in custody. Kill the spotlight — show's over." |
-| VOX_HELI_STEAL | DISPATCH | Erinome | "All units — the hospital bird is airborne, and that is not a medical flight." |
-| VOX_HELI_DOWN | DISPATCH | Erinome | "We just lost the air unit. Somebody is paying for that bird." |
+All six mini-game addendum hooks (VOX_EVT_SPOT_BEAM/TIER2/WIN/BUSTED, VOX_HELI_STEAL/DOWN) generated, verified and landed Dec 11, 2026.
 
 ## Production note
 
@@ -173,3 +165,24 @@ VOX_DEST_CAR_SMOKE (heard "3rd" for "third"), VOX_EVT_SPOT_BUSTED
 for "safehouse ... check"), VOX_SWAT_LADDER_UP ("2" for "two").
 51/79 landed; 28 remain (24 never generated + the 4 verification failures),
 all awaiting the next quota window.
+
+## Finish run Dec 11, 2026 (05:05 EST start, bounded 3000 s)
+
+Quota had reset at midnight Pacific: round 1 generated 21 of 28, and the
+remaining 7 leaked through rounds 2-6 against 16 HTTP 429 misses (retry
+~21h37m quoted) — generation finished 79/79 raw in ~18 min, so the run did
+not stop on quota. All 28 new clips were transcription-verified with
+faster-whisper (small model, exact normalized word match; DISPATCH checked
+on the -clean twin): 17 passed and landed above. Eleven failed verification
+and were deleted under the one-fail rule (no same-run regeneration):
+VOX_DEST_CAR_SMOKE (heard "3rd" for "third" — repeat failure),
+VOX_EVT_VALET_JTURN ("180 reverse baylock" for "A hundred-eighty reverse
+bay lock"), VOX_EVT_WRECK_CHAIN_5X ("five times" for "Five-times"),
+VOX_EVT_WRECK_START ("45" for "Forty-five"), VOX_JOB_GETAWAY_CLEAR
+("Safe house" for "Safehouse" — repeat failure), VOX_JOB_TOW_SLINGSHOT
+("his ordinance" for "as ordnance"), VOX_PALM_SNAP_CIVIC ("Arborus in
+voice ... blue book" for "Arborist invoice ... bluebook"),
+VOX_PALM_SNAP_DRY ("On his question" for "Honest question"),
+VOX_SIEGE_START ("Checking" for "Check-in"), VOX_SWAT_FLASHBANG
+("204" for "two-oh-four"), VOX_SWAT_LADDER_UP ("2" for "two" — repeat
+failure). 68/79 landed; the 11 failures await the next quota window.
