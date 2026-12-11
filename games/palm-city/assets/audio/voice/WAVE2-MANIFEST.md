@@ -1,13 +1,12 @@
 # Palm City — Voice Pack WAVE 2 Manifest (Jobs/Events + Destruction/Siege)
 
 **Status: PARTIAL — 70 of 79 lines generated, transcription-verified and landed.**
-The Dec 11, 2026 finish run (11:05 EST) generated 10 of the 11 remaining hooks
-over 30 rounds against a spent free-tier quota (HTTP 429, retry ~15h22m;
-successes leaked through); only VOX_EVT_VALET_JTURN never generated. Two of
-the 10 passed faster-whisper transcription verification and landed below.
-Eight failed verification and were deleted under the one-fail rule (no
-same-run regeneration) — with VOX_EVT_VALET_JTURN they are the NOT GENERATED
-list below and await the next quota window. No other TTS engine was
+The Dec 11, 2026 finish run (17:05 EST) generated only 2 of the 9 remaining
+hooks over 18 rounds against a spent free-tier quota (HTTP 429, retry
+~9h53m at start; successes leaked through) before the 3000 s bound stopped
+it. Both new clips failed faster-whisper transcription verification and were
+deleted under the one-fail rule (no same-run regeneration), so nothing new
+landed — the 9 NOT GENERATED hooks below await the next quota window. No other TTS engine was
 substituted and no audio was faked. To finish the rest:
 `python3 wave2_pipeline.py gen` then `python3 wave2_pipeline.py post` in
 this folder (idempotent — existing WAVs skip).
@@ -209,3 +208,18 @@ repeat), VOX_PALM_SNAP_CIVIC ("Arborists in Voice ... Blue Book" for
 room 204" for "Breaching room two-oh-four" — repeat), VOX_SWAT_LADDER_UP
 ("2" for "two" — 3rd failure). 70/79 landed; 9 remain (8 verification
 failures + VOX_EVT_VALET_JTURN), all awaiting the next quota window.
+
+## Finish run Dec 11, 2026 (17:05 EST start, bounded 3000 s)
+
+Free-tier quota was spent (429, retry ~9h53m at start = midnight-Pacific
+reset). A first attempt was killed after 13 HTTP 429 misses with 0
+generated; the bounded rerun leaked 2 of the 9 remaining hooks through over
+18 rounds (136 HTTP 429 misses; VOX_EVT_WRECK_START in round 6,
+VOX_SWAT_LADDER_UP in round 12) before the 3000 s timeout stopped it with
+7 hooks still ungenerated, so the run ended on quota/timeout. Both new
+clips were transcription-verified with faster-whisper (small model, exact
+normalized word match): 0 passed, so nothing landed. Both failed
+verification and were deleted under the one-fail rule (no same-run
+regeneration), both repeat failures: VOX_EVT_WRECK_START (heard "45" for
+"Forty-five" — 3rd failure), VOX_SWAT_LADDER_UP ("2" for "two" — 4th
+failure). 70/79 landed; 9 remain, all awaiting the next quota window.
