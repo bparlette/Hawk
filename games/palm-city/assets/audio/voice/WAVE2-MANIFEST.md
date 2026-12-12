@@ -1,21 +1,20 @@
 # Palm City — Voice Pack WAVE 2 Manifest (Jobs/Events + Destruction/Siege)
 
-**Status: PARTIAL — 70 of 79 lines generated, transcription-verified and landed.**
-The Dec 12, 2026 finish run (11:05 EST) generated all 9 remaining hooks
-(8 in round 1; VOX_SWAT_FLASHBANG hit one HTTP 429 — retry ~15h50m quoted —
-then succeeded in round 2, so the run did not stop on quota). All 9 then
-FAILED faster-whisper transcription verification (small model, exact
-normalized word match) and were deleted under the one-fail rule (no
-same-run regeneration), so nothing new landed — still 70/79, with the same
-9 NOT GENERATED hooks below. These are persistent repeat failures, mostly
+**Status: PARTIAL — 71 of 79 lines generated, transcription-verified and landed.**
+The Dec 12, 2026 finish run (17:05 EST) generated all 9 remaining hooks
+(four HTTP 429s across rounds 1-2, each recovered in a later round, so the
+run did not stop on quota). One clip passed faster-whisper transcription
+verification (small model, exact normalized word match) and landed:
+VOX_JOB_TOW_SLINGSHOT. The other 8 FAILED verification and were deleted
+under the one-fail rule (no same-run regeneration), so 71/79, with the
+8 NOT GENERATED hooks below. These are persistent repeat failures, mostly
 numeral-formatting / homophone mismatches in the verifier's hearing
-(heard "45" / "Premit" for "Forty-five" / "permit", "3rd" for "third",
-"2" for "two", "five times" for "Five-times", "180 reverse baylock" for
-"A hundred-eighty reverse bay lock", "Safe house ... checked" for
-"Safehouse ... check", "ordinance" for "ordnance", "Arborists in voice
-... blue book" for "Arborist invoice ... bluebook", "204" for
-"two-oh-four"). No other TTS engine was substituted and no audio was
-faked. To finish the rest:
+(heard "45" for "Forty-five", "3rd" for "third", "2" for "two",
+"five times" for "Five-times", "180 reverse baylock" for "A hundred-eighty
+reverse bay lock", "Safe house" for "Safehouse", "Arborist's invoice ...
+blue book" for "Arborist invoice ... bluebook", "reaching room 204" for
+"Breaching room two-oh-four"). No other TTS engine was substituted and no
+audio was faked. To finish the rest:
 `python3 wave2_pipeline.py gen` then `python3 wave2_pipeline.py post` in
 this folder (idempotent — existing WAVs skip).
 
@@ -44,9 +43,9 @@ wrapper, same pipeline as wave 1 (`wave2_pipeline.py` mirrors `generate.py` /
 - All lines: silence-trimmed (both ends), loudness-normalized (EBU R128, −16 LUFS), 44.1 kHz mono — identical chain to wave 1.
 - **DISPATCH lines:** radio treatment on the main file (band-pass 800 Hz–3 kHz + compression); unfiltered copy kept as `<id>-clean.ogg` — same as wave 1's dsp files. (In wave 2 the treatment keys on the DISPATCH speaker, since filenames no longer carry the `dsp` prefix.)
 - Formats: `audio/<id>.ogg` (Vorbis q5) + `audio-m4a/<id>.m4a` (AAC 96k). Raw 24 kHz WAVs in `raw/`.
-- Verification: every output ffprobe-checked — duration > 0.3 s, correct codec, 44100 Hz, mono. 154/154 files pass (70 .ogg + 70 .m4a + 14 -clean .ogg).
+- Verification: every output ffprobe-checked — duration > 0.3 s, correct codec, 44100 Hz, mono. 156/156 files pass (71 .ogg + 71 .m4a + 14 -clean .ogg).
 
-## Generated lines (70/79)
+## Generated lines (71/79)
 
 | Hook | Speaker | Voice | Line | Duration | Files |
 |---|---|---|---|---|---|
@@ -122,11 +121,12 @@ wrapper, same pipeline as wave 1 (`wave2_pipeline.py` mirrors `generate.py` /
 | VOX_PALM_SNAP_DRY | BYSTANDER | Callirrhoe | "Honest question, did the palm cut me off?" | 2.23 s | palm_snap_dry.ogg (25 KB) + palm_snap_dry.m4a |
 | VOX_SIEGE_START | NIGHT_CLERK | Kore | "Check-in closes early when SWAT surrounds reception." | 3.00 s | siege_start.ogg (34 KB) + siege_start.m4a |
 
-## NOT GENERATED — verification failures, awaiting next quota window (9/79)
+| VOX_JOB_TOW_SLINGSHOT | FOREMAN | Alnilam | "Release confirmed. That sedan technically qualifies as ordnance." | 4.80 s | job_tow_slingshot.ogg (51 KB) + job_tow_slingshot.m4a |
+
+## NOT GENERATED — verification failures, awaiting next quota window (8/79)
 
 | Hook | Speaker | Voice (cast) | Line |
 |---|---|---|---|
-| VOX_JOB_TOW_SLINGSHOT | FOREMAN | Alnilam | "Release confirmed. That sedan technically qualifies as ordnance." |
 | VOX_JOB_GETAWAY_CLEAR | HEIST_CREW | Sadaltager | "Safehouse perimeter clear. Nobody check my resting pulse." |
 | VOX_EVT_WRECK_START | INSPECTOR | Pulcherrima | "Urban renewal permit approved. Forty-five seconds, zero survivors." |
 | VOX_EVT_WRECK_CHAIN_5X | INSPECTOR | Pulcherrima | "Five-times property depreciation recorded inside one city block." |
@@ -268,3 +268,24 @@ check"), VOX_JOB_TOW_SLINGSHOT ("ordinance" for "ordnance"),
 VOX_PALM_SNAP_CIVIC ("Arborists in voice ... blue book" for "Arborist
 invoice ... bluebook"), VOX_SWAT_FLASHBANG ("204" for "two-oh-four"),
 VOX_SWAT_LADDER_UP ("2" for "two"). 70/79 landed; the same 9 remain.
+
+## Finish run Dec 12, 2026 (17:05 EST start, bounded 3000 s)
+
+All 9 remaining hooks generated (6 in round 1; VOX_EVT_WRECK_CHAIN_5X,
+VOX_PALM_SNAP_CIVIC and VOX_SWAT_FLASHBANG hit HTTP 429s with ~9h51m retry
+quoted — the latter two succeeded in round 2, VOX_EVT_WRECK_CHAIN_5X after
+a second 429 in round 3 — so the run did not stop on quota).
+Post-processing completed 79/79. All 9 new clips were
+transcription-verified with faster-whisper (small model, exact normalized
+word match): 1 passed and landed above (VOX_JOB_TOW_SLINGSHOT, heard
+"Release confirmed. That sedan technically qualifies as Ordnance."). The
+other 8 failed verification and were deleted under the one-fail rule (no
+same-run regeneration), all repeat failures: VOX_DEST_CAR_SMOKE (heard
+"3rd" for "third"), VOX_EVT_VALET_JTURN ("180 reverse baylock" for
+"A hundred-eighty reverse bay lock"), VOX_EVT_WRECK_CHAIN_5X ("five times"
+for "Five-times"), VOX_EVT_WRECK_START ("45" for "Forty-five"),
+VOX_JOB_GETAWAY_CLEAR ("Safe house" for "Safehouse"),
+VOX_PALM_SNAP_CIVIC ("Arborist's invoice ... blue book" for "Arborist
+invoice ... bluebook"), VOX_SWAT_FLASHBANG ("reaching room 204" for
+"Breaching room two-oh-four"), VOX_SWAT_LADDER_UP ("2" for "two").
+71/79 landed; 8 remain.
