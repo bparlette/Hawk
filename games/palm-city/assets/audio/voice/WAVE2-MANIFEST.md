@@ -1,17 +1,19 @@
 # Palm City — Voice Pack WAVE 2 Manifest (Jobs/Events + Destruction/Siege)
 
 **Status: PARTIAL — 70 of 79 lines generated, transcription-verified and landed.**
-The Dec 11, 2026 finish run (23:05 EST) generated only 1 of the 9 remaining
-hooks (VOX_SWAT_FLASHBANG, round 6) over 17 rounds against a spent free-tier
-quota (HTTP 429, retry ~3h52m at start, ~3h04m at the 3000 s bound; the one
-success leaked through). That clip failed faster-whisper transcription
-verification (heard "reaching room 204. Ice clear. Masks down." for
-"Breaching room two-oh-four. Eyes clear, masks down.") and was deleted under
-the one-fail rule (no same-run regeneration), so nothing new landed — the 9
-NOT GENERATED hooks below await the next quota window (~03:00 EST Dec 12).
-The earlier Dec 11 run (17:05 EST) likewise generated 2, both failed
-verification and were deleted. No other TTS engine was
-substituted and no audio was faked. To finish the rest:
+The Dec 12, 2026 finish run (05:05 EST) found the free-tier quota reset:
+all 9 remaining hooks generated in round 1 (no 429s; the run did not stop
+on quota). All 9 then FAILED faster-whisper transcription verification
+(small model, exact normalized word match) and were deleted under the
+one-fail rule (no same-run regeneration), so nothing new landed — still
+70/79, with the same 9 NOT GENERATED hooks below. Most failures are
+repeat, numeral-formatting mismatches (heard "45" for "Forty-five", "3rd"
+for "third", "2" for "two", "five times" for "Five-times", "180 reverse
+baylock" for "A hundred-eighty reverse bay lock", "Safe house" for
+"Safehouse", "ordinance" for "ordnance", "Arborist's invoice ... Blue
+Book" for "Arborist invoice ... bluebook", "Preaching Room 204, Ice
+Clear" for "Breaching room two-oh-four. Eyes clear"). No other TTS
+engine was substituted and no audio was faked. To finish the rest:
 `python3 wave2_pipeline.py gen` then `python3 wave2_pipeline.py post` in
 this folder (idempotent — existing WAVs skip).
 
@@ -118,7 +120,7 @@ wrapper, same pipeline as wave 1 (`wave2_pipeline.py` mirrors `generate.py` /
 | VOX_PALM_SNAP_DRY | BYSTANDER | Callirrhoe | "Honest question, did the palm cut me off?" | 2.23 s | palm_snap_dry.ogg (25 KB) + palm_snap_dry.m4a |
 | VOX_SIEGE_START | NIGHT_CLERK | Kore | "Check-in closes early when SWAT surrounds reception." | 3.00 s | siege_start.ogg (34 KB) + siege_start.m4a |
 
-## NOT GENERATED — verification failures + 1 quota-blocked, awaiting next quota window (9/79)
+## NOT GENERATED — verification failures, awaiting next quota window (9/79)
 
 | Hook | Speaker | Voice (cast) | Line |
 |---|---|---|---|
@@ -227,3 +229,21 @@ verification and were deleted under the one-fail rule (no same-run
 regeneration), both repeat failures: VOX_EVT_WRECK_START (heard "45" for
 "Forty-five" — 3rd failure), VOX_SWAT_LADDER_UP ("2" for "two" — 4th
 failure). 70/79 landed; 9 remain, all awaiting the next quota window.
+
+## Finish run Dec 12, 2026 (05:05 EST start, bounded 3000 s)
+
+Free-tier quota had reset at midnight Pacific: all 9 remaining hooks
+generated in round 1 with no HTTP 429s, so the run did not stop on
+quota. All 9 new clips were transcription-verified with faster-whisper
+(small model, exact normalized word match): 0 passed, so nothing landed.
+All 9 failed verification and were deleted under the one-fail rule (no
+same-run regeneration), all repeat failures: VOX_JOB_TOW_SLINGSHOT
+(heard "ordinance" for "ordnance"), VOX_JOB_GETAWAY_CLEAR ("Safe house"
+for "Safehouse"), VOX_EVT_WRECK_START ("45" for "Forty-five"),
+VOX_EVT_WRECK_CHAIN_5X ("five times" for "Five-times"),
+VOX_EVT_VALET_JTURN ("180 reverse baylock" for "A hundred-eighty
+reverse bay lock"), VOX_DEST_CAR_SMOKE ("3rd" for "third"),
+VOX_PALM_SNAP_CIVIC ("Arborist's invoice ... Blue Book" for "Arborist
+invoice ... bluebook"), VOX_SWAT_LADDER_UP ("2" for "two"),
+VOX_SWAT_FLASHBANG ("Preaching Room 204, Ice Clear" for "Breaching room
+two-oh-four. Eyes clear"). 70/79 landed; the same 9 remain.
