@@ -1,12 +1,16 @@
 # Palm City — Voice Pack WAVE 2 Manifest (Jobs/Events + Destruction/Siege)
 
 **Status: PARTIAL — 70 of 79 lines generated, transcription-verified and landed.**
-The Dec 11, 2026 finish run (17:05 EST) generated only 2 of the 9 remaining
-hooks over 18 rounds against a spent free-tier quota (HTTP 429, retry
-~9h53m at start; successes leaked through) before the 3000 s bound stopped
-it. Both new clips failed faster-whisper transcription verification and were
-deleted under the one-fail rule (no same-run regeneration), so nothing new
-landed — the 9 NOT GENERATED hooks below await the next quota window. No other TTS engine was
+The Dec 11, 2026 finish run (23:05 EST) generated only 1 of the 9 remaining
+hooks (VOX_SWAT_FLASHBANG, round 6) over 17 rounds against a spent free-tier
+quota (HTTP 429, retry ~3h52m at start, ~3h04m at the 3000 s bound; the one
+success leaked through). That clip failed faster-whisper transcription
+verification (heard "reaching room 204. Ice clear. Masks down." for
+"Breaching room two-oh-four. Eyes clear, masks down.") and was deleted under
+the one-fail rule (no same-run regeneration), so nothing new landed — the 9
+NOT GENERATED hooks below await the next quota window (~03:00 EST Dec 12).
+The earlier Dec 11 run (17:05 EST) likewise generated 2, both failed
+verification and were deleted. No other TTS engine was
 substituted and no audio was faked. To finish the rest:
 `python3 wave2_pipeline.py gen` then `python3 wave2_pipeline.py post` in
 this folder (idempotent — existing WAVs skip).
