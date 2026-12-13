@@ -1,17 +1,18 @@
 # Palm City — Voice Pack WAVE 2 Manifest (Jobs/Events + Destruction/Siege)
 
 **Status: PARTIAL — 71 of 79 lines generated, transcription-verified and landed.**
-The Dec 13, 2026 finish run (05:05 EST) generated all 8 remaining hooks
-in round 1 with no HTTP 429s, so the run did not stop on quota. None passed
-faster-whisper transcription verification (small model, exact normalized word
-match), so nothing landed and all 8 were deleted under the one-fail rule (no
-same-run regeneration): 71/79, with the 8 NOT GENERATED hooks below. These are
+The Dec 13, 2026 finish run (11:05 EST) generated all 8 remaining hooks
+(4 in round 1, then a transient disk-quota error stopped the pass; the
+resumed pass leaked the other 4 through against HTTP 429s quoting ~15h50m
+retry, so the run did not stop on quota). None passed faster-whisper
+transcription verification (small model, exact normalized word match), so
+nothing landed and all 8 were deleted under the one-fail rule (no same-run
+regeneration): 71/79, with the 8 NOT GENERATED hooks below. These are
 persistent repeat failures, mostly numeral-formatting / homophone mismatches
 in the verifier's hearing (heard "45" for "Forty-five", "3rd" for "third",
-"2" for "two", "Five times" for "Five-times", "180 reverse baylock" for
+"2" for "two", "five times" for "Five-times", "180-reverse baylock" for
 "A hundred-eighty reverse bay lock", "Safe house" for "Safehouse",
-"Arborus in voice ... blue book" for "Arborist invoice ... bluebook",
-"204" for "two-oh-four").
+"Blue Book" for "bluebook", "204" for "two-oh-four").
 No other TTS engine was substituted and no audio was faked. To finish the rest:
 `python3 wave2_pipeline.py gen` then `python3 wave2_pipeline.py post` in
 this folder (idempotent — existing WAVs skip).
@@ -321,3 +322,24 @@ VOX_EVT_WRECK_START ("45" for "Forty-five"), VOX_JOB_GETAWAY_CLEAR
 ... blue book" for "Arborist invoice ... bluebook"), VOX_SWAT_FLASHBANG
 ("204" for "two-oh-four"), VOX_SWAT_LADDER_UP ("2" for "two").
 71/79 landed; the same 8 remain.
+
+## Finish run Dec 13, 2026 (11:05 EST start, bounded 3000 s)
+
+All 8 remaining hooks generated: 4 in round 1 before a transient
+disk-quota error stopped the pass (disk showed 37G free; writes succeeded
+again minutes later), then the resumed bounded pass leaked the other 4
+through against HTTP 429s (retry ~15h50m quoted; VOX_DEST_CAR_SMOKE needed
+a second round) — so the run did not stop on quota. Post-processing
+completed 79/79 on its second attempt (first attempt hit the same
+transient quota error). All 8 new clips were transcription-verified with
+faster-whisper (small model, exact normalized word match): 0 passed, so
+nothing landed. All 8 failed verification and were deleted under the
+one-fail rule (no same-run regeneration), all repeat failures:
+VOX_DEST_CAR_SMOKE (heard "3rd" for "third"),
+VOX_EVT_VALET_JTURN ("180-reverse baylock" for "A hundred-eighty reverse
+bay lock"), VOX_EVT_WRECK_CHAIN_5X ("five times" for "Five-times"),
+VOX_EVT_WRECK_START ("45" for "Forty-five"), VOX_JOB_GETAWAY_CLEAR
+("Safe house ... and nobody check" for "Safehouse ... Nobody check"),
+VOX_PALM_SNAP_CIVIC ("Blue Book" for "bluebook"),
+VOX_SWAT_FLASHBANG ("204" for "two-oh-four"), VOX_SWAT_LADDER_UP
+("2" for "two"). 71/79 landed; the same 8 remain.
