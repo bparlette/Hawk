@@ -1,20 +1,18 @@
 # Palm City — Voice Pack WAVE 2 Manifest (Jobs/Events + Destruction/Siege)
 
 **Status: PARTIAL — 71 of 79 lines generated, transcription-verified and landed.**
-The Dec 12, 2026 finish run (17:05 EST) generated all 9 remaining hooks
-(four HTTP 429s across rounds 1-2, each recovered in a later round, so the
-run did not stop on quota). One clip passed faster-whisper transcription
-verification (small model, exact normalized word match) and landed:
-VOX_JOB_TOW_SLINGSHOT. The other 8 FAILED verification and were deleted
-under the one-fail rule (no same-run regeneration), so 71/79, with the
-8 NOT GENERATED hooks below. These are persistent repeat failures, mostly
-numeral-formatting / homophone mismatches in the verifier's hearing
-(heard "45" for "Forty-five", "3rd" for "third", "2" for "two",
+The Dec 12, 2026 finish run (23:05 EST) generated all 8 remaining hooks
+over 19 rounds against repeated HTTP 429s (retry ~3h52m quoted at start),
+so the run did not stop on quota. None passed faster-whisper transcription
+verification (small model, exact normalized word match), so nothing landed
+and all 8 were deleted under the one-fail rule (no same-run regeneration):
+71/79, with the 8 NOT GENERATED hooks below. These are persistent repeat
+failures, mostly numeral-formatting / homophone mismatches in the verifier's
+hearing (heard "45" for "Forty-five", "3rd" for "third", "2" for "two",
 "five times" for "Five-times", "180 reverse baylock" for "A hundred-eighty
 reverse bay lock", "Safe house" for "Safehouse", "Arborist's invoice ...
-blue book" for "Arborist invoice ... bluebook", "reaching room 204" for
-"Breaching room two-oh-four"). No other TTS engine was substituted and no
-audio was faked. To finish the rest:
+blue book" for "Arborist invoice ... bluebook", "204" for "two-oh-four").
+No other TTS engine was substituted and no audio was faked. To finish the rest:
 `python3 wave2_pipeline.py gen` then `python3 wave2_pipeline.py post` in
 this folder (idempotent — existing WAVs skip).
 
@@ -289,3 +287,21 @@ VOX_PALM_SNAP_CIVIC ("Arborist's invoice ... blue book" for "Arborist
 invoice ... bluebook"), VOX_SWAT_FLASHBANG ("reaching room 204" for
 "Breaching room two-oh-four"), VOX_SWAT_LADDER_UP ("2" for "two").
 71/79 landed; 8 remain.
+
+## Finish run Dec 12, 2026 (23:05 EST start, bounded 3000 s)
+
+All 8 remaining hooks generated over 19 rounds against repeated HTTP 429s
+(retry ~3h52m quoted at start, i.e. midnight-Pacific reset; successes leaked
+in rounds 1, 2, 4, 7, 14 and 19 — so the run did not stop on quota).
+Post-processing completed 79/79. All 8 new clips were
+transcription-verified with faster-whisper (small model, exact normalized
+word match): 0 passed, so nothing landed. All 8 failed verification and
+were deleted under the one-fail rule (no same-run regeneration), all repeat
+failures: VOX_DEST_CAR_SMOKE (heard "3rd" for "third"),
+VOX_EVT_VALET_JTURN ("180 reverse baylock" for "A hundred-eighty reverse
+bay lock"), VOX_EVT_WRECK_CHAIN_5X ("five times" for "Five-times"),
+VOX_EVT_WRECK_START ("45" for "Forty-five"), VOX_JOB_GETAWAY_CLEAR
+("Safe house" for "Safehouse"), VOX_PALM_SNAP_CIVIC ("Arborist's invoice
+... blue book" for "Arborist invoice ... bluebook"), VOX_SWAT_FLASHBANG
+("204" for "two-oh-four"), VOX_SWAT_LADDER_UP ("2" for "two").
+71/79 landed; the same 8 remain.
