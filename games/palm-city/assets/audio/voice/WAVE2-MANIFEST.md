@@ -1,19 +1,21 @@
 # Palm City — Voice Pack WAVE 2 Manifest (Jobs/Events + Destruction/Siege)
 
-**Status: PARTIAL — 71 of 79 lines generated, transcription-verified and landed.**
-The Dec 15, 2026 finish run (17:05 EST) generated all 8 remaining
-hooks over 3 rounds against HTTP 429s (retry ~9h53m quoted at start, i.e.
-midnight-Pacific reset; 4 in round 1, 2 in round 2, the last 2 in round 3),
-so the run did not stop on quota. Post-processing completed 79/79.
-None passed faster-whisper transcription verification (small model, exact
-normalized word match), so nothing landed and all 8 were deleted under the
-one-fail rule (no same-run regeneration): 71/79, with the 8 NOT GENERATED
-hooks below. These are persistent repeat failures, mostly numeral-formatting /
-homophone mismatches in the verifier's hearing (heard "45" for "Forty-five",
-"3rd" for "third", "2" for "two", "five times" for "Five-times",
-"180 reverse baylock" for "A hundred-eighty reverse bay lock", "Safe house"
-for "Safehouse", "Arborous invoice ... blue book" for "Arborist invoice ...
-bluebook", "breaching room 204" for "Breaching room two-oh-four").
+**Status: PARTIAL — 72 of 79 lines generated, transcription-verified and landed.**
+The Dec 15, 2026 finish run (23:05 EST) generated all 8 remaining
+hooks over 24 rounds against HTTP 429s (retry ~3h53m quoted at start, i.e.
+midnight-Pacific reset; VOX_EVT_VALET_JTURN alone took rounds 5–24), so the
+run did not stop on quota. Post-processing completed 79/79.
+One passed faster-whisper transcription verification (small model, exact
+normalized word match) and landed: VOX_SWAT_LADDER_UP, heard exactly
+"raising extension ladder to floor two balcony." The other 7 failed and
+were deleted under the one-fail rule (no same-run regeneration): 72/79,
+with the 7 NOT GENERATED hooks below. These are persistent repeat failures,
+mostly numeral-formatting / homophone mismatches in the verifier's hearing
+(heard "45" for "Forty-five", "3rd" for "third", "five times" for
+"Five-times", "180 reverse baylock" for "A hundred-eighty reverse bay
+lock", "safe house ... checked" for "Safehouse ... check", "Arborist's
+invoice ... blue book" for "Arborist invoice ... bluebook", "breaching
+room 204" for "Breaching room two-oh-four").
 No other TTS engine was substituted and no audio was faked. To finish the rest:
 `python3 wave2_pipeline.py gen` then `python3 wave2_pipeline.py post` in
 this folder (idempotent — existing WAVs skip).
@@ -43,9 +45,9 @@ wrapper, same pipeline as wave 1 (`wave2_pipeline.py` mirrors `generate.py` /
 - All lines: silence-trimmed (both ends), loudness-normalized (EBU R128, −16 LUFS), 44.1 kHz mono — identical chain to wave 1.
 - **DISPATCH lines:** radio treatment on the main file (band-pass 800 Hz–3 kHz + compression); unfiltered copy kept as `<id>-clean.ogg` — same as wave 1's dsp files. (In wave 2 the treatment keys on the DISPATCH speaker, since filenames no longer carry the `dsp` prefix.)
 - Formats: `audio/<id>.ogg` (Vorbis q5) + `audio-m4a/<id>.m4a` (AAC 96k). Raw 24 kHz WAVs in `raw/`.
-- Verification: every output ffprobe-checked — duration > 0.3 s, correct codec, 44100 Hz, mono. 156/156 files pass (71 .ogg + 71 .m4a + 14 -clean .ogg).
+- Verification: every output ffprobe-checked — duration > 0.3 s, correct codec, 44100 Hz, mono. 158/158 files pass (72 .ogg + 72 .m4a + 14 -clean .ogg).
 
-## Generated lines (71/79)
+## Generated lines (72/79)
 
 | Hook | Speaker | Voice | Line | Duration | Files |
 |---|---|---|---|---|---|
@@ -122,8 +124,9 @@ wrapper, same pipeline as wave 1 (`wave2_pipeline.py` mirrors `generate.py` /
 | VOX_SIEGE_START | NIGHT_CLERK | Kore | "Check-in closes early when SWAT surrounds reception." | 3.00 s | siege_start.ogg (34 KB) + siege_start.m4a |
 
 | VOX_JOB_TOW_SLINGSHOT | FOREMAN | Alnilam | "Release confirmed. That sedan technically qualifies as ordnance." | 4.80 s | job_tow_slingshot.ogg (51 KB) + job_tow_slingshot.m4a |
+| VOX_SWAT_LADDER_UP | SWAT_LEAD | Rasalgethi | "Raising extension ladder to floor two balcony." | 2.34 s | swat_ladder_up.ogg (30 KB) + swat_ladder_up.m4a |
 
-## NOT GENERATED — verification failures, awaiting next quota window (8/79)
+## NOT GENERATED — verification failures, awaiting next quota window (7/79)
 
 | Hook | Speaker | Voice (cast) | Line |
 |---|---|---|---|
@@ -133,7 +136,6 @@ wrapper, same pipeline as wave 1 (`wave2_pipeline.py` mirrors `generate.py` /
 | VOX_EVT_VALET_JTURN | VALET_LEAD | Achird | "A hundred-eighty reverse bay lock. Astonishingly unnecessary." |
 | VOX_DEST_CAR_SMOKE | BYSTANDER | Callirrhoe | "Free oil diffuser on third avenue." |
 | VOX_PALM_SNAP_CIVIC | INSPECTOR | Pulcherrima | "Arborist invoice exceeds the sedan's bluebook value." |
-| VOX_SWAT_LADDER_UP | SWAT_LEAD | Rasalgethi | "Raising extension ladder to floor two balcony." |
 | VOX_SWAT_FLASHBANG | SWAT_LEAD | Rasalgethi | "Breaching room two-oh-four. Eyes clear, masks down." |
 
 All six mini-game addendum hooks (VOX_EVT_SPOT_BEAM/TIER2/WIN/BUSTED, VOX_HELI_STEAL/DOWN) generated, verified and landed Dec 11, 2026.
@@ -516,3 +518,24 @@ VOX_PALM_SNAP_CIVIC ("Arborous invoice ... blue book" for "Arborist
 invoice ... bluebook"), VOX_SWAT_FLASHBANG ("breaching room 204" for
 "Breaching room two-oh-four"), VOX_SWAT_LADDER_UP ("2" for "two").
 71/79 landed; the same 8 remain.
+
+## Finish run Dec 15, 2026 (23:05 EST start, bounded 3000 s)
+
+All 8 remaining hooks generated over 24 rounds against HTTP 429s (retry
+~3h53m quoted at start, i.e. midnight-Pacific reset; 2 in round 1, 1 each
+in rounds 2–3, 3 in round 4, then VOX_EVT_VALET_JTURN missed rounds 5–23
+— 34 HTTP 429 misses and one HTTP 503 in total — before succeeding in
+round 24, so the run did not stop on quota). Post-processing completed
+79/79. All 8 new clips were transcription-verified with faster-whisper
+(small model, exact normalized word match): 1 passed and landed above
+(VOX_SWAT_LADDER_UP, heard "raising extension ladder to floor two
+balcony."). The other 7 failed verification and were deleted under the
+one-fail rule (no same-run regeneration), all repeat failures:
+VOX_DEST_CAR_SMOKE (heard "3rd" for "third"), VOX_EVT_VALET_JTURN
+("180 reverse baylock" for "A hundred-eighty reverse bay lock"),
+VOX_EVT_WRECK_CHAIN_5X ("five times" for "Five-times"),
+VOX_EVT_WRECK_START ("45" for "Forty-five"), VOX_JOB_GETAWAY_CLEAR
+("safe house ... checked" for "Safehouse ... check"),
+VOX_PALM_SNAP_CIVIC ("Arborist's invoice ... blue book" for "Arborist
+invoice ... bluebook"), VOX_SWAT_FLASHBANG ("breaching room 204" for
+"Breaching room two-oh-four"). 72/79 landed; 7 remain.
