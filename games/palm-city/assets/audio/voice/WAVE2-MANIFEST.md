@@ -539,3 +539,21 @@ VOX_EVT_WRECK_START ("45" for "Forty-five"), VOX_JOB_GETAWAY_CLEAR
 VOX_PALM_SNAP_CIVIC ("Arborist's invoice ... blue book" for "Arborist
 invoice ... bluebook"), VOX_SWAT_FLASHBANG ("breaching room 204" for
 "Breaching room two-oh-four"). 72/79 landed; 7 remain.
+
+## Finish run Dec 16, 2026 (05:05 EST start, bounded 3000 s)
+
+All 7 remaining hooks generated in round 1 with no HTTP 429s (quota had
+reset at midnight Pacific), so the run did not stop on quota.
+Post-processing completed 79/79. All 7 new clips were
+transcription-verified with faster-whisper (small model, exact normalized
+word match): 0 passed, so nothing landed. All 7 failed verification and
+were deleted under the one-fail rule (no same-run regeneration), all
+repeat failures, mostly numeral-formatting / homophone mismatches in the
+verifier's hearing: VOX_DEST_CAR_SMOKE (heard "3rd" for "third"),
+VOX_EVT_VALET_JTURN ("180 reverse baylock" for "A hundred-eighty reverse
+bay lock"), VOX_EVT_WRECK_CHAIN_5X ("five times" for "Five-times"),
+VOX_EVT_WRECK_START ("45" for "Forty-five"), VOX_JOB_GETAWAY_CLEAR
+("Safe house" for "Safehouse"), VOX_PALM_SNAP_CIVIC ("Arborist's invoice
+... Blue Book" for "Arborist invoice ... bluebook"), VOX_SWAT_FLASHBANG
+("breaching room 204" for "Breaching room two-oh-four"). 72/79 landed;
+the same 7 remain.
