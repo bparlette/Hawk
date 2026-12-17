@@ -1,21 +1,21 @@
 # Palm City — Voice Pack WAVE 2 Manifest (Jobs/Events + Destruction/Siege)
 
-**Status: PARTIAL — 72 of 79 lines generated, transcription-verified and landed.**
-The Dec 15, 2026 finish run (23:05 EST) generated all 8 remaining
-hooks over 24 rounds against HTTP 429s (retry ~3h53m quoted at start, i.e.
-midnight-Pacific reset; VOX_EVT_VALET_JTURN alone took rounds 5–24), so the
-run did not stop on quota. Post-processing completed 79/79.
+**Status: PARTIAL — 73 of 79 lines generated, transcription-verified and landed.**
+The Dec 16, 2026 finish run (23:05 EST) generated all 7 remaining
+hooks over 4 rounds against HTTP 429s (retry ~3h53m quoted at start, i.e.
+midnight-Pacific reset; 9 misses total), so the run did not stop on quota.
+Post-processing completed 79/79.
 One passed faster-whisper transcription verification (small model, exact
-normalized word match) and landed: VOX_SWAT_LADDER_UP, heard exactly
-"raising extension ladder to floor two balcony." The other 7 failed and
-were deleted under the one-fail rule (no same-run regeneration): 72/79,
-with the 7 NOT GENERATED hooks below. These are persistent repeat failures,
-mostly numeral-formatting / homophone mismatches in the verifier's hearing
-(heard "45" for "Forty-five", "3rd" for "third", "five times" for
+normalized word match) and landed: VOX_JOB_GETAWAY_CLEAR, heard exactly
+"Safehouse perimeter clear. Nobody check my resting pulse." The other 6
+failed and were deleted under the one-fail rule (no same-run regeneration):
+73/79, with the 6 NOT GENERATED hooks below. These are persistent repeat
+failures, mostly numeral-formatting / homophone mismatches in the verifier's
+hearing (heard "45" for "Forty-five", "3rd" for "third", "Five times" for
 "Five-times", "180 reverse baylock" for "A hundred-eighty reverse bay
-lock", "safe house ... checked" for "Safehouse ... check", "Arborist's
-invoice ... blue book" for "Arborist invoice ... bluebook", "breaching
-room 204" for "Breaching room two-oh-four").
+lock", "barbarous invoice ... blue book" for "Arborist invoice ...
+bluebook", "Breaching room 204, ice clear" for "Breaching room
+two-oh-four. Eyes clear").
 No other TTS engine was substituted and no audio was faked. To finish the rest:
 `python3 wave2_pipeline.py gen` then `python3 wave2_pipeline.py post` in
 this folder (idempotent — existing WAVs skip).
@@ -45,9 +45,9 @@ wrapper, same pipeline as wave 1 (`wave2_pipeline.py` mirrors `generate.py` /
 - All lines: silence-trimmed (both ends), loudness-normalized (EBU R128, −16 LUFS), 44.1 kHz mono — identical chain to wave 1.
 - **DISPATCH lines:** radio treatment on the main file (band-pass 800 Hz–3 kHz + compression); unfiltered copy kept as `<id>-clean.ogg` — same as wave 1's dsp files. (In wave 2 the treatment keys on the DISPATCH speaker, since filenames no longer carry the `dsp` prefix.)
 - Formats: `audio/<id>.ogg` (Vorbis q5) + `audio-m4a/<id>.m4a` (AAC 96k). Raw 24 kHz WAVs in `raw/`.
-- Verification: every output ffprobe-checked — duration > 0.3 s, correct codec, 44100 Hz, mono. 158/158 files pass (72 .ogg + 72 .m4a + 14 -clean .ogg).
+- Verification: every output ffprobe-checked — duration > 0.3 s, correct codec, 44100 Hz, mono. 160/160 files pass (73 .ogg + 73 .m4a + 14 -clean .ogg).
 
-## Generated lines (72/79)
+## Generated lines (73/79)
 
 | Hook | Speaker | Voice | Line | Duration | Files |
 |---|---|---|---|---|---|
@@ -125,12 +125,12 @@ wrapper, same pipeline as wave 1 (`wave2_pipeline.py` mirrors `generate.py` /
 
 | VOX_JOB_TOW_SLINGSHOT | FOREMAN | Alnilam | "Release confirmed. That sedan technically qualifies as ordnance." | 4.80 s | job_tow_slingshot.ogg (51 KB) + job_tow_slingshot.m4a |
 | VOX_SWAT_LADDER_UP | SWAT_LEAD | Rasalgethi | "Raising extension ladder to floor two balcony." | 2.34 s | swat_ladder_up.ogg (30 KB) + swat_ladder_up.m4a |
+| VOX_JOB_GETAWAY_CLEAR | HEIST_CREW | Sadaltager | "Safehouse perimeter clear. Nobody check my resting pulse." | 3.62 s | job_getaway_clear.ogg (41 KB) + job_getaway_clear.m4a |
 
-## NOT GENERATED — verification failures, awaiting next quota window (7/79)
+## NOT GENERATED — verification failures, awaiting next quota window (6/79)
 
 | Hook | Speaker | Voice (cast) | Line |
 |---|---|---|---|
-| VOX_JOB_GETAWAY_CLEAR | HEIST_CREW | Sadaltager | "Safehouse perimeter clear. Nobody check my resting pulse." |
 | VOX_EVT_WRECK_START | INSPECTOR | Pulcherrima | "Urban renewal permit approved. Forty-five seconds, zero survivors." |
 | VOX_EVT_WRECK_CHAIN_5X | INSPECTOR | Pulcherrima | "Five-times property depreciation recorded inside one city block." |
 | VOX_EVT_VALET_JTURN | VALET_LEAD | Achird | "A hundred-eighty reverse bay lock. Astonishingly unnecessary." |
@@ -594,3 +594,22 @@ house" for "Safehouse"), VOX_PALM_SNAP_CIVIC ("Arborists in voice ... blue
 book" for "Arborist invoice ... bluebook"), VOX_SWAT_FLASHBANG ("breaching
 room 204. Ice clear" for "Breaching room two-oh-four. Eyes clear"). 72/79
 landed; the same 7 remain.
+
+## Finish run Dec 16, 2026 (23:05 EST start, bounded 3000 s)
+
+All 7 remaining hooks generated over 4 rounds against HTTP 429s (retry
+~3h53m quoted at start, i.e. midnight-Pacific reset; 2 in round 1, 2 in
+round 2, 2 in round 3, VOX_DEST_CAR_SMOKE in round 4 — 9 HTTP 429 misses
+total — so the run did not stop on quota). Post-processing completed
+79/79. All 7 new clips were transcription-verified with faster-whisper
+(small model, exact normalized word match): 1 passed and landed above
+(VOX_JOB_GETAWAY_CLEAR, heard "Safehouse perimeter clear. Nobody check my
+resting pulse."). The other 6 failed verification and were deleted under
+the one-fail rule (no same-run regeneration), all repeat failures:
+VOX_DEST_CAR_SMOKE (heard "3rd" for "third"), VOX_EVT_VALET_JTURN
+("180 reverse baylock" for "A hundred-eighty reverse bay lock"),
+VOX_EVT_WRECK_CHAIN_5X ("Five times" for "Five-times"),
+VOX_EVT_WRECK_START ("45" for "Forty-five"), VOX_PALM_SNAP_CIVIC
+("barbarous invoice ... blue book" for "Arborist invoice ... bluebook"),
+VOX_SWAT_FLASHBANG ("Breaching room 204, ice clear" for "Breaching room
+two-oh-four. Eyes clear"). 73/79 landed; 6 remain.
