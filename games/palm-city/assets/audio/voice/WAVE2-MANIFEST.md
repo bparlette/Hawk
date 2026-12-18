@@ -1,18 +1,20 @@
 # Palm City — Voice Pack WAVE 2 Manifest (Jobs/Events + Destruction/Siege)
 
 **Status: PARTIAL — 73 of 79 lines generated, transcription-verified and landed.**
-The Dec 18, 2026 finish run (11:05 EST) generated all 6 remaining
-hooks in round 1 with no HTTP 429s, so the run did not stop on quota.
+The Dec 18, 2026 finish run (17:05 EST) generated all 6 remaining
+hooks over 11 rounds against HTTP 429s (retry ~9h51m quoted at start,
+i.e. midnight-Pacific reset; 3 in round 1, 2 in round 2, VOX_DEST_CAR_SMOKE
+in round 11 after 9 misses — so the run did not stop on quota).
 Post-processing completed 79/79.
 None passed faster-whisper transcription verification (small model, exact
 normalized word match), so nothing landed; all 6 failed and were deleted
 under the one-fail rule (no same-run regeneration): 73/79, with the 6
 NOT GENERATED hooks below. These are persistent repeat failures, mostly
 numeral-formatting / homophone mismatches in the verifier's hearing (heard
-"45" for "Forty-five", "3rd" for "third", "five times" for "Five-times",
-"180 reverse bay lock" for "A hundred-eighty reverse bay lock",
-"The arborist's invoice ... blue book" for "Arborist invoice ... bluebook",
-"204" for "two-oh-four").
+"45" for "Forty-five", "3rd" for "third", "Five times" for "Five-times",
+"180 reverse baylock" for "A hundred-eighty reverse bay lock",
+"The Harborist's invoice ... Blue Book" for "Arborist invoice ... bluebook",
+"204. Ice clear" for "two-oh-four. Eyes clear").
 No other TTS engine was substituted and no audio was faked. To finish the rest:
 `python3 wave2_pipeline.py gen` then `python3 wave2_pipeline.py post` in
 this folder (idempotent — existing WAVs skip).
@@ -718,3 +720,22 @@ VOX_EVT_WRECK_START ("45" for "Forty-five"), VOX_PALM_SNAP_CIVIC
 ("The arborist's invoice ... blue book" for "Arborist invoice ...
 bluebook"), VOX_SWAT_FLASHBANG ("204" for "two-oh-four"). 73/79 landed;
 the same 6 remain.
+
+## Finish run Dec 18, 2026 (17:05 EST start, bounded 3000 s)
+
+All 6 remaining hooks generated over 11 rounds against HTTP 429s (retry
+~9h51m quoted at start, i.e. midnight-Pacific reset; 3 in round 1, 2 in
+round 2, VOX_DEST_CAR_SMOKE in round 11 after misses in rounds 1-10 —
+12 HTTP 429 misses total — so the run did not stop on quota).
+Post-processing completed 79/79. All 6 new clips were
+transcription-verified with faster-whisper (small model, exact normalized
+word match): 0 passed, so nothing landed. All 6 failed verification and
+were deleted under the one-fail rule (no same-run regeneration), all
+repeat failures, mostly numeral-formatting / homophone mismatches in the
+verifier's hearing: VOX_DEST_CAR_SMOKE (heard "3rd" for "third"),
+VOX_EVT_VALET_JTURN ("180 reverse baylock" for "A hundred-eighty reverse
+bay lock"), VOX_EVT_WRECK_CHAIN_5X ("Five times" for "Five-times"),
+VOX_EVT_WRECK_START ("45" for "Forty-five"), VOX_PALM_SNAP_CIVIC
+("The Harborist's invoice ... Blue Book" for "Arborist invoice ...
+bluebook"), VOX_SWAT_FLASHBANG ("204. Ice clear" for "two-oh-four. Eyes
+clear"). 73/79 landed; the same 6 remain.
