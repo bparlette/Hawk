@@ -1,19 +1,19 @@
 # Palm City — Voice Pack WAVE 2 Manifest (Jobs/Events + Destruction/Siege)
 
 **Status: PARTIAL — 73 of 79 lines generated, transcription-verified and landed.**
-The Dec 18, 2026 finish run (17:05 EST) generated all 6 remaining
-hooks over 11 rounds against HTTP 429s (retry ~9h51m quoted at start,
-i.e. midnight-Pacific reset; 3 in round 1, 2 in round 2, VOX_DEST_CAR_SMOKE
-in round 11 after 9 misses — so the run did not stop on quota).
+The Dec 18, 2026 finish run (23:05 EST) generated all 6 remaining
+hooks (first attempt interrupted by a runtime restart after 5 raw WAVs;
+continuation generated the last hook over 10 rounds against 9 HTTP 429
+misses — so the run did not stop on quota).
 Post-processing completed 79/79.
 None passed faster-whisper transcription verification (small model, exact
 normalized word match), so nothing landed; all 6 failed and were deleted
 under the one-fail rule (no same-run regeneration): 73/79, with the 6
 NOT GENERATED hooks below. These are persistent repeat failures, mostly
 numeral-formatting / homophone mismatches in the verifier's hearing (heard
-"45" for "Forty-five", "3rd" for "third", "Five times" for "Five-times",
+"45" for "Forty-five", "3rd" for "third", "five times" for "Five-times",
 "180 reverse baylock" for "A hundred-eighty reverse bay lock",
-"The Harborist's invoice ... Blue Book" for "Arborist invoice ... bluebook",
+"Arborist's invoice ... Blue Book" for "Arborist invoice ... bluebook",
 "204. Ice clear" for "two-oh-four. Eyes clear").
 No other TTS engine was substituted and no audio was faked. To finish the rest:
 `python3 wave2_pipeline.py gen` then `python3 wave2_pipeline.py post` in
