@@ -1,8 +1,9 @@
 # Palm City — Voice Pack WAVE 2 Manifest (Jobs/Events + Destruction/Siege)
 
 **Status: PARTIAL — 73 of 79 lines generated, transcription-verified and landed.**
-The Dec 19, 2026 finish run (11:05 EST) generated all 6 remaining hooks
-in round 1 with no HTTP 429s, so the run did not stop on quota.
+The Dec 19, 2026 finish run (17:05 EST) generated all 6 remaining hooks
+over 2 rounds (one HTTP 429 on VOX_EVT_WRECK_START in round 1, retry
+~9h53m quoted; it succeeded in round 2), so the run did not stop on quota.
 Post-processing completed 79/79.
 None passed faster-whisper transcription verification (small model, exact
 normalized word match), so nothing landed; all 6 failed and were deleted
@@ -10,9 +11,9 @@ under the one-fail rule (no same-run regeneration): 73/79, with the 6
 NOT GENERATED hooks below. These are persistent repeat failures, mostly
 numeral-formatting / homophone mismatches in the verifier's hearing (heard
 "45" for "Forty-five", "3rd" for "third", "five times" for "Five-times",
-"180 reverse baylock" for "A hundred-eighty reverse bay lock",
-"Arborists in Voice ... Blue Book" for "Arborist invoice ... bluebook",
-"204. Ice clear" for "two-oh-four. Eyes clear").
+"180 reverse bay lock" for "A hundred-eighty reverse bay lock",
+"Arborists in voice ... blue book" for "Arborist invoice ... bluebook",
+"204, Ice Clear" for "two-oh-four. Eyes clear").
 No other TTS engine was substituted and no audio was faked. To finish the rest:
 `python3 wave2_pipeline.py gen` then `python3 wave2_pipeline.py post` in
 this folder (idempotent — existing WAVs skip).
@@ -769,3 +770,23 @@ VOX_EVT_WRECK_START ("45" for "Forty-five"), VOX_PALM_SNAP_CIVIC
 ("Arborists in Voice ... Blue Book" for "Arborist invoice ...
 bluebook"), VOX_SWAT_FLASHBANG ("204. Ice clear" for "two-oh-four. Eyes
 clear"). 73/79 landed; the same 6 remain.
+
+## Finish run Dec 19, 2026 (17:05 EST start, bounded 3000 s)
+
+All 6 remaining hooks generated over 2 rounds (VOX_EVT_WRECK_START hit
+one HTTP 429 in round 1 quoting ~9h53m retry, then succeeded in round 2
+— so the run did not stop on quota). Post-processing completed 79/79.
+All 6 new clips were transcription-verified with faster-whisper (small
+model, exact normalized word match): 0 passed, so nothing landed. All 6
+failed verification and were deleted under the one-fail rule (no
+same-run regeneration), all repeat failures, mostly numeral-formatting
+/ homophone mismatches in the verifier's hearing: VOX_DEST_CAR_SMOKE
+(heard "3rd" for "third"), VOX_EVT_VALET_JTURN ("180 reverse bay lock"
+for "A hundred-eighty reverse bay lock"), VOX_EVT_WRECK_CHAIN_5X ("five
+times" for "Five-times"), VOX_EVT_WRECK_START ("45" for "Forty-five"),
+VOX_PALM_SNAP_CIVIC ("Arborists in voice ... blue book" for "Arborist
+invoice ... bluebook"), VOX_SWAT_FLASHBANG ("204, Ice Clear" for
+"two-oh-four. Eyes clear"). The runner was terminated during the last
+clip's verification; that clip was then verified separately with the
+same model and normalization before deletion. 73/79 landed; the same 6
+remain.
