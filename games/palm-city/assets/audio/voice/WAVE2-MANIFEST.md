@@ -1,8 +1,8 @@
 # Palm City — Voice Pack WAVE 2 Manifest (Jobs/Events + Destruction/Siege)
 
 **Status: PARTIAL — 73 of 79 lines generated, transcription-verified and landed.**
-The Dec 20, 2026 finish run (05:05 EST) generated all 6 remaining hooks
-in round 1 with no HTTP 429s, so the run did not stop on quota.
+The Dec 20, 2026 finish run (11:05 EST) generated all 6 remaining hooks
+in round 1, so the run did not stop on quota.
 Post-processing completed 79/79.
 None passed faster-whisper transcription verification (small model, exact
 normalized word match), so nothing landed; all 6 failed and were deleted
@@ -11,8 +11,8 @@ NOT GENERATED hooks below. These are persistent repeat failures, mostly
 numeral-formatting / homophone mismatches in the verifier's hearing (heard
 "45" for "Forty-five", "3rd" for "third", "five times" for "Five-times",
 "180 reverse baylock" for "A hundred-eighty reverse bay lock",
-"Arborist's invoice ... Blue Book" for "Arborist invoice ... bluebook",
-"Preaching room 204, ice clear" for "Breaching room two-oh-four. Eyes clear").
+"Arborist's invoice ... blue book" for "Arborist invoice ... bluebook",
+"Breaching room 204. Ice clear" for "Breaching room two-oh-four. Eyes clear").
 No other TTS engine was substituted and no audio was faked. To finish the rest:
 `python3 wave2_pipeline.py gen` then `python3 wave2_pipeline.py post` in
 this folder (idempotent — existing WAVs skip).
@@ -808,3 +808,21 @@ reverse bay lock"), VOX_EVT_WRECK_CHAIN_5X ("five times" for
 VOX_PALM_SNAP_CIVIC ("Arborist's invoice ... Blue Book" for "Arborist
 invoice ... bluebook"), VOX_SWAT_FLASHBANG ("204" for "two-oh-four").
 73/79 landed; the same 6 remain.
+
+## Finish run Dec 20, 2026 (11:05 EST start, bounded 3000 s)
+
+All 6 remaining hooks generated in round 1, so the run did not stop on
+quota. (The runner exited 120 after generation completed; post-processing
+and verification were then run separately on the same clips, with no
+regeneration.) Post-processing completed 79/79. All 6 new clips were
+transcription-verified with faster-whisper (small model, exact normalized
+word match): 0 passed, so nothing landed. All 6 failed verification and
+were deleted under the one-fail rule (no same-run regeneration), all
+repeat failures, mostly numeral-formatting / homophone mismatches in the
+verifier's hearing: VOX_DEST_CAR_SMOKE (heard "3rd" for "third"),
+VOX_EVT_VALET_JTURN ("180 reverse baylock" for "A hundred-eighty reverse
+bay lock"), VOX_EVT_WRECK_CHAIN_5X ("five times" for "Five-times"),
+VOX_EVT_WRECK_START ("45" for "Forty-five"), VOX_PALM_SNAP_CIVIC
+("Arborist's invoice ... blue book" for "Arborist invoice ... bluebook"),
+VOX_SWAT_FLASHBANG ("Breaching room 204. Ice clear" for "Breaching room
+two-oh-four. Eyes clear"). 73/79 landed; the same 6 remain.
